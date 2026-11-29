@@ -36,6 +36,9 @@ p.lb{font-size:24px;margin:6px 0 14px}
 input[type=text],input[type=email],input[type=tel]{display:block;width:100%;height:64px;padding:0 18px;font:inherit;font-size:22px;color:#14201C;background:#fff;border:2px solid #6B7A74;border-radius:10px;-webkit-appearance:none;appearance:none}
 input:focus-visible,button:focus-visible,a:focus-visible{outline:4px solid #F2B705;outline-offset:2px}
 input.bad{border-color:#B42318;background:#FFF6F5}
+.tel{display:flex;gap:10px}
+.tel .cc{flex:0 0 68px;display:flex;align-items:center;justify-content:center;height:64px;font-size:22px;font-weight:700;color:#14201C;background:#EEF1EF;border:2px solid #6B7A74;border-radius:10px}
+.tel input{flex:1 1 auto;min-width:0}
 .err{display:none;margin:8px 0 0;font-size:19px;font-weight:700;color:#B42318}
 .err.on{display:block}
 .opts{display:grid;gap:14px;margin:0}
@@ -91,7 +94,7 @@ input.bad{border-color:#B42318;background:#FFF6F5}
       <p class="sub">This helps us find an advisor near you.</p>
       <label class="lb" for="zip">ZIP code<span class="hint">5 numbers. Example: 33498</span></label>
       <input type="text" id="zip" name="postal-code" inputmode="numeric" autocomplete="postal-code" maxlength="5" aria-describedby="zipErr">
-      <p class="err" id="zipErr" role="alert">Please type your 5-number ZIP code.</p>
+      <p class="err" id="zipErr" role="alert">Please check your 5-number ZIP code.</p>
       <button type="button" class="go" id="n1">Continue</button>
       <button type="button" class="back" data-back="1">Go back</button>
     </section>
@@ -122,8 +125,8 @@ input.bad{border-color:#B42318;background:#FFF6F5}
         <label class="lb" for="email">Email address</label>
         <input type="email" id="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" aria-describedby="emailErr">
         <p class="err" id="emailErr" role="alert">That email address does not look right. Please check it.</p>
-        <label class="lb" for="phone">Mobile phone number<span class="hint">10 numbers, starting with the area code</span></label>
-        <input type="tel" id="phone" name="tel-national" autocomplete="tel-national" inputmode="tel" aria-describedby="phoneErr">
+        <label class="lb" for="phone">Mobile phone number<span class="hint">10 numbers, starting with the area code. The +1 is already there.</span></label>
+        <div class="tel"><span class="cc" aria-hidden="true">+1</span><input type="tel" id="phone" name="tel-national" autocomplete="tel-national" inputmode="tel" aria-describedby="phoneErr"></div>
         <p class="err" id="phoneErr" role="alert">Please type your 10-number phone number.</p>
         <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
         <label class="consent" id="consentBox" for="consent">
@@ -162,6 +165,15 @@ input.bad{border-color:#B42318;background:#FFF6F5}
   function save() { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function digits(v) { var d = String(v || '').replace(/\D/g, ''); if (d.length === 11 && d.charAt(0) === '1') d = d.slice(1); return d.slice(0, 10); }
   function fmt(v) { var d = digits(v); if (d.length < 4) return d; if (d.length < 7) return '(' + d.slice(0, 3) + ') ' + d.slice(3); return '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6); }
+  /* The state a ZIP code is in, from its first 3 numbers (USPS prefix ranges). A few ZIP codes cross a state line, so
+     this is right for almost every address, not every one; '' = not a ZIP prefix in use. */
+  var ZR = [[5,5,'NY'],[6,9,'PR'],[10,27,'MA'],[28,29,'RI'],[30,38,'NH'],[39,49,'ME'],[50,54,'VT'],[55,55,'MA'],[56,59,'VT'],[60,69,'CT'],[70,89,'NJ'],
+    [100,149,'NY'],[150,196,'PA'],[197,199,'DE'],[200,200,'DC'],[201,201,'VA'],[202,205,'DC'],[206,219,'MD'],[220,246,'VA'],[247,268,'WV'],[270,289,'NC'],[290,299,'SC'],
+    [300,319,'GA'],[320,339,'FL'],[341,349,'FL'],[350,369,'AL'],[370,385,'TN'],[386,397,'MS'],[398,399,'GA'],[400,427,'KY'],[430,459,'OH'],[460,479,'IN'],[480,499,'MI'],
+    [500,528,'IA'],[530,549,'WI'],[550,567,'MN'],[569,569,'DC'],[570,577,'SD'],[580,588,'ND'],[590,599,'MT'],[600,629,'IL'],[630,658,'MO'],[660,679,'KS'],[680,693,'NE'],
+    [700,714,'LA'],[716,729,'AR'],[730,732,'OK'],[733,733,'TX'],[734,749,'OK'],[750,799,'TX'],[800,816,'CO'],[820,831,'WY'],[832,838,'ID'],[840,847,'UT'],[850,865,'AZ'],
+    [870,884,'NM'],[885,885,'TX'],[889,898,'NV'],[900,961,'CA'],[967,968,'HI'],[969,969,'GU'],[970,979,'OR'],[980,994,'WA'],[995,999,'AK']];
+  function stateOf(zip) { var n = parseInt(String(zip).slice(0, 3), 10); for (var i = 0; i < ZR.length; i++) if (n >= ZR[i][0] && n <= ZR[i][1]) return ZR[i][2]; return ''; }
   function emailOk(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
   function mark(input, errId, bad) { if (input) { input.classList.toggle('bad', bad); input.setAttribute('aria-invalid', bad ? 'true' : 'false'); } $(errId).classList.toggle('on', bad); return !bad; }
   function show(n) {
@@ -179,7 +191,7 @@ input.bad{border-color:#B42318;background:#FFF6F5}
 
   /* step 2: ZIP code */
   $('zip').addEventListener('input', function () { this.value = this.value.replace(/\D/g, '').slice(0, 5); if (this.value.length === 5) mark(this, 'zipErr', false); });
-  function next1() { var z = $('zip'); if (!mark(z, 'zipErr', !/^\d{5}$/.test(z.value))) { z.focus(); return; } S.zip = z.value; save(); show(3); }
+  function next1() { var z = $('zip'); if (!mark(z, 'zipErr', !/^\d{5}$/.test(z.value) || !stateOf(z.value))) { z.focus(); return; } S.zip = z.value; save(); show(3); }
   $('n1').addEventListener('click', next1);
   $('zip').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); next1(); } });
 
@@ -215,7 +227,7 @@ input.bad{border-color:#B42318;background:#FFF6F5}
     var bot = $('website').value ? 'honeypot' : ((Date.now() - T0) < 4000 ? 'too_fast' : '');
     var rec = {
       stage: 'complete', source: 'request', first_name: S.first, last_name: '', email: S.email, phone: '+1' + S.phone,
-      postal_code: S.zip, retirement_status: S.retire, assets: S.assets, sms_consent: 'yes',
+      postal_code: S.zip, state: stateOf(S.zip), retirement_status: S.retire, assets: S.assets, sms_consent: 'yes',
       consent_text: ($('consentText').innerText || $('consentText').textContent || '').replace(/\s+/g, ' ').trim(),
       consent_version: RQ.CONSENT_VERSION, consent_at: new Date().toISOString(),
       page_url: location.origin + location.pathname, referrer: document.referrer,
