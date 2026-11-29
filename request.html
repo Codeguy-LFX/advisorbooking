@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Request your call with a financial advisor</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- Investor-facing request page: advisorbooking.com/request
+     For people asking for a call with a financial advisor (not for advisors). Hidden: noindex, not in the sitemap,
+     no menu and no link to the home page, which is written for advisors.
+     Built for older visitors: one question per screen, large type, large buttons, no dropdowns, labels above every
+     box, plain-word errors, a Back button and a step count on every screen, answers kept if the page is reloaded.
+     Self-contained on purpose (styles and script inline, system fonts, no tracking): nothing else has to load.
+     On submit it posts ONE form-encoded record to the GoHighLevel workflow "LA | Web Form Intake | WBHK", which
+     saves the contact and starts the Lead Acquisition flow, then shows the booking calendar on this page.
+     The three settings a later change needs are in RQ, at the top of the script. -->
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F4F6F5;color:#14201C;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:20px;line-height:1.5}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 56px}
+.brand{font-size:20px;font-weight:700;letter-spacing:-.01em;color:#14201C;margin:4px 0 20px}
+.card{background:#fff;border:1px solid #D5DBD8;border-radius:16px;padding:28px 22px 30px}
+@media (min-width:600px){.card{padding:40px 40px 44px}}
+.count{font-size:18px;font-weight:600;color:#3D4A45;margin:0 0 10px}
+.bar{height:10px;background:#E3E8E5;border-radius:6px;overflow:hidden;margin:0 0 28px}
+.bar i{display:block;height:100%;width:0;background:#0B5F4C;border-radius:6px;transition:width .25s}
+h1{font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.015em;margin:0 0 10px}
+@media (min-width:600px){h1{font-size:36px}}
+.sub{font-size:20px;color:#3D4A45;margin:0 0 26px}
+label.lb{display:block;font-size:20px;font-weight:700;margin:22px 0 8px}
+.hint{display:block;font-weight:400;font-size:18px;color:#3D4A45;margin-top:2px}
+input[type=text],input[type=email],input[type=tel]{display:block;width:100%;height:64px;padding:0 18px;font:inherit;font-size:22px;color:#14201C;background:#fff;border:2px solid #6B7A74;border-radius:10px;-webkit-appearance:none;appearance:none}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:4px solid #F2B705;outline-offset:2px}
+input.bad{border-color:#B42318;background:#FFF6F5}
+.err{display:none;margin:8px 0 0;font-size:19px;font-weight:700;color:#B42318}
+.err.on{display:block}
+.opts{display:grid;gap:14px;margin:0}
+.opt{display:block;width:100%;min-height:68px;padding:16px 20px;font:inherit;font-size:22px;font-weight:700;text-align:left;color:#14201C;background:#fff;border:2px solid #6B7A74;border-radius:12px;cursor:pointer}
+.opt:hover{border-color:#0B5F4C;background:#F1F8F5}
+.opt.sel{border-color:#0B5F4C;background:#E4F3EC;box-shadow:inset 0 0 0 2px #0B5F4C}
+.go{display:block;width:100%;min-height:68px;margin:30px 0 0;padding:16px 20px;font:inherit;font-size:23px;font-weight:800;color:#fff;background:#0B5F4C;border:0;border-radius:12px;cursor:pointer}
+.go:hover{background:#094D3E}
+.go[disabled]{background:#6B7A74;cursor:default}
+.back{display:inline-block;margin:22px 0 0;padding:12px 6px;font:inherit;font-size:20px;font-weight:700;color:#0B5F4C;background:none;border:0;text-decoration:underline;cursor:pointer}
+.consent{display:flex;gap:16px;align-items:flex-start;margin:28px 0 0;padding:18px;border:2px solid #6B7A74;border-radius:12px;background:#FAFBFA;cursor:pointer}
+.consent.bad{border-color:#B42318;background:#FFF6F5}
+.consent input{flex:0 0 34px;width:34px;height:34px;margin:2px 0 0;accent-color:#0B5F4C;cursor:pointer}
+.consent span{font-size:17px;line-height:1.5;color:#26332E}
+.consent strong{display:block;font-size:21px;color:#14201C;margin-bottom:4px}
+.consent a{color:#0B5F4C}
+.safe{font-size:18px;color:#3D4A45;margin:18px 0 0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done h1{margin-bottom:12px}
+.cal{margin:24px -6px 0;border:1px solid #D5DBD8;border-radius:12px;overflow:hidden;background:#fff}
+.cal iframe{display:block;width:100%;height:980px;border:0}
+.alt{font-size:19px;margin:18px 0 0}
+.alt a{color:#0B5F4C;font-weight:700}
+.foot{max-width:640px;margin:26px auto 0;font-size:16px;line-height:1.55;color:#3D4A45}
+.foot a{color:#3D4A45}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="brand">Advisor Booking</p>
+  <main class="card" id="card">
+    <p class="count" id="count" aria-live="polite">Step 1 of 4</p>
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+
+    <!-- Step 1 -->
+    <section id="s1">
+      <h1 id="h1" tabindex="-1">Request your call with a financial advisor</h1>
+      <p class="sub">Answer 4 short questions. It takes about 1 minute.</p>
+      <label class="lb" for="zip">What is your ZIP code?<span class="hint">5 numbers. Example: 33498</span></label>
+      <input type="text" id="zip" name="postal-code" inputmode="numeric" autocomplete="postal-code" maxlength="5" aria-describedby="zipErr">
+      <p class="err" id="zipErr" role="alert">Please type your 5-number ZIP code.</p>
+      <button type="button" class="go" id="n1">Continue</button>
+    </section>
+
+    <!-- Step 2 -->
+    <section id="s2" hidden>
+      <h1 id="h2" tabindex="-1">When do you plan to retire?</h1>
+      <p class="sub">Tap the one that fits you best.</p>
+      <div class="opts" id="optsR" role="group" aria-labelledby="h2">
+        <button type="button" class="opt" data-q="retire">I am retired</button>
+        <button type="button" class="opt" data-q="retire">Within 5 years</button>
+        <button type="button" class="opt" data-q="retire">In 5 to 10 years</button>
+        <button type="button" class="opt" data-q="retire">In more than 10 years</button>
+      </div>
+      <p class="err" id="optRErr" role="alert">Please tap one of the choices above.</p>
+      <button type="button" class="back" data-back="1">Go back</button>
+    </section>
+
+    <!-- Step 3 -->
+    <section id="s3" hidden>
+      <h1 id="h3" tabindex="-1">About how much do you have in savings and investments?</h1>
+      <p class="sub">Your best guess is fine. Tap one.</p>
+      <div class="opts" id="opts" role="group" aria-labelledby="h3">
+        <button type="button" class="opt" data-q="assets">Under $250,000</button>
+        <button type="button" class="opt" data-q="assets">$250,000 to $500,000</button>
+        <button type="button" class="opt" data-q="assets">$500,000 to $1 million</button>
+        <button type="button" class="opt" data-q="assets">$1 million to $3 million</button>
+        <button type="button" class="opt" data-q="assets">Over $3 million</button>
+      </div>
+      <p class="err" id="optErr" role="alert">Please tap one of the choices above.</p>
+      <button type="button" class="back" data-back="2">Go back</button>
+    </section>
+
+    <!-- Step 4 -->
+    <section id="s4" hidden>
+      <h1 id="h4" tabindex="-1">Where should we send your call details?</h1>
+      <p class="sub">We use this only to set up your call.</p>
+      <form id="f" novalidate>
+        <label class="lb" for="first">First name</label>
+        <input type="text" id="first" name="given-name" autocomplete="given-name" aria-describedby="firstErr">
+        <p class="err" id="firstErr" role="alert">Please type your first name.</p>
+        <label class="lb" for="last">Last name</label>
+        <input type="text" id="last" name="family-name" autocomplete="family-name" aria-describedby="lastErr">
+        <p class="err" id="lastErr" role="alert">Please type your last name.</p>
+        <label class="lb" for="email">Email address</label>
+        <input type="email" id="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" aria-describedby="emailErr">
+        <p class="err" id="emailErr" role="alert">That email address does not look right. Please check it.</p>
+        <label class="lb" for="phone">Mobile phone number<span class="hint">10 numbers, starting with the area code</span></label>
+        <input type="tel" id="phone" name="tel-national" autocomplete="tel-national" inputmode="tel" aria-describedby="phoneErr">
+        <p class="err" id="phoneErr" role="alert">Please type your 10-number phone number.</p>
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label class="consent" id="consentBox" for="consent">
+          <input type="checkbox" id="consent" aria-describedby="consentErr">
+          <span id="consentText"><strong>Yes, you can call and text me.</strong> I agree that De Jesus Ventures LLC may call me, text me, and leave me voicemails at the number above about my call and its services, including with automated dialing technology and prerecorded or artificial voice messages, even if my number is on a federal, state, or company Do Not Call list. Consent is not a condition of purchase. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms" target="_blank" rel="noopener">Terms</a>.</span>
+        </label>
+        <p class="err" id="consentErr" role="alert">Please tick the box above to continue.</p>
+        <button type="submit" class="go" id="send">Request my call</button>
+        <p class="safe">We do not sell your information.</p>
+      </form>
+      <button type="button" class="back" data-back="3">Go back</button>
+    </section>
+
+    <!-- Done: pick a time -->
+    <section id="s5" class="done" hidden>
+      <h1 id="h5" tabindex="-1">Thank you. Now pick a time for your call.</h1>
+      <p class="sub">Choose a day and time below. The call is 30 minutes. We also sent the link to your email.</p>
+      <div class="cal" id="cal"></div>
+      <p class="alt">Calendar not showing? <a id="calLink" href="#" target="_blank" rel="noopener">Open it here</a>.</p>
+    </section>
+  </main>
+  <p class="foot">Advisor Booking sets up your call. We are not financial advisors and we do not give financial advice. <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> · <a href="/terms" target="_blank" rel="noopener">Terms</a></p>
+</div>
+<script>
+(function () {
+  'use strict';
+  /* Settings. WEBHOOK: the GoHighLevel workflow "LA | Web Form Intake | WBHK". CALENDAR: the booking page shown at the end. */
+  var RQ = {
+    WEBHOOK: 'https://services.leadconnectorhq.com/hooks/OlHSy0ie2GEU9CN03QfE/webhook-trigger/Fym5DKHSS4yAvhazNykm',
+    CALENDAR: 'https://api.leadconnectorhq.com/widget/booking/T9GkeEBomEv3ibLYlE90',
+    CONSENT_VERSION: 'request-calls-texts-2026-11-29'
+  };
+  var KEY = 'ab_request_v1', T0 = Date.now(), step = 1, sent = false;
+  var $ = function (id) { return document.getElementById(id); };
+  var S = { zip: '', retire: '', assets: '', first: '', last: '', email: '', phone: '' };
+  try { var saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (saved && typeof saved === 'object') for (var k in S) if (typeof saved[k] === 'string') S[k] = saved[k]; } catch (e) {}
+  function save() { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function digits(v) { var d = String(v || '').replace(/\D/g, ''); if (d.length === 11 && d.charAt(0) === '1') d = d.slice(1); return d.slice(0, 10); }
+  function fmt(v) { var d = digits(v); if (d.length < 4) return d; if (d.length < 7) return '(' + d.slice(0, 3) + ') ' + d.slice(3); return '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6); }
+  function emailOk(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+  function mark(input, errId, bad) { if (input) { input.classList.toggle('bad', bad); input.setAttribute('aria-invalid', bad ? 'true' : 'false'); } $(errId).classList.toggle('on', bad); return !bad; }
+  function show(n) {
+    step = n;
+    [1, 2, 3, 4, 5].forEach(function (i) { $('s' + i).hidden = i !== n; });
+    $('count').textContent = n < 5 ? 'Step ' + n + ' of 4' : 'All done';
+    $('bar').style.width = (n < 5 ? Math.round((n - 1) / 4 * 100) + 8 : 100) + '%';
+    window.scrollTo(0, 0);
+    var h = $('h' + n); if (h) { try { h.focus({ preventScroll: true }); } catch (e) { h.focus(); } }
+  }
+  /* put saved answers back */
+  $('zip').value = S.zip; $('first').value = S.first; $('last').value = S.last; $('email').value = S.email; $('phone').value = fmt(S.phone);
+  var opts = Array.prototype.slice.call(document.querySelectorAll('.opt'));
+  opts.forEach(function (b) { var on = b.textContent === S[b.getAttribute('data-q')]; if (on) b.classList.add('sel'); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+
+  /* step 1 */
+  $('zip').addEventListener('input', function () { this.value = this.value.replace(/\D/g, '').slice(0, 5); if (this.value.length === 5) mark(this, 'zipErr', false); });
+  function next1() { var z = $('zip'); if (!mark(z, 'zipErr', !/^\d{5}$/.test(z.value))) { z.focus(); return; } S.zip = z.value; save(); show(2); }
+  $('n1').addEventListener('click', next1);
+  $('zip').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); next1(); } });
+
+  /* steps 2 and 3: a tap picks the answer and moves on */
+  opts.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var q = b.getAttribute('data-q');
+      opts.forEach(function (o) { if (o.getAttribute('data-q') === q) { o.classList.remove('sel'); o.setAttribute('aria-pressed', 'false'); } });
+      b.classList.add('sel'); b.setAttribute('aria-pressed', 'true'); S[q] = b.textContent; save(); $(q === 'retire' ? 'optRErr' : 'optErr').classList.remove('on');
+      setTimeout(function () { show(q === 'retire' ? 3 : 4); }, 250);
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-back]'), function (b) { b.addEventListener('click', function () { show(parseInt(b.getAttribute('data-back'), 10)); }); });
+
+  /* step 4 */
+  $('phone').addEventListener('input', function () { this.value = fmt(this.value); });
+  ['first', 'last', 'email', 'phone'].forEach(function (id) { $(id).addEventListener('blur', function () { S[id] = id === 'phone' ? digits(this.value) : this.value.trim(); save(); }); });
+  $('consent').addEventListener('change', function () { if (this.checked) { $('consentBox').classList.remove('bad'); $('consentErr').classList.remove('on'); } });
+  function utm(k) { try { return new URLSearchParams(location.search).get(k) || ''; } catch (e) { return ''; } }
+  $('f').addEventListener('submit', function (e) {
+    e.preventDefault(); if (sent) return;
+    var first = $('first'), last = $('last'), email = $('email'), phone = $('phone'), c = $('consent'), firstBad = null;
+    function chk(input, errId, bad) { if (!mark(input, errId, bad) && !firstBad) firstBad = input; }
+    chk(first, 'firstErr', !first.value.trim()); chk(last, 'lastErr', !last.value.trim());
+    chk(email, 'emailErr', !emailOk(email.value.trim())); chk(phone, 'phoneErr', digits(phone.value).length !== 10);
+    var noConsent = !c.checked; $('consentBox').classList.toggle('bad', noConsent); $('consentErr').classList.toggle('on', noConsent); if (noConsent && !firstBad) firstBad = c;
+    if (firstBad) { firstBad.focus(); return; }
+    if (!S.zip) { show(1); return; } if (!S.retire) { show(2); $('optRErr').classList.add('on'); return; } if (!S.assets) { show(3); $('optErr').classList.add('on'); return; }
+    S.first = first.value.trim(); S.last = last.value.trim(); S.email = email.value.trim(); S.phone = digits(phone.value); save();
+    sent = true; var btn = $('send'); btn.disabled = true; btn.textContent = 'One moment...';
+    var bot = $('website').value ? 'honeypot' : ((Date.now() - T0) < 4000 ? 'too_fast' : '');
+    var rec = {
+      stage: 'complete', source: 'request', first_name: S.first, last_name: S.last, email: S.email, phone: '+1' + S.phone,
+      postal_code: S.zip, retirement_status: S.retire, assets: S.assets, sms_consent: 'yes',
+      consent_text: ($('consentText').innerText || $('consentText').textContent || '').replace(/\s+/g, ' ').trim(),
+      consent_version: RQ.CONSENT_VERSION, consent_at: new Date().toISOString(),
+      page_url: location.origin + location.pathname, referrer: document.referrer,
+      utm_source: utm('utm_source'), utm_medium: utm('utm_medium'), utm_campaign: utm('utm_campaign'), utm_content: utm('utm_content'), utm_term: utm('utm_term'),
+      bot_flag: bot ? 'true' : 'false', bot_reason: bot
+    };
+    if (!bot) {
+      var body = new URLSearchParams(); Object.keys(rec).forEach(function (k) { body.append(k, rec[k]); });
+      var ok = false; try { ok = navigator.sendBeacon && navigator.sendBeacon(RQ.WEBHOOK, body); } catch (x) {}
+      if (!ok) { try { fetch(RQ.WEBHOOK, { method: 'POST', mode: 'no-cors', keepalive: true, body: body }).catch(function () {}); } catch (x) {} }
+    }
+    /* the calendar, with their details already filled in (in the frame's address only, never this page's) */
+    var q = new URLSearchParams({ first_name: S.first, last_name: S.last, email: S.email, phone: '+1' + S.phone }).toString();
+    var src = RQ.CALENDAR + '?' + q, fr = document.createElement('iframe');
+    fr.src = src; fr.title = 'Pick a time for your call'; fr.setAttribute('scrolling', 'yes'); $('cal').appendChild(fr); $('calLink').href = src;
+    $('h5').textContent = 'Thank you, ' + S.first + '. Now pick a time for your call.';
+    try { sessionStorage.removeItem(KEY); } catch (x) {}
+    setTimeout(function () { show(5); }, 500);
+  });
+  show(1);
+})();
+</script>
+</body>
+</html>
