@@ -20,7 +20,8 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#F4F6F5;color:#14201C;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:20px;line-height:1.5}
 .wrap{max-width:640px;margin:0 auto;padding:20px 16px 56px}
-.brand{font-size:20px;font-weight:700;letter-spacing:-.01em;color:#14201C;margin:4px 0 20px}
+.brand{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:800;letter-spacing:-.02em;color:#14201C;margin:4px 0 20px}
+.brand svg{flex:0 0 36px;width:36px;height:36px}
 .card{background:#fff;border:1px solid #D5DBD8;border-radius:16px;padding:28px 22px 30px}
 @media (min-width:600px){.card{padding:40px 40px 44px}}
 .count{font-size:18px;font-weight:600;color:#3D4A45;margin:0 0 10px}
@@ -64,7 +65,7 @@ input.bad{border-color:#B42318;background:#FFF6F5}
 </head>
 <body>
 <div class="wrap">
-  <p class="brand">Advisor Booking</p>
+  <p class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="24" rx="6" fill="#0e0e0e"/><rect x="6" y="12" width="20" height="14" rx="3" fill="#ffffff"/><rect x="9.5" y="2" width="3" height="7" rx="1.5" fill="#ffffff"/><rect x="19.5" y="2" width="3" height="7" rx="1.5" fill="#ffffff"/><rect x="15" y="15" width="8" height="8" rx="2" fill="#0F7A62"/></svg>Advisor Booking</p>
   <main class="card" id="card">
     <p class="count" id="count" aria-live="polite">Step 1 of 4</p>
     <div class="bar" aria-hidden="true"><i id="bar"></i></div>
@@ -95,7 +96,7 @@ input.bad{border-color:#B42318;background:#FFF6F5}
 
     <!-- Step 3 -->
     <section id="s3" hidden>
-      <h1 id="h3" tabindex="-1">About how much do you have in savings and investments?</h1>
+      <h1 id="h3" tabindex="-1">Not counting your home, about how much do you have in savings and investments?</h1>
       <p class="sub">Your best guess is fine. Tap one.</p>
       <div class="opts" id="opts" role="group" aria-labelledby="h3">
         <button type="button" class="opt" data-q="assets">Under $250,000</button>
@@ -110,8 +111,8 @@ input.bad{border-color:#B42318;background:#FFF6F5}
 
     <!-- Step 4 -->
     <section id="s4" hidden>
-      <h1 id="h4" tabindex="-1">Where should we send your call details?</h1>
-      <p class="sub">We use this only to set up your call.</p>
+      <h1 id="h4" tabindex="-1">Where should we send the details for your call with a financial advisor?</h1>
+      <p class="sub">We use this only to set up your call with the advisor.</p>
       <form id="f" novalidate>
         <label class="lb" for="first">First name</label>
         <input type="text" id="first" name="given-name" autocomplete="given-name" aria-describedby="firstErr">
@@ -128,7 +129,7 @@ input.bad{border-color:#B42318;background:#FFF6F5}
         <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
         <label class="consent" id="consentBox" for="consent">
           <input type="checkbox" id="consent" aria-describedby="consentErr">
-          <span id="consentText"><strong>Yes, you can call and text me.</strong> I agree that De Jesus Ventures LLC may call me, text me, and leave me voicemails at the number above about my call and its services, including with automated dialing technology and prerecorded or artificial voice messages, even if my number is on a federal, state, or company Do Not Call list. Consent is not a condition of purchase. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms" target="_blank" rel="noopener">Terms</a>.</span>
+          <span id="consentText"><strong>Yes, you can call and text me.</strong> I agree that De Jesus Ventures LLC (Advisor Booking) and the <a href="/request-advisors" target="_blank" rel="noopener">financial advisor it matches me with</a> may call me, text me, and leave me voicemails at the number above about my call and their services, including with automated dialing technology and prerecorded or artificial voice messages, even if my number is on a federal, state, or company Do Not Call list. Consent is not a condition of purchase. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms" target="_blank" rel="noopener">Terms</a>.</span>
         </label>
         <p class="err" id="consentErr" role="alert">Please tick the box above to continue.</p>
         <button type="submit" class="go" id="send">Request my call</button>
@@ -154,7 +155,7 @@ input.bad{border-color:#B42318;background:#FFF6F5}
   var RQ = {
     WEBHOOK: 'https://services.leadconnectorhq.com/hooks/OlHSy0ie2GEU9CN03QfE/webhook-trigger/Fym5DKHSS4yAvhazNykm',
     CALENDAR: 'https://api.leadconnectorhq.com/widget/booking/T9GkeEBomEv3ibLYlE90',
-    CONSENT_VERSION: 'request-calls-texts-2026-11-29'
+    CONSENT_VERSION: 'request-calls-texts-advisors-2026-11-29b'
   };
   var KEY = 'ab_request_v1', T0 = Date.now(), step = 1, sent = false;
   var $ = function (id) { return document.getElementById(id); };
