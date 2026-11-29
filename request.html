@@ -30,7 +30,8 @@ body{margin:0;background:#F4F6F5;color:#14201C;font-family:-apple-system,BlinkMa
 h1{font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.015em;margin:0 0 10px}
 @media (min-width:600px){h1{font-size:36px}}
 .sub{font-size:20px;color:#3D4A45;margin:0 0 26px}
-label.lb{display:block;font-size:20px;font-weight:700;margin:22px 0 8px}
+.lb{display:block;font-size:20px;font-weight:700;margin:22px 0 8px}
+p.lb{font-size:24px;margin:6px 0 14px}
 .hint{display:block;font-weight:400;font-size:18px;color:#3D4A45;margin-top:2px}
 input[type=text],input[type=email],input[type=tel]{display:block;width:100%;height:64px;padding:0 18px;font:inherit;font-size:22px;color:#14201C;background:#fff;border:2px solid #6B7A74;border-radius:10px;-webkit-appearance:none;appearance:none}
 input:focus-visible,button:focus-visible,a:focus-visible{outline:4px solid #F2B705;outline-offset:2px}
@@ -48,8 +49,8 @@ input.bad{border-color:#B42318;background:#FFF6F5}
 .consent{display:flex;gap:16px;align-items:flex-start;margin:28px 0 0;padding:18px;border:2px solid #6B7A74;border-radius:12px;background:#FAFBFA;cursor:pointer}
 .consent.bad{border-color:#B42318;background:#FFF6F5}
 .consent input{flex:0 0 34px;width:34px;height:34px;margin:2px 0 0;accent-color:#0B5F4C;cursor:pointer}
-.consent span{font-size:17px;line-height:1.5;color:#26332E}
-.consent strong{display:block;font-size:21px;color:#14201C;margin-bottom:4px}
+.consent span{font-size:15px;line-height:1.5;color:#26332E}
+.consent strong{display:block;font-size:22px;line-height:1.3;color:#14201C;margin-bottom:6px}
 .consent a{color:#0B5F4C}
 .safe{font-size:18px;color:#3D4A45;margin:18px 0 0}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -74,23 +75,24 @@ input.bad{border-color:#B42318;background:#FFF6F5}
     <section id="s1">
       <h1 id="h1" tabindex="-1">Request your call with a financial advisor</h1>
       <p class="sub">Answer 4 short questions. It takes about 1 minute.</p>
-      <label class="lb" for="zip">What is your ZIP code?<span class="hint">5 numbers. Example: 33498</span></label>
-      <input type="text" id="zip" name="postal-code" inputmode="numeric" autocomplete="postal-code" maxlength="5" aria-describedby="zipErr">
-      <p class="err" id="zipErr" role="alert">Please type your 5-number ZIP code.</p>
-      <button type="button" class="go" id="n1">Continue</button>
-    </section>
-
-    <!-- Step 2 -->
-    <section id="s2" hidden>
-      <h1 id="h2" tabindex="-1">When do you plan to retire?</h1>
-      <p class="sub">Tap the one that fits you best.</p>
-      <div class="opts" id="optsR" role="group" aria-labelledby="h2">
+      <p class="lb" id="q1">When do you plan to retire?<span class="hint">Tap the one that fits you best.</span></p>
+      <div class="opts" id="optsR" role="group" aria-labelledby="q1">
         <button type="button" class="opt" data-q="retire">I am retired</button>
         <button type="button" class="opt" data-q="retire">Within 5 years</button>
         <button type="button" class="opt" data-q="retire">In 5 to 10 years</button>
         <button type="button" class="opt" data-q="retire">In more than 10 years</button>
       </div>
       <p class="err" id="optRErr" role="alert">Please tap one of the choices above.</p>
+    </section>
+
+    <!-- Step 2 -->
+    <section id="s2" hidden>
+      <h1 id="h2" tabindex="-1">What is your ZIP code?</h1>
+      <p class="sub">This helps us find an advisor near you.</p>
+      <label class="lb" for="zip">ZIP code<span class="hint">5 numbers. Example: 33498</span></label>
+      <input type="text" id="zip" name="postal-code" inputmode="numeric" autocomplete="postal-code" maxlength="5" aria-describedby="zipErr">
+      <p class="err" id="zipErr" role="alert">Please type your 5-number ZIP code.</p>
+      <button type="button" class="go" id="n1">Continue</button>
       <button type="button" class="back" data-back="1">Go back</button>
     </section>
 
@@ -117,9 +119,6 @@ input.bad{border-color:#B42318;background:#FFF6F5}
         <label class="lb" for="first">First name</label>
         <input type="text" id="first" name="given-name" autocomplete="given-name" aria-describedby="firstErr">
         <p class="err" id="firstErr" role="alert">Please type your first name.</p>
-        <label class="lb" for="last">Last name</label>
-        <input type="text" id="last" name="family-name" autocomplete="family-name" aria-describedby="lastErr">
-        <p class="err" id="lastErr" role="alert">Please type your last name.</p>
         <label class="lb" for="email">Email address</label>
         <input type="email" id="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" aria-describedby="emailErr">
         <p class="err" id="emailErr" role="alert">That email address does not look right. Please check it.</p>
@@ -129,11 +128,10 @@ input.bad{border-color:#B42318;background:#FFF6F5}
         <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
         <label class="consent" id="consentBox" for="consent">
           <input type="checkbox" id="consent" aria-describedby="consentErr">
-          <span id="consentText"><strong>Yes, you can call and text me.</strong> I agree that De Jesus Ventures LLC (Advisor Booking) and the <a href="/request-advisors" target="_blank" rel="noopener">financial advisor it matches me with</a> may call me, text me, and leave me voicemails at the number above about my call and their services, including with automated dialing technology and prerecorded or artificial voice messages, even if my number is on a federal, state, or company Do Not Call list. Consent is not a condition of purchase. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms" target="_blank" rel="noopener">Terms</a>.</span>
+          <span id="consentText"><strong>Yes, you can call, text and email me.</strong> By checking this box and submitting this form, you consent to be contacted by Advisor Booking (De Jesus Ventures LLC), financial advisors in Advisor Booking's partner network, and their affiliates via phone, SMS (including autodialed or prerecorded/artificial voice messages), and email. These may include financial advisors and investment advisory firms. A list of Advisor Booking's partner network can be viewed <a href="/request-advisors" target="_blank" rel="noopener">here</a>. Consent to such contact is not a condition of purchase. You can revoke consent at any time. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms" target="_blank" rel="noopener">Terms</a> for more.</span>
         </label>
         <p class="err" id="consentErr" role="alert">Please tick the box above to continue.</p>
         <button type="submit" class="go" id="send">Request my call</button>
-        <p class="safe">We do not sell your information.</p>
       </form>
       <button type="button" class="back" data-back="3">Go back</button>
     </section>
@@ -155,11 +153,11 @@ input.bad{border-color:#B42318;background:#FFF6F5}
   var RQ = {
     WEBHOOK: 'https://services.leadconnectorhq.com/hooks/OlHSy0ie2GEU9CN03QfE/webhook-trigger/Fym5DKHSS4yAvhazNykm',
     CALENDAR: 'https://api.leadconnectorhq.com/widget/booking/T9GkeEBomEv3ibLYlE90',
-    CONSENT_VERSION: 'request-calls-texts-advisors-2026-11-29b'
+    CONSENT_VERSION: 'request-partner-network-2026-11-29c'
   };
   var KEY = 'ab_request_v1', T0 = Date.now(), step = 1, sent = false;
   var $ = function (id) { return document.getElementById(id); };
-  var S = { zip: '', retire: '', assets: '', first: '', last: '', email: '', phone: '' };
+  var S = { zip: '', retire: '', assets: '', first: '', email: '', phone: '' };
   try { var saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (saved && typeof saved === 'object') for (var k in S) if (typeof saved[k] === 'string') S[k] = saved[k]; } catch (e) {}
   function save() { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function digits(v) { var d = String(v || '').replace(/\D/g, ''); if (d.length === 11 && d.charAt(0) === '1') d = d.slice(1); return d.slice(0, 10); }
@@ -175,46 +173,48 @@ input.bad{border-color:#B42318;background:#FFF6F5}
     var h = $('h' + n); if (h) { try { h.focus({ preventScroll: true }); } catch (e) { h.focus(); } }
   }
   /* put saved answers back */
-  $('zip').value = S.zip; $('first').value = S.first; $('last').value = S.last; $('email').value = S.email; $('phone').value = fmt(S.phone);
+  $('zip').value = S.zip; $('first').value = S.first; $('email').value = S.email; $('phone').value = fmt(S.phone);
   var opts = Array.prototype.slice.call(document.querySelectorAll('.opt'));
   opts.forEach(function (b) { var on = b.textContent === S[b.getAttribute('data-q')]; if (on) b.classList.add('sel'); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
 
-  /* step 1 */
+  /* step 2: ZIP code */
   $('zip').addEventListener('input', function () { this.value = this.value.replace(/\D/g, '').slice(0, 5); if (this.value.length === 5) mark(this, 'zipErr', false); });
-  function next1() { var z = $('zip'); if (!mark(z, 'zipErr', !/^\d{5}$/.test(z.value))) { z.focus(); return; } S.zip = z.value; save(); show(2); }
+  function next1() { var z = $('zip'); if (!mark(z, 'zipErr', !/^\d{5}$/.test(z.value))) { z.focus(); return; } S.zip = z.value; save(); show(3); }
   $('n1').addEventListener('click', next1);
   $('zip').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); next1(); } });
 
-  /* steps 2 and 3: a tap picks the answer and moves on */
+  /* steps 1 and 3: a tap picks the answer and moves on */
   opts.forEach(function (b) {
     b.addEventListener('click', function () {
       var q = b.getAttribute('data-q');
       opts.forEach(function (o) { if (o.getAttribute('data-q') === q) { o.classList.remove('sel'); o.setAttribute('aria-pressed', 'false'); } });
       b.classList.add('sel'); b.setAttribute('aria-pressed', 'true'); S[q] = b.textContent; save(); $(q === 'retire' ? 'optRErr' : 'optErr').classList.remove('on');
-      setTimeout(function () { show(q === 'retire' ? 3 : 4); }, 250);
+      setTimeout(function () { show(q === 'retire' ? 2 : 4); }, 250);
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-back]'), function (b) { b.addEventListener('click', function () { show(parseInt(b.getAttribute('data-back'), 10)); }); });
 
   /* step 4 */
-  $('phone').addEventListener('input', function () { this.value = fmt(this.value); });
-  ['first', 'last', 'email', 'phone'].forEach(function (id) { $(id).addEventListener('blur', function () { S[id] = id === 'phone' ? digits(this.value) : this.value.trim(); save(); }); });
+  $('phone').addEventListener('input', function () { this.value = fmt(this.value); if (digits(this.value).length === 10) mark(this, 'phoneErr', false); });
+  $('first').addEventListener('input', function () { if (this.value.trim()) mark(this, 'firstErr', false); });
+  $('email').addEventListener('input', function () { if (emailOk(this.value.trim())) mark(this, 'emailErr', false); });
+  ['first', 'email', 'phone'].forEach(function (id) { $(id).addEventListener('blur', function () { S[id] = id === 'phone' ? digits(this.value) : this.value.trim(); save(); }); });
   $('consent').addEventListener('change', function () { if (this.checked) { $('consentBox').classList.remove('bad'); $('consentErr').classList.remove('on'); } });
   function utm(k) { try { return new URLSearchParams(location.search).get(k) || ''; } catch (e) { return ''; } }
   $('f').addEventListener('submit', function (e) {
     e.preventDefault(); if (sent) return;
-    var first = $('first'), last = $('last'), email = $('email'), phone = $('phone'), c = $('consent'), firstBad = null;
+    var first = $('first'), email = $('email'), phone = $('phone'), c = $('consent'), firstBad = null;
     function chk(input, errId, bad) { if (!mark(input, errId, bad) && !firstBad) firstBad = input; }
-    chk(first, 'firstErr', !first.value.trim()); chk(last, 'lastErr', !last.value.trim());
+    chk(first, 'firstErr', !first.value.trim());
     chk(email, 'emailErr', !emailOk(email.value.trim())); chk(phone, 'phoneErr', digits(phone.value).length !== 10);
     var noConsent = !c.checked; $('consentBox').classList.toggle('bad', noConsent); $('consentErr').classList.toggle('on', noConsent); if (noConsent && !firstBad) firstBad = c;
     if (firstBad) { firstBad.focus(); return; }
-    if (!S.zip) { show(1); return; } if (!S.retire) { show(2); $('optRErr').classList.add('on'); return; } if (!S.assets) { show(3); $('optErr').classList.add('on'); return; }
-    S.first = first.value.trim(); S.last = last.value.trim(); S.email = email.value.trim(); S.phone = digits(phone.value); save();
+    if (!S.retire) { show(1); $('optRErr').classList.add('on'); return; } if (!S.zip) { show(2); return; } if (!S.assets) { show(3); $('optErr').classList.add('on'); return; }
+    S.first = first.value.trim(); S.email = email.value.trim(); S.phone = digits(phone.value); save();
     sent = true; var btn = $('send'); btn.disabled = true; btn.textContent = 'One moment...';
     var bot = $('website').value ? 'honeypot' : ((Date.now() - T0) < 4000 ? 'too_fast' : '');
     var rec = {
-      stage: 'complete', source: 'request', first_name: S.first, last_name: S.last, email: S.email, phone: '+1' + S.phone,
+      stage: 'complete', source: 'request', first_name: S.first, last_name: '', email: S.email, phone: '+1' + S.phone,
       postal_code: S.zip, retirement_status: S.retire, assets: S.assets, sms_consent: 'yes',
       consent_text: ($('consentText').innerText || $('consentText').textContent || '').replace(/\s+/g, ' ').trim(),
       consent_version: RQ.CONSENT_VERSION, consent_at: new Date().toISOString(),
@@ -228,7 +228,7 @@ input.bad{border-color:#B42318;background:#FFF6F5}
       if (!ok) { try { fetch(RQ.WEBHOOK, { method: 'POST', mode: 'no-cors', keepalive: true, body: body }).catch(function () {}); } catch (x) {} }
     }
     /* the calendar, with their details already filled in (in the frame's address only, never this page's) */
-    var q = new URLSearchParams({ first_name: S.first, last_name: S.last, email: S.email, phone: '+1' + S.phone }).toString();
+    var q = new URLSearchParams({ first_name: S.first, email: S.email, phone: '+1' + S.phone }).toString();
     var src = RQ.CALENDAR + '?' + q, fr = document.createElement('iframe');
     fr.src = src; fr.title = 'Pick a time for your call'; fr.setAttribute('scrolling', 'yes'); $('cal').appendChild(fr); $('calLink').href = src;
     $('h5').textContent = 'Thank you, ' + S.first + '. Now pick a time for your call.';
