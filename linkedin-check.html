@@ -11,14 +11,16 @@
 <title>Free LinkedIn Profile Review for Independent RIAs | Advisor Booking</title>
 <meta name="description" content="Free for independent RIAs: check your LinkedIn headline and About section for potential compliance flags, see how it reads to business owners, and get rewrite ideas. About 60 seconds.">
 <script>
-/* The LinkedIn Profile Check (/linkedin-check). A cold-email link may carry ?email=. It is read here, kept in memory for the form,
-   and taken out of the address bar before anything else on the page runs, so the address never carries it again. */
+/* The LinkedIn Profile Check (/linkedin-check). A cold-email link may carry ?email= and ?linkedinURL=. They are read here,
+   kept in memory for the form, and taken out of the address bar before anything else on the page runs, so the address
+   never carries them again. */
 (function () {
   try {
-    var u = new URL(location.href), e = u.searchParams.get('email');
-    if (e !== null) {
-      window.AB_EST_EMAIL = e;
-      u.searchParams.delete('email');
+    var u = new URL(location.href), e = u.searchParams.get('email'), l = u.searchParams.get('linkedinURL');
+    if (e !== null || l !== null) {
+      if (e !== null) window.AB_EST_EMAIL = e;
+      if (l !== null) window.AB_LC_URL = l;
+      u.searchParams.delete('email'); u.searchParams.delete('linkedinURL');
       history.replaceState(history.state, '', u.pathname + u.search + u.hash);
     }
   } catch (x) {}
@@ -156,6 +158,7 @@ footer.ft{text-align:center;font-size:12.5px;color:var(--muted);padding:30px 0 4
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
+.opt{font-weight:400;color:var(--muted)}
 .ticks{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;padding:0;margin:20px 0 0;font-size:14.5px;color:var(--text)}
 .ticks li::before{content:"\2713";color:var(--g);font-weight:700;margin-right:7px}
 .ta{min-height:200px;resize:vertical;line-height:1.6}
@@ -213,6 +216,12 @@ blockquote.bubble{background:#e7f3ee;border:1px solid #bfe0d3;border-radius:16px
       <div class="err" id="email-e"></div>
     </div>
     <div class="span2">
+      <label class="l" for="liurl">Your LinkedIn profile link <span class="opt">(optional)</span></label>
+      <input class="inp" id="liurl" type="url" inputmode="url" autocomplete="url" maxlength="300" placeholder="linkedin.com/in/yourname" aria-describedby="liurl-h liurl-e">
+      <div class="help" id="liurl-h">LinkedIn does not let tools read profiles automatically, so paste your headline and About below. <a id="liopen" href="#" target="_blank" rel="noopener" hidden>Open my profile in a new tab ↗</a></div>
+      <div class="err" id="liurl-e"></div>
+    </div>
+    <div class="span2">
       <label class="l" for="headline">LinkedIn headline</label>
       <input class="inp" id="headline" type="text" maxlength="220" placeholder="The line under your name" aria-describedby="headline-h headline-e">
       <div class="help" id="headline-h">Copy the line under your name on your profile.</div>
@@ -261,6 +270,17 @@ blockquote.bubble{background:#e7f3ee;border:1px solid #bfe0d3;border-radius:16px
   /* 1. The email from the cold-email link (already removed from the address by the script in the head). */
   var pre = String(window.AB_EST_EMAIL || '').trim().toLowerCase();
   if (pre && pre.length <= 254 && EMAIL.test(pre)) { $('email').value = pre; $('email-h').textContent = 'Filled in from your invitation. Your review appears right here on the page.'; setTimeout(function () { $('headline').focus(); }, 0); }
+  /* The profile link: normalised to https://www.linkedin.com/in/... ; used only for the "open my profile" link and the CRM. */
+  function liNorm(v) {
+    v = String(v || '').trim(); if (!v) return '';
+    try { var u = new URL(/^[a-z][a-z0-9+.-]*:/i.test(v) ? v : 'https://' + v);
+      if (!/^https?:$/.test(u.protocol) || !/^(www\.)?linkedin\.com$/i.test(u.hostname) || u.username || u.password || u.port || !/^\/in\/[a-z0-9_%\-]+\/?$/i.test(u.pathname)) return null;
+      return 'https://www.linkedin.com' + u.pathname.replace(/\/$/, ''); } catch (e) { return null; }
+  }
+  function liShow() { var n = liNorm($('liurl').value), a = $('liopen'); if (n) { a.href = n; a.hidden = false; } else a.hidden = true; }
+  $('liurl').addEventListener('input', liShow);
+  var preLi = String(window.AB_LC_URL || '').slice(0, 300);
+  if (preLi) { $('liurl').value = preLi.trim(); liShow(); if (liNorm(preLi)) $('liurl-h').insertAdjacentHTML('afterbegin', '<b>Profile link filled in from your invitation. Confirm it is yours.</b> '); }
   $('about').addEventListener('input', function () { $('about-n').textContent = $('about').value.length.toLocaleString('en-US'); });
 
   /* 2. Reading and checking the form. */
@@ -268,10 +288,12 @@ blockquote.bubble{background:#e7f3ee;border:1px solid #bfe0d3;border-radius:16px
   function read() {
     var em = $('email').value.trim(), hl = $('headline').value.trim(), ab = $('about').value.trim(), first = null;
     if (!em || em.length > 254 || !EMAIL.test(em)) { setErr('email', 'Enter a valid work email.'); first = first || 'email'; } else setErr('email', '');
+    var li = liNorm($('liurl').value);
+    if (li === null) { setErr('liurl', 'Enter a LinkedIn profile link like linkedin.com/in/yourname, or leave it empty.'); first = first || 'liurl'; } else setErr('liurl', '');
     if (hl.length < 5 || hl.length > 220) { setErr('headline', 'Paste your headline (5 to 220 characters).'); first = first || 'headline'; } else setErr('headline', '');
     if (ab.length < 50 || ab.length > 5000) { setErr('about', 'Paste your About section (50 to 5,000 characters).'); first = first || 'about'; } else setErr('about', '');
     if (first) { $(first).focus(); return null; }
-    return { email: em, headline: hl, about: ab };
+    return { email: em, headline: hl, about: ab, linkedin: li || '' };
   }
 
   /* 3. The checklist. Fixed rules, not AI: every flag quotes the exact words found in the text. A flag is a
@@ -452,7 +474,7 @@ blockquote.bubble{background:#e7f3ee;border:1px solid #bfe0d3;border-radius:16px
       utm_content: utm.utm_content || '', gclid: utm.gclid || '', fbclid: utm.fbclid || '',
       bot_flag: bot ? 'true' : 'false', bot_reason: bot, submitted_at: new Date().toISOString(), funnel_entry: String(C.funnelEntry || ''),
       fbp: (function () { var k = d.cookie.match(/(?:^|;\s*)_fbp=([^;]+)/); return k ? decodeURIComponent(k[1]) : ''; })(),
-      email_consent: 'notice', consent_text: $('notice').textContent.trim(), v: 'li-check',
+      email_consent: 'notice', consent_text: $('notice').textContent.trim(), v: 'li-check', linkedin_url: x.linkedin,
       lc_overall: r.overall, lc_risk_level: r.level, lc_flags: r.flags.length, lc_credibility: r.s.cred, lc_owner_appeal: r.s.appeal, lc_headline: r.s.headline, lc_readiness: r.s.ready });
   }
 
