@@ -25,6 +25,7 @@ LOC = CFG["locationId"]
 NOW = dt.datetime.now(dt.timezone.utc)
 
 STOP_RE = re.compile(r"\b(stop|unsubscribe|remove me|take me off|opt ?out|do not (?:contact|email|text) me|don'?t (?:contact|email|text) me|not interested|quit|cancel)\b", re.I)
+AUTO_REPLY_RE = re.compile(r"(?i)(^(automatic reply|auto(matic)?[- ]?reply|autoreply|out of (the )?office|ooo\b)|\b(i will be|i am|i'm) (out of the office|away|traveling)\b|limited access to (my )?email|will respond (to your email )?(when|upon) (i|my) return)")
 AUTO_SUBJ_RE = re.compile(r"^(invitation|updated invitation|cancell?ed|accepted|declined|new ab lead|your call is confirmed|here is why you may want)", re.I)
 AUTO_SOURCES = {"workflow", "campaign", "bulk_actions", "bulk_action", "automation", "trigger_link", "review_request"}
 
@@ -209,7 +210,8 @@ def main():
                     subj = ""
             else:
                 subj = m.get("subject") or ""
-            automated = src in AUTO_SOURCES or bool(AUTO_SUBJ_RE.match(subj or ""))
+            automated = src in AUTO_SOURCES or bool(AUTO_SUBJ_RE.match(subj or "")) or (
+                m.get("direction") == "inbound" and bool(AUTO_REPLY_RE.search((subj or "") + "\n" + plain(body_html)[:400])))
             text = plain(re.sub(r"(?i)<br\s*/?>", "\n", body_html))
             if m.get("direction") == "outbound" and mt == "TYPE_EMAIL":
                 q = quoted_inbound(text, tzname)
@@ -227,6 +229,8 @@ def main():
                 # Decide from the sender address itself; the bridge's own fromMe flag is not trusted.
                 direction = "outbound" if any(("@" + d) in sender for d in CFG["internalEmailDomains"]) else "inbound"
                 if any(e[0] and when and abs((e[0] - when).total_seconds()) < 180 and e[1] == direction for e in events):
+                    continue
+                if direction == "inbound" and AUTO_REPLY_RE.search((t.get("subject") or "") + "\n" + (gmsg.get("body") or "")[:400]):
                     continue
                 events.append((when, direction, "email", own_words(gmsg.get("body") or ""), "Gmail", t.get("subject") or ""))
         events = [e for e in events if e[0]]
@@ -300,14 +304,33 @@ def main():
             k = " / ".join(stage_name.get(o.get("pipelineStageId"), ("?", "?")))
             stage_counts[k] = stage_counts.get(k, 0) + 1
 
+    sys.path.insert(0, HERE)
+    import google_ads, karat, stripe_reader
+    gads, gads_err = google_ads.snapshot()
+    if gads_err:
+        notes.append(f"Google Ads: {gads_err}.")
+    bank, bank_err = karat.snapshot()
+    if bank_err:
+        notes.append(f"Karat: {bank_err}.")
+
+    stripe, stripe_err = stripe_reader.snapshot()
+    if stripe_err:
+        notes.append(f"Stripe: {stripe_err}.")
+
     data = {
         "builtAt": NOW.isoformat(),
+        "stripe": stripe,
+        "googleAds": gads,
+        "karat": bank,
         "timezone": tzname,
         "business": CFG["businessName"],
         "sources": {
             "GoHighLevel": "live",
             "Gmail": "live" if gm else "not connected",
-            "Google Ads": "not connected", "LinkedIn Ads": "not connected", "Meta Ads": "not connected",
+            "Google Ads": "live" if gads else "not in this run",
+            "Karat": "live" if bank else "not connected",
+            "Stripe": "live" if stripe else "not in this run",
+            "LinkedIn Ads": "not connected", "Meta Ads": "not connected",
         },
         "counts": {
             "contacts": len(contacts), "prospects": len(prospects),

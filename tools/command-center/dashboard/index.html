@@ -162,7 +162,7 @@ function render(D){
   if(age>=26) sub.append(el('span',null,'. This is '+age+' hours old, so treat it as stale.'));
   const chips=$('#chips');
   Object.entries(D.sources).forEach(([n,s])=>{const c=el('span','chip'+(s==='live'?' on':''));c.append(el('i'),document.createTextNode(n+(s==='live'?'':': '+s)));c.title=n+': '+s;chips.appendChild(c);});
-  $('#foot').textContent='Sources: GoHighLevel sub-account '+(D.sources.Gmail==='live'?'and Gmail (nick@advisorbooking.com)':'only, Gmail not connected yet');
+  $('#foot').textContent='Live in this refresh: '+Object.entries(D.sources).filter(([n,s])=>s==='live').map(([n])=>n).join(', ')+'.';
 
   const g=el('div','grid'); $('#main').appendChild(g);
 
@@ -181,7 +181,7 @@ function render(D){
     r.append(el('div','wn',String(i+1)));
     const nm=el('div'); const t=el('div','wnm',p.name&&p.name!=='not in CRM'?p.name:p.email); t.append(el('span','caret','▶')); nm.append(t);
     nm.append(el('div','wem',(p.name&&p.name!=='not in CRM')?p.email:'Name not in CRM')); r.append(nm);
-    r.append(p.dealValue?el('div','wv',money(p.dealValue)):el('div','wv miss','No deal in CRM'));
+    r.append(p.dealValue?el('div','wv',money(p.dealValue)):el('div','wv miss',p.stage?'Deal open, no value set':'No deal in CRM'));
     const q=el('div','wq',(p.daysQuiet==null?'no conversation':daysSince(p.lastContact)+' days quiet')); q.append(el('br'));
     q.append(el('span','tag '+(p.spokeLast==='them'?'them':'us'),p.spokeLast==='them'?'THEY SPOKE LAST':'YOU SPOKE LAST')); r.append(q);
     r.append(el('div','wy',whyLine(p,tz)));
@@ -222,7 +222,7 @@ function render(D){
   });
   const tot=D.five.reduce((a,b)=>a+(b.dealValue||0),0);
   const wf=el('div','wfoot');
-  const s1=el('span'); s1.append(tot?'These five are worth ':'Deal value of these five: ',el('b',null,tot?money(tot):'MISSING'),tot?' together.':' (none has an opportunity in GoHighLevel)');
+  const s1=el('span'); s1.append(tot?'These five are worth ':'Deal value of these five: ',el('b',null,tot?money(tot):'MISSING'),tot?' together.':(D.five.some(p=>p.stage)?' (no dollar value set on their opportunities in GoHighLevel)':' (none has an opportunity in GoHighLevel)'));
   const s2=el('span'); s2.append('Last refresh ',el('b',null,fmtStamp(D.builtAt,tz)));
   wf.append(s1,s2); w.append(wf);
   if(D.skipped.length){const sk=el('p','cs','Skipped: '+D.skipped.map(s=>s.name+' ('+s.why+')').join(', ')); w.append(sk);}
@@ -236,6 +236,46 @@ function render(D){
   g.append(tile('Quiet '+D.staleDays+'+ days',C.staleCount?money(C.staleValue)+' / '+C.staleCount:'0',C.staleCount?'deals nobody has touched':'nobody has gone that long yet'));
   g.append(tile('Founding seats sold',F.sold+' of '+F.total,'from the site counters, as of '+F.asOf));
 
+
+  /* ---------- money: Stripe + Karat ---------- */
+  const S=D.stripe, K=D.karat;
+  const mt=(k,v,d,miss)=>{const c=el('div','card c3');c.append(el('div','k',k),el('div','v'+(miss?' miss':''),v),el('div','d',d));return c;};
+  g.append(mt('Collected, 30 days',S?money(S.collected30):'MISSING',S?(S.collected30?'from Stripe':'no Stripe payments yet')+(S.source&&S.source.indexOf('chat')>-1?', as of '+fmtDate(S.asOf,tz):''):'Stripe not in this run',!S));
+  g.append(mt('Checking balance',K?money(K.balanceTotal):'MISSING',K?'Karat '+K.accounts.map(a=>a.name).join(', '):'Karat not connected',!K));
+  g.append(mt('Money out, 30 days',K?money(K.moneyOut30):'MISSING',K?'from Karat checking. Card charges not included':'Karat not connected',!K));
+  const G=D.googleAds;
+  g.append(mt('Google Ads, 30 days',G?money(G.spend30):'MISSING',G?(G.conversions30?money(G.costPerConversion30)+' per qualified lead':G.clicks30+' clicks, no qualified leads yet'):'Google Ads not in this run',!G));
+
+  /* ---------- Google Ads detail ---------- */
+  const ga=el('section','card c7'); ga.id='google-ads';
+  ga.append(el('h2','ct','Google Ads'));
+  if(!G){ga.append(el('p','cs','MISSING. This refresh could not read Google Ads. '+(D.notes.find(n=>n.indexOf('Google Ads')===0)||'')));}
+  else{
+    ga.append(el('p','cs','Last 30 days. Conversions count only "'+(G.primaryConversion[0]||'not set')+'", the qualified-lead event on /qualified. Budget '+money(G.dailyBudgetTotal)+' a day across live campaigns.'));
+    const tw=el('div','tw'),t=el('table'),hr=el('tr');
+    ['Campaign','Status','Budget/day','Spend','Clicks','Qualified leads'].forEach(h=>hr.append(el('th',null,h)));
+    const th=el('thead');th.append(hr);t.append(th);const tb=el('tbody');
+    G.campaigns.forEach(c=>{const tr=el('tr');[c.name.replace(/^US \| Search \| /,''),c.status==='ENABLED'?(c.serving==='SERVING'?'Serving':c.serving):c.status,money(c.dailyBudget),money(c.spend30),String(c.clicks30),String(c.conversions30)].forEach(v=>tr.append(el('td',null,v)));tb.append(tr);});
+    t.append(tb);tw.append(t);ga.append(tw);
+    const r=G.adReview, rv=el('p','cs'); rv.style.marginTop='10px';
+    rv.textContent='Ad review: '+(r.approved||0)+' approved'+(r['under review']?', '+r['under review']+' under review':'')+(r.disapproved?', '+r.disapproved+' disapproved':'')+'.'+(G.adsNotApproved.length?' Waiting: '+G.adsNotApproved.join('; ')+'.':'');
+    ga.append(rv);
+    if(G.topSearchTerms.length){const st=el('p','cs');st.textContent='Top search terms by spend: '+G.topSearchTerms.slice(0,5).map(x=>x.term+' ('+money(x.spend)+', '+x.clicks+' clicks)').join('; ')+'.';ga.append(st);}
+    else ga.append(el('p','cs','No search terms yet. Google needs impressions first.'));
+  }
+  g.append(ga);
+
+  const kc=el('section','card c5'); kc.id='karat';
+  kc.append(el('h2','ct','Karat checking'));
+  if(!K){kc.append(el('p','cs','MISSING. '+(D.notes.find(n=>n.indexOf('Karat')===0)||'Karat not connected.')));}
+  else{
+    kc.append(el('p','cs','Last '+K.windowDays+' days, newest first. '+K.note));
+    const ul=el('ul','list'); if(!K.recent.length) ul.append(el('li',null,'No transactions in this window.'));
+    K.recent.forEach(x=>ul.append(el('li',null,x.date+'  '+(x.amount<0?'-':'+')+money(Math.abs(x.amount))+'  '+x.description+(x.status==='pending'?' (pending)':''))));
+    kc.append(ul);
+  }
+  g.append(kc);
+
   /* ---------- chart ---------- */
   const cc=el('section','card c7'); cc.id='new-prospects';
   cc.append(el('h2','ct','New prospects added, weekly'),el('p','cs','Contacts created in GoHighLevel per week, your own test contacts left out. Last 8 weeks.'));
@@ -246,7 +286,7 @@ function render(D){
   const ms=el('section','card c5'); ms.id='not-connected';
   ms.append(el('h2','ct','Not connected yet'),el('p','cs','These read MISSING until the source is connected. No number is estimated.'));
   const ul=el('ul','list');
-  [['Ad spend and cost per lead','Google Ads, LinkedIn Ads, Meta Ads'],['Booked and attended calls','iClosed or GoHighLevel calendar'],['Their replies in Gmail','the Gmail bridge for nick@advisorbooking.com']].forEach(([a,b])=>{
+  [['LinkedIn and Meta ad spend','LinkedIn Ads, Meta Ads'],['Karat Card charges by vendor','QuickBooks sync or a Karat card CSV'],['Booked and attended calls','iClosed or GoHighLevel calendar'],['Their replies in Gmail','the Gmail bridge for nick@advisorbooking.com']].forEach(([a,b])=>{
     if(a.indexOf('Gmail')>-1 && D.sources.Gmail==='live') return;
     const li=el('li'); li.append(el('b',null,a+': '),document.createTextNode('MISSING, filled by '+b)); ul.append(li);});
   ms.append(ul);
