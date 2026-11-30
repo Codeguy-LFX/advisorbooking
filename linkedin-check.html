@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Free LinkedIn Profile Review for Independent RIAs | Advisor Booking</title>
+<meta name="description" content="Free for independent RIAs: check your LinkedIn headline and About section for potential compliance flags, see how it reads to business owners, and get rewrite ideas. About 60 seconds.">
+<script>
+/* The LinkedIn Profile Check (/linkedin-check). A cold-email link may carry ?email=. It is read here, kept in memory for the form,
+   and taken out of the address bar before anything else on the page runs, so the address never carries it again. */
+(function () {
+  try {
+    var u = new URL(location.href), e = u.searchParams.get('email');
+    if (e !== null) {
+      window.AB_EST_EMAIL = e;
+      u.searchParams.delete('email');
+      history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+    }
+  } catch (x) {}
+})();
+</script>
+<link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/geist.css">
+<link rel="stylesheet" href="/assets/kit.css">
+<script>
+/* No font flicker, as on the paid pages: the first paint waits until Geist and Geist Mono are ready (300 ms at most). */
+(function (w, d) {
+  var h = d.documentElement, t;
+  if (!d.fonts || !d.fonts.load || !w.Promise) return;
+  function go() { clearTimeout(t); h.classList.remove('est-wait'); }
+  h.classList.add('est-wait'); t = setTimeout(go, 300);
+  Promise.all([d.fonts.load('500 16px Geist'), d.fonts.load('500 12px "Geist Mono"')]).then(go, go);
+})(window, document);
+</script>
+<script src="/assets/config.js"></script>
+<script src="/assets/gads.js" async></script>
+<script src="/assets/leadsy.js" async></script>
+<style>
+:root{--g:#0f7a62;--g2:#2fbf8f;--g-soft:#e7f3ee;--g-line:#bfe0d3;--ink:#0d0f0e;--text:#2a2f2d;--muted:#646c68;--line:#e6eae8;--red:#b42318}
+.est-wait body{visibility:hidden}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--f-sans);color:var(--ink);background:linear-gradient(#eef6f2,#fff 420px,#fafbfa);line-height:1.5}
+h1,h2,h3,h4{margin:0}
+a{color:var(--g)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.pv{background:#0f172a;color:#e2e8f0;font-size:12.5px;text-align:center;padding:8px 16px}
+.pv b{color:#2fbf8f}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.top .k-brand{color:var(--ink)}.top .k-brand svg{width:30px;height:30px}
+.top small{font-size:12px;color:var(--muted);font-weight:500}
+.hero{text-align:center;max-width:760px;margin:0 auto;padding:18px 0 28px}
+.chip{display:inline-block;border:1px solid var(--g-line);background:var(--g-soft);color:#0b6551;font-size:12px;font-weight:600;border-radius:999px;padding:4px 12px}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.08;letter-spacing:-.025em;margin:18px 0 0;font-weight:800}
+h1 span{color:var(--g)}
+.lede{font-size:18px;color:#475569;max-width:640px;margin:18px auto 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 40px -20px rgba(2,44,34,.18)}
+form.est{max-width:680px;margin:0 auto;padding:26px}
+.grid{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}.span2{grid-column:span 2}}
+label.l{display:block;font-size:14px;font-weight:600;color:#334155;margin-bottom:6px}
+.inp{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px;outline:0;transition:border-color .15s,box-shadow .15s}
+.inp:focus{border-color:var(--g);box-shadow:0 0 0 4px #e7f3ee}
+.inp[aria-invalid=true]{border-color:var(--red)}
+.help{font-size:12.5px;color:var(--muted);margin-top:5px}
+.err{font-size:13px;color:var(--red);margin-top:5px}
+.err:empty{display:none}
+.suffix{position:relative}.suffix .inp{padding-right:36px}.suffix i{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--muted)}
+.prefix{position:relative}.prefix .inp{padding-left:28px}.prefix i{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--muted)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#475569}
+.check input{margin-top:3px;width:18px;height:18px;accent-color:var(--g)}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;margin-top:22px;border:0;border-radius:12px;background:var(--g);color:#fff;font:inherit;font-weight:650;font-size:16.5px;padding:15px 24px;cursor:pointer;transition:background .15s}
+.btn:hover{background:#0b6551}.btn:focus-visible{outline:0;box-shadow:0 0 0 4px #bfe0d3}.btn:disabled{opacity:.6;cursor:not-allowed}
+.spin{width:16px;height:16px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.foot-note{text-align:center;font-size:12.5px;color:var(--muted);margin:14px 0 0}
+.loading{max-width:680px;margin:22px auto 0;padding:22px 26px}
+.loading ol{list-style:none;margin:0;padding:0}
+.loading li{display:flex;gap:10px;align-items:center;padding:6px 0;color:#94a3b8;font-size:15px}
+.loading li.on{color:var(--ink);font-weight:550}.loading li.done{color:var(--g)}
+.loading li::before{content:"";width:9px;height:9px;border-radius:50%;background:#cbd5e1;flex:none}
+.loading li.on::before{background:var(--g2);box-shadow:0 0 0 4px #e7f3ee}.loading li.done::before{background:var(--g)}
+.report{padding:34px 0 110px}
+@media(min-width:768px){.report{padding-bottom:48px}}
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px}
+.rhead h2{font-size:clamp(26px,4.5vw,38px);line-height:1.1;letter-spacing:-.02em;margin:0;font-weight:800;outline:0}
+.rhead p{margin:6px 0 0;color:var(--muted)}
+.ghost{background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:9px 14px;font:inherit;font-size:14px;font-weight:600;color:#334155;cursor:pointer}
+.ghost:hover{border-color:var(--g);color:var(--g)}
+.row3{display:grid;gap:16px;grid-template-columns:1fr;margin-top:26px}
+@media(min-width:860px){.row3{grid-template-columns:repeat(3,1fr)}}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.box h3{font-size:14px;font-weight:650;color:#475569;margin:0}
+.big{font-size:32px;font-weight:750;letter-spacing:-.02em;color:var(--g);margin-top:10px;line-height:1.1}
+.sub{font-size:13px;color:var(--muted);margin-top:6px}
+.ring{display:flex;gap:18px;align-items:center}
+.ring svg{width:112px;height:112px;flex:none}
+.ring .n{font-size:30px;font-weight:800;fill:var(--g)}.ring .d{font-size:11px;fill:var(--muted)}
+.badge{display:inline-block;background:var(--g-soft);color:#0b6551;border:1px solid var(--g-line);border-radius:999px;padding:3px 11px;font-weight:650;font-size:14px;margin-top:10px}
+.badge.sm{font-size:11.5px;padding:2px 9px;margin:0}
+.metrics{display:grid;gap:16px;grid-template-columns:1fr;margin-top:16px}
+@media(min-width:600px){.metrics{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.metrics{grid-template-columns:repeat(3,1fr)}}
+section.sec{margin-top:40px}
+section.sec>h3{font-size:21px;letter-spacing:-.015em;margin:0 0 6px;font-weight:750}
+section.sec>p.intro{margin:0 0 16px;color:var(--muted);font-size:14.5px}
+table.sc{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14.5px}
+table.sc th,table.sc td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line)}
+table.sc th:first-child,table.sc td:first-child{text-align:left}
+table.sc thead th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:#f8fafc;font-weight:600}
+table.sc tr.base td{background:var(--g-soft);font-weight:650}
+.scwrap{overflow-x:auto}
+.segs{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:720px){.segs{grid-template-columns:1fr 1fr}}
+.seg{position:relative}
+.seg.top{box-shadow:0 0 0 2px var(--g2)}
+.seg .pr{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.seg h4{margin:0;font-size:17px}
+.seg p{margin:10px 0 0;font-size:14.5px;color:var(--text)}
+.seg p b{color:var(--ink)}
+.angles{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:900px){.angles{grid-template-columns:repeat(3,1fr)}}
+.ang .ch{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;font-weight:650;color:var(--g)}
+.ang h4{margin:6px 0 10px;font-size:16px}
+.ang blockquote{margin:0;background:#f8fafc;border-radius:10px;padding:14px;font-size:14px;font-style:italic;color:#334155}
+.ang .rv{font-size:12.5px;color:#0b6551;margin-top:10px}
+.ang .ghost{margin-top:12px;font-size:13px;padding:7px 12px}
+ul.str{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.str li{display:flex;gap:10px;font-size:15px}
+ul.str li::before{content:"";flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;background:var(--g2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.5 2.5L14 7.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+details.asm{background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 18px}
+details.asm summary{cursor:pointer;font-weight:650;padding:12px 0}
+details.asm ul{margin:0 0 14px;padding-left:20px;font-size:14px;color:var(--text)}
+.cta{margin-top:40px;border-radius:24px;background:#0d0f0e;color:#fff;text-align:center;padding:36px 24px}
+.cta h3{font-size:clamp(24px,4vw,32px);margin:0;letter-spacing:-.02em;font-weight:750}
+.cta p{color:#bfe0d3;max-width:640px;margin:14px auto 0}
+.cta .go{display:inline-flex;align-items:center;justify-content:center;min-height:50px;margin-top:22px;background:#fff;color:#0b6551;font-weight:750;font-size:17px;border-radius:12px;padding:12px 34px;text-decoration:none}
+.cta .go:hover{background:#e7f3ee}
+.cta .go:focus-visible{outline:0;box-shadow:0 0 0 4px var(--g2)}
+.cta .commit{font-size:14px;color:#e7f3ee;margin-top:22px}
+.cta .fine{font-size:12px;color:#2fbf8f;margin-top:8px}
+.disc{font-size:12.5px;color:var(--muted);margin-top:32px;border-top:1px solid var(--line);padding-top:18px}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+.sticky .go{display:flex;justify-content:center;background:var(--g);color:#fff;font-weight:700;border-radius:12px;padding:13px;text-decoration:none}
+@media(min-width:768px){.sticky{display:none}}
+footer.ft{text-align:center;font-size:12.5px;color:var(--muted);padding:30px 0 40px}
+.fade{animation:fu .5s ease-out both}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}.spin{animation-duration:2s}}
+[hidden]{display:none!important}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.ticks{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;padding:0;margin:20px 0 0;font-size:14.5px;color:var(--text)}
+.ticks li::before{content:"\2713";color:var(--g);font-weight:700;margin-right:7px}
+.ta{min-height:200px;resize:vertical;line-height:1.6}
+.row2{display:grid;gap:16px;grid-template-columns:1fr;margin-top:26px}
+@media(min-width:760px){.row2{grid-template-columns:1.2fr 1fr}}
+.mrow{display:flex;align-items:center;gap:12px}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:650;border:1px solid transparent;white-space:nowrap}
+.tag.ok{background:#e7f3ee;color:#0b6551;border-color:#bfe0d3}.tag.mid{background:#fef6e7;color:#8a5a00;border-color:#f4dca8}.tag.bad{background:#fdecea;color:#b42318;border-color:#f6c9c4}
+.big.v-mid{color:#8a5a00}.big.v-bad{color:#b42318}
+.big-tag{font-size:18px;padding:5px 16px;margin-top:12px}
+.bar{height:8px;border-radius:99px;background:#eef1ef;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;transition:width .7s}
+.bar i.ok{background:var(--g)}.bar i.mid{background:#d99a1e}.bar i.bad{background:#d24a3c}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.flags{display:grid;gap:14px}
+.flag{background:#fffaf0;border:1px solid #f4dca8;border-left:4px solid #d99a1e;border-radius:12px;padding:16px 18px}
+.flag .fh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.flag q{font-weight:700;font-size:16px}.flag .fm{font-size:12.5px;color:var(--muted);margin-top:4px}
+.flag p{margin:8px 0 0;font-size:14.5px}.flag .try b{color:var(--g)}.flag .ask{font-size:12.5px;color:var(--muted)}
+.okbox{background:#e7f3ee;border-color:#bfe0d3;color:#0b6551}
+.three{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:960px){.three{grid-template-columns:repeat(3,1fr)}}
+.col h4{font-size:16px;margin:0 0 10px;padding-top:2px}
+.col{border-top:4px solid var(--g)}
+.three .col:nth-child(2){border-top-color:#d24a3c}
+.lst{list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:14.5px}
+.lst li{padding-left:22px;position:relative}
+.lst.ok li::before{content:"\2713";position:absolute;left:0;color:var(--g);font-weight:700}
+.lst.bad li::before{content:"!";position:absolute;left:5px;color:#b42318;font-weight:800}
+.lst.rec li{padding-left:0}
+mark{background:#fef3c7;color:inherit;border-radius:4px;padding:0 2px}
+blockquote.plain{font-style:normal}
+blockquote.pre{white-space:pre-wrap}
+blockquote.bubble{background:#e7f3ee;border:1px solid #bfe0d3;border-radius:16px;font-style:normal}
+</style>
+</head>
+<body>
+<div class="pv" id="pv" hidden><b>PREVIEW</b> · not live, not linked anywhere · nothing you type here is saved or sent</div>
+<div class="wrap">
+<header class="top"><a class="k-brand k-brand--full" href="/" aria-label="Advisor Booking home"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="5" width="26" height="24" rx="6" fill="#0d0f0e"/><rect x="6" y="12" width="20" height="14" rx="3" fill="#fff"/><rect x="9.5" y="2" width="3" height="7" rx="1.5" fill="#fff"/><rect x="19.5" y="2" width="3" height="7" rx="1.5" fill="#fff"/><rect x="15" y="15" width="8" height="8" rx="2" fill="#0F7A62"/><path d="M16.9 19.1l1.5 1.5 2.8-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Advisor Booking</span></a><small>Built for independent RIAs</small></header>
+
+<div id="intro">
+<section class="hero">
+  <span class="chip">Free LinkedIn profile review for independent RIAs</span>
+  <h1>Does your LinkedIn profile build trust, <span>or raise questions?</span></h1>
+  <p class="lede">Paste your headline and About section. See potential compliance flags, how your profile reads to business owners, and rewrites you can adapt, in about 60 seconds.</p>
+  <ul class="ticks"><li>Potential compliance flags</li><li>Business-owner first impression</li><li>Copy-ready rewrite ideas</li></ul>
+</section>
+
+<form class="est card" id="f" novalidate method="dialog" onsubmit="return false">
+  <div class="grid">
+    <div class="span2">
+      <label class="l" for="email">Work email</label>
+      <input class="inp" id="email" type="email" autocomplete="email" maxlength="254" placeholder="you@yourfirm.com" aria-describedby="email-h email-e">
+      <div class="help" id="email-h">Your review appears right here on the page.</div>
+      <div class="err" id="email-e"></div>
+    </div>
+    <div class="span2">
+      <label class="l" for="headline">LinkedIn headline</label>
+      <input class="inp" id="headline" type="text" maxlength="220" placeholder="The line under your name" aria-describedby="headline-h headline-e">
+      <div class="help" id="headline-h">Copy the line under your name on your profile.</div>
+      <div class="err" id="headline-e"></div>
+    </div>
+    <div class="span2">
+      <label class="l" for="about">About section</label>
+      <textarea class="inp ta" id="about" rows="9" maxlength="5000" placeholder="Paste your About section" aria-describedby="about-h about-e"></textarea>
+      <div class="help" id="about-h"><span id="about-n">0</span> / 5,000 characters. Paste your own public profile text only: no client names, account details or anything confidential.</div>
+      <div class="err" id="about-e"></div>
+    </div>
+    <div class="hp" aria-hidden="true"><label>Website <input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+  </div>
+  <button class="btn" id="go" type="submit"><span id="go-l">Check My Profile</span></button>
+  <p class="foot-note" id="notice">By getting your review, you agree that Advisor Booking may email you about it and about our services. You can unsubscribe at any time. See our <a href="/privacy">Privacy Policy</a>.</p>
+  <p class="foot-note">Your profile text is checked in your browser and is not saved. An automated educational review, not legal advice.</p>
+</form>
+
+<div class="loading card" id="load" role="status" aria-live="polite" hidden>
+  <ol>
+    <li>Reviewing your profile language…</li>
+    <li>Checking clarity and business-owner appeal…</li>
+    <li>Preparing your rewrite ideas…</li>
+  </ol>
+</div>
+</div>
+
+<main class="report" id="report" hidden></main>
+</div>
+
+<div class="sticky" id="sticky" hidden><a class="go" href="/fit-check" data-cta="sticky">Get Started</a></div>
+<footer class="k-legal">
+<p class="k-legal__links"><a href="/privacy" target="_blank" rel="noopener">Privacy</a><a href="/terms" target="_blank" rel="noopener">Terms</a></p>
+<p class="k-legal__disc">Advisor Booking is a marketing and appointment-setting company. We are not an investment adviser or a law firm. Nothing on this page is investment, legal or compliance advice, or a promise of new clients, assets, or performance.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var d = document, $ = function (id) { return d.getElementById(id); };
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  /* The same file is the review copy at /preview/profile-check/: there it shows the PREVIEW bar and sends nothing. */
+  var PREVIEW = /^\/preview\//.test(location.pathname);
+  if (PREVIEW) $('pv').hidden = false;
+
+  /* 1. The email from the cold-email link (already removed from the address by the script in the head). */
+  var pre = String(window.AB_EST_EMAIL || '').trim().toLowerCase();
+  if (pre && pre.length <= 254 && EMAIL.test(pre)) { $('email').value = pre; $('email-h').textContent = 'Filled in from your invitation. Your review appears right here on the page.'; setTimeout(function () { $('headline').focus(); }, 0); }
+  $('about').addEventListener('input', function () { $('about-n').textContent = $('about').value.length.toLocaleString('en-US'); });
+
+  /* 2. Reading and checking the form. */
+  function setErr(id, m) { $(id + '-e').textContent = m || ''; $(id).setAttribute('aria-invalid', m ? 'true' : 'false'); }
+  function read() {
+    var em = $('email').value.trim(), hl = $('headline').value.trim(), ab = $('about').value.trim(), first = null;
+    if (!em || em.length > 254 || !EMAIL.test(em)) { setErr('email', 'Enter a valid work email.'); first = first || 'email'; } else setErr('email', '');
+    if (hl.length < 5 || hl.length > 220) { setErr('headline', 'Paste your headline (5 to 220 characters).'); first = first || 'headline'; } else setErr('headline', '');
+    if (ab.length < 50 || ab.length > 5000) { setErr('about', 'Paste your About section (50 to 5,000 characters).'); first = first || 'about'; } else setErr('about', '');
+    if (first) { $(first).focus(); return null; }
+    return { email: em, headline: hl, about: ab };
+  }
+
+  /* 3. The checklist. Fixed rules, not AI: every flag quotes the exact words found in the text. A flag is a
+        potential issue for the firm's compliance team to look at, not a finding that a rule was broken. */
+  var RULES = [
+    { cat: 'Performance claim', sev: 'High', w: 30,
+      re: /\b(?:beat(?:s|ing)? the market|outperform(?:s|ed|ing)?(?: the market)?|market[- ]beating|consistent(?:ly)? (?:high |strong )?returns?|above[- ]average returns?|double your (?:money|wealth|portfolio)|grow your (?:wealth|money|portfolio) by|\d+(?:\.\d+)?\s?%\s*(?:annual |average |yearly )?(?:returns?|growth|gains?|per year|a year|annually))\b/gi,
+      why: 'Mentions results or returns. Performance claims need specific context and disclosures under the SEC Marketing Rule.',
+      alt: 'Describe your planning process instead of results, for example: "We build a written plan and review it with you each year."' },
+    { cat: 'Guarantee or promise', sev: 'High', w: 30,
+      re: /\b(?:guarantee[ds]?|promise[ds]?|risk[- ]free|no[- ]risk|can'?t lose|never lose|protect (?:your |you from )?(?:money |assets )?(?:from )?(?:any )?loss(?:es)?|safe (?:investments?|returns?))\b/gi,
+      why: 'Sounds like a promise of an outcome. Promises about investment results are a common compliance concern.',
+      alt: 'Say what you do, not what will happen, for example: "I help you make decisions with a clear view of the trade-offs."' },
+    { cat: 'Testimonial or endorsement', sev: 'Review', w: 20,
+      re: /\b(?:(?:my |our )?clients (?:love|say|rave|tell (?:me|us))|5[- ]star|five[- ]star (?:reviews?|rated|service)|testimonials?|(?:rated|reviewed) (?:by|as)|recommended by)\b/gi,
+      why: 'Reads as a testimonial or endorsement. These are allowed, but only with specific disclosures and conditions.',
+      alt: 'Describe how you work with clients, for example: "I focus on clear communication and a steady planning process."' },
+    { cat: 'Award or ranking', sev: 'Review', w: 20,
+      re: /\b(?:award[- ]winning|awarded|ranked (?:#?\d+|among|one of|in)|named (?:to|one of|a top)|forbes|barron'?s|five star wealth manager|top \d+ (?:advisors?|wealth managers?|firms?))\b/gi,
+      why: 'Mentions an award or ranking. Third-party ratings need the date, who gave it and how, and whether anything was paid.',
+      alt: 'Remove it from the profile, or keep it only with the disclosures your compliance team requires.' },
+    { cat: 'Unsupported superlative', sev: 'Review', w: 12,
+      re: /(?:#1\b|\bnumber one\b|\bno\. ?1\b|\bbest\b(?!\s+interests?)|\btop[- ](?:rated|performing|ranked|tier|advisors?|wealth (?:managers?|advisors?)|financial (?:advisors?|planners?))\b|\bleading (?:wealth|financial|advisors?|firm|provider|expert)\b|\bpremier\b|\belite\b|\bworld[- ]class\b|\bunmatched\b|\bunparalleled\b|\bsecond to none\b)/gi,
+      why: 'A superlative like "best" or "top" needs proof. Without it, it can read as misleading.',
+      alt: 'Replace with a plain, checkable fact, for example "Independent financial advisor" or "CFP® professional since [year]".' }
+  ];
+  var BUZZ = /\b(passionate|holistic|synerg\w*|leverag\w*|solutions?|empower\w*|tailored|bespoke|comprehensive|cutting[- ]edge|innovative|dedicated|seamless|robust|best[- ]in[- ]class|one[- ]stop)\b/gi;
+  var CRED = /\b(CFP|CFA|ChFC|CPA|CIMA|CPWA|RICP|AIF|CLU|EA|CEPA|CEP)\b®?/g;
+  var AUD = /\b(business owners?|owners? of (?:a |closely held )?(?:business|compan)\w*|founders?|entrepreneurs?|small[- ]business|privately held|closely held)\b/i;
+  var AUD_OTHER = /\b(physicians?|doctors?|dentists?|attorneys?|lawyers?|executives?|retirees?|pre[- ]retirees?|families|widows?|engineers?|tech employees|professionals?)\b/i;
+  var TOPICS = /\b(exit|sale of (?:your|the|a) (?:business|company)|selling (?:your|the|a) (?:business|company)|succession|owner(?:'s)? compensation|cash flow|tax\w*|retirement plans?|401\(k\)s?|cash balance|key person|buy[- ]sell|valuation|liquidity event|estate)\b/gi;
+  var ROLE = /\b(financial advisor|financial adviser|financial planner|wealth (?:manager|advisor|adviser)|investment (?:advisor|adviser)|RIA|planner|advisor|adviser)\b/i;
+  var INVITE = /\b(connect|reach out|message me|send me a (?:note|message)|happy to (?:talk|chat|help)|let'?s talk|get in touch|book a (?:call|time))\b/i;
+
+  function clamp(v) { return Math.max(0, Math.min(100, Math.round(v))); }
+  function analyze(x) {
+    var flags = [], seen = {}, risk = 0;
+    [['headline', x.headline], ['about', x.about]].forEach(function (pair) {
+      RULES.forEach(function (r) {
+        r.re.lastIndex = 0; var m;
+        while ((m = r.re.exec(pair[1])) && flags.length < 10) {
+          var k = pair[0] + '|' + m[0].toLowerCase(); if (seen[k]) continue; seen[k] = 1;
+          flags.push({ phrase: m[0], where: pair[0] === 'headline' ? 'Headline' : 'About', cat: r.cat, sev: r.sev, why: r.why, alt: r.alt });
+          risk += r.w;
+        }
+      });
+    });
+    var all = x.headline + '\n' + x.about, lowerAbout = x.about.toLowerCase();
+    var creds = (all.match(CRED) || []).map(function (c) { return c.replace('®', ''); }).filter(function (c, i, a) { return a.indexOf(c) === i; });
+    var buzz = (all.match(BUZZ) || []).map(function (b) { return b.toLowerCase(); }).filter(function (c, i, a) { return a.indexOf(c) === i; });
+    var topics = (all.match(TOPICS) || []).map(function (t) { return t.toLowerCase(); }).filter(function (c, i, a) { return a.indexOf(c) === i; });
+    var years = /\b\d{1,2}\+?\s+years\b|\bsince (?:19|20)\d\d\b/i.test(all);
+    var firstPerson = (x.about.match(/\b(I|I'm|I've|my|me)\b/g) || []).length;
+    var youCount = (x.about.match(/\b(you|your|you're)\b/gi) || []).length, weCount = (x.about.match(/\b(we|our|us)\b/gi) || []).length;
+    var owners = AUD.test(all), ownersInHeadline = AUD.test(x.headline), otherAud = AUD_OTHER.test(all), audHeadline = ownersInHeadline || AUD_OTHER.test(x.headline);
+    var invite = INVITE.test(x.about), role = ROLE.test(x.headline), roleMatch = (x.headline.match(ROLE) || all.match(ROLE) || [''])[0];
+    var superInHeadline = flags.some(function (f) { return f.where === 'Headline'; });
+
+    var s = {};
+    s.risk = clamp(risk);
+    s.cred = clamp(40 + (creds.length ? 15 : 0) + (years ? 10 : 0) + (firstPerson >= 2 ? 10 : 0) + (x.about.length >= 300 && x.about.length <= 2600 ? 10 : x.about.length < 200 ? -10 : 0) + (topics.length >= 2 ? 10 : 0) - Math.min(20, buzz.length * 5));
+    s.appeal = clamp(10 + (owners ? 35 : otherAud ? 15 : 0) + Math.min(40, topics.length * 8) + Math.min(15, youCount > weCount ? 15 : youCount * 2));
+    s.headline = clamp(10 + (audHeadline ? 35 : 0) + (role ? 20 : 0) + (x.headline.length >= 40 && x.headline.length <= 180 ? 15 : 0) + (CRED.test(x.headline) ? 10 : 0) + (/[|•·]|\b(?:helping|for|who|that)\b/i.test(x.headline) ? 10 : 0) - (superInHeadline ? 15 : 0));
+    CRED.lastIndex = 0;
+    s.ready = clamp(0.3 * s.cred + 0.3 * s.appeal + 0.25 * s.headline + (invite ? 15 : 0) - 0.2 * s.risk);
+    var overall = clamp((100 - s.risk) * 0.30 + s.cred * 0.20 + s.appeal * 0.20 + s.headline * 0.15 + s.ready * 0.15);
+    var level = s.risk >= 60 ? 'High' : s.risk >= 30 ? 'Moderate' : 'Low';
+
+    var strengths = [], weak = [], recs = [];
+    if (!flags.length) strengths.push('No phrases on our checklist were found, so the wording reads as measured.');
+    if (creds.length) strengths.push('Lists ' + creds.join(', ') + ', a fact a reader can check.');
+    if (owners) strengths.push('Names business owners, so the right reader knows the profile is for them.');
+    else if (otherAud) strengths.push('Names a specific type of client, which helps the right reader self-select.');
+    if (topics.length >= 2) strengths.push('Mentions topics owners care about (' + topics.slice(0, 3).join(', ') + ').');
+    if (firstPerson >= 2) strengths.push('Written in the first person, so it sounds like a person, not a brochure.');
+    if (invite) strengths.push('Ends with a plain invitation to connect.');
+    if (flags.length) weak.push(flags.length + ' phrase' + (flags.length > 1 ? 's' : '') + ' on the checklist need' + (flags.length > 1 ? '' : 's') + ' a look from your compliance team.');
+    if (!audHeadline) weak.push('The headline does not say who you serve.');
+    if (!owners) weak.push('Business owners are not named, so an owner may not see the profile is for them.');
+    if (buzz.length) weak.push('Uses general words (' + buzz.slice(0, 3).join(', ') + ') that most advisor profiles share.');
+    if (!creds.length && !years) weak.push('No checkable facts such as credentials or years in practice.');
+    if (!invite) weak.push('No invitation to connect or reach out.');
+    if (x.about.length < 300) weak.push('The About section is short, so a reader learns little about how you work.');
+    if (flags.length) recs.push({ p: 'High', a: 'Take the flagged phrases to your compliance team', r: 'Each one is quoted below with a plainer way to say it.' });
+    if (!audHeadline) recs.push({ p: 'High', a: 'Name who you serve in the headline', r: 'A reader decides in seconds whether a profile is for them.' });
+    if (!owners) recs.push({ p: 'Medium', a: 'Mention business owners and one or two of their decisions', r: 'For example an exit, succession, owner pay or cash flow, if you really work on these.' });
+    if (buzz.length) recs.push({ p: 'Medium', a: 'Swap general words for one concrete detail', r: 'Say what a first meeting with you looks like, or what you review each year.' });
+    if (!creds.length && !years) recs.push({ p: 'Medium', a: 'Add one checkable fact', r: 'A credential or the year you started in practice.' });
+    if (!invite) recs.push({ p: 'Low', a: 'End with a simple invitation', r: 'For example: "If that sounds useful, feel free to connect."' });
+    if (!recs.length) recs.push({ p: 'Low', a: 'Keep it current', r: 'Re-read the profile after any change in services, credentials or firm.' });
+
+    /* Rewrite ideas: fill-in-the-blank, built only from what the text already says; anything unknown is a [placeholder]. */
+    var cred = creds.length ? ' | ' + creds[0] + (creds[0] === 'CFP' ? '®' : '') : '';
+    var roleWord = /wealth/i.test(roleMatch) ? 'Wealth advisor' : /planner/i.test(roleMatch) ? 'Financial planner' : 'Independent financial advisor';
+    var heads = [
+      roleWord + ' for business owners in [city] | Planning for taxes, cash flow and an eventual exit' + cred,
+      'I help business owners connect decisions about their company with their personal financial plan' + cred,
+      'Financial planning for [type of] business owners | Exit, succession and owner pay | [Firm name]'
+    ];
+    var about = 'I work with business owners in [city or region] who [describe the situation you help with, e.g. are planning a sale or succession in the next few years].\n\n' +
+      'Owners often have most of their net worth in the business, and decisions about the company and their personal finances get made separately. My work is to help bring those decisions together: [list two or three things you actually do, e.g. owner compensation, retirement plans, tax planning with your CPA].\n\n' +
+      'How it works: [describe your first meeting and your planning process in two or three plain sentences].\n\n' +
+      (creds.length ? 'I hold the ' + creds.join(', ') + (years ? ' and have been in practice since [year]' : '') + '. ' : 'I have been in practice since [year]. ') + 'I am an independent [RIA / investment adviser representative with Firm name].\n\n' +
+      'If that sounds useful, feel free to connect or send me a message.';
+    var conn = 'Hi [First name], I work with business owners in [city] on planning around their company and their own finances. I saw your work at [Company] and thought it would be good to connect.';
+    var limits = ['Only the headline and About text you pasted were checked, against a fixed list of phrases and rules.',
+      'Nothing was verified: credentials, disclosures elsewhere on your profile, or your firm’s policies.',
+      'A phrase that is not flagged is not cleared. Your compliance team decides what can be published.'];
+    return { flags: flags, s: s, overall: overall, level: level, strengths: strengths.slice(0, 4), weak: weak.slice(0, 4), recs: recs.slice(0, 4), heads: heads, about: about, conn: conn, limits: limits };
+  }
+
+  /* 4. The report. All text is put on the page as text, never as HTML. */
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function ph(s) { return esc(s).replace(/\[[^\]]+\]/g, function (m) { return '<mark>' + m + '</mark>'; }); }
+  function ring(score, label) {
+    var c = 2 * Math.PI * 52, off = c * (1 - score / 100);
+    return '<svg viewBox="0 0 120 120" role="img" aria-label="' + label + ': ' + score + ' out of 100"><circle cx="60" cy="60" r="52" fill="none" stroke="#e7f3ee" stroke-width="10"/>' +
+      '<circle cx="60" cy="60" r="52" fill="none" stroke="#0f7a62" stroke-width="10" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="' + c.toFixed(2) + '" stroke-dashoffset="' + off.toFixed(2) + '"/>' +
+      '<text x="60" y="64" text-anchor="middle" class="n">' + score + '</text><text x="60" y="82" text-anchor="middle" class="d">out of 100</text></svg>';
+  }
+  function band(v, lowerBetter) { var good = lowerBetter ? v < 30 : v >= 75, mid = lowerBetter ? v < 60 : v >= 50; return good ? ['ok', lowerBetter ? 'Low' : 'Strong'] : mid ? ['mid', lowerBetter ? 'Moderate' : 'Solid'] : ['bad', lowerBetter ? 'High' : v >= 25 ? 'Limited' : 'Weak']; }
+  function metric(title, v, lowerBetter, help) {
+    var b = band(v, lowerBetter);
+    return '<div class="box"><h3>' + title + '</h3><div class="mrow"><div class="big v-' + b[0] + '">' + v + '</div><span class="tag ' + b[0] + '">' + b[1] + '</span></div><div class="bar"><i class="' + b[0] + '" style="width:' + v + '%"></i></div><div class="sub">' + (lowerBetter ? 'Lower is better. ' : 'Higher is better. ') + help + '</div></div>';
+  }
+  function cta(id) {
+    return '<section class="cta fade" id="' + id + '"><h3>Turn a stronger profile into more qualified conversations.</h3>' +
+      '<p>Advisor Booking builds your ideal-client list, reactivates dormant CRM contacts, and runs LinkedIn and email outreach through your firm’s compliance-approval process. A real person handles every reply and books qualified meetings onto your calendar.</p>' +
+      '<a class="go" href="/fit-check" data-cta="' + id + '">Get Started</a>' +
+      '<p class="commit">In your first 90 days from launch, we commit to at least 15 attended, qualified meetings that match your written criteria. If we’re short, we keep working free until you’ve taken 15 such meetings.</p>' +
+      '<p class="fine">Qualification criteria and terms are confirmed on your intro call.</p></section>';
+  }
+  function render(x, r) {
+    var h = '', s = r.s;
+    h += '<div class="rhead fade"><div><h2 id="rh" tabindex="-1">Your LinkedIn Compliance and Credibility Scorecard</h2><p>Based only on the headline and About text you pasted.</p></div><button class="ghost" type="button" id="edit">Review another version</button></div>';
+    h += '<div class="row2 fade"><div class="box"><h3>Overall score</h3><div class="ring">' + ring(r.overall, 'Overall score') + '<div class="sub">A weighted mix of the five scores below. It is not a prediction of who will connect or reply.</div></div></div>' +
+      '<div class="box"><h3>Potential compliance risk</h3><span class="tag big-tag ' + band(s.risk, true)[0] + '">' + r.level + '</span><div class="sub" style="margin-top:10px">' + r.flags.length + ' phrase' + (r.flags.length === 1 ? '' : 's') + ' flagged for review. ' + (r.flags.length ? 'Each is quoted below.' : 'This is not a compliance clearance.') + '</div></div></div>';
+    h += '<div class="metrics fade">' +
+      metric('Compliance risk', s.risk, true, 'How much of our checklist the text matched. Not a legal finding.') +
+      metric('Profile credibility', s.cred, false, 'Checkable facts, plain words and a human voice.') +
+      metric('Business-owner appeal', s.appeal, false, 'Names owners and the decisions they care about.') +
+      metric('Headline strength', s.headline, false, 'Who you serve, what you do, in one line.') +
+      metric('Outreach readiness', s.ready, false, 'How well the profile backs up a connection request. Not a reply rate.') +
+      '<div class="box"><h3>Flagged phrases</h3><div class="mrow"><div class="big" style="color:' + (r.flags.length ? '#b42318' : '#0f7a62') + '">' + r.flags.length + '</div></div><div class="sub">Potential issues for your compliance team to look at.</div></div></div>';
+    h += '<section class="sec fade"><h3>Flagged phrases</h3>';
+    if (!r.flags.length) h += '<div class="box okbox">No phrases on our checklist were found in the text you pasted. This is not a compliance clearance: your compliance team decides what can be published.</div>';
+    else h += '<div class="flags">' + r.flags.map(function (f) { return '<div class="flag"><div class="fh"><q>' + esc(f.phrase) + '</q><span class="tag ' + (f.sev === 'High' ? 'bad' : 'mid') + '">' + f.sev + '</span></div><div class="fm">' + f.where + ' · ' + f.cat + '</div><p>' + esc(f.why) + '</p><p class="try"><b>Try instead:</b> ' + esc(f.alt) + '</p><p class="ask">Ask your compliance team whether this wording, and any disclosure it needs, is right for your firm.</p></div>'; }).join('') + '</div>';
+    h += '</section>';
+    h += '<section class="sec fade three"><div class="box col"><h4>Strengths</h4><ul class="lst ok">' + (r.strengths.length ? r.strengths : ['A complete headline and About section to work from.']).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="box col"><h4>Weaknesses</h4><ul class="lst bad">' + (r.weak.length ? r.weak : ['Nothing major on our checklist.']).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="box col"><h4>Recommendations</h4><ul class="lst rec">' + r.recs.map(function (t) { return '<li><span class="tag ' + (t.p === 'High' ? 'bad' : t.p === 'Medium' ? 'mid' : 'ok') + '">' + t.p + '</span> <b>' + esc(t.a) + '.</b> ' + esc(t.r) + '</li>'; }).join('') + '</ul></div></section>';
+    h += cta('cta1');
+    h += '<section class="sec fade"><h3>Rewrite ideas</h3><p class="intro">Fill-in-the-blank drafts. Replace every <mark>[highlighted]</mark> part with your own facts, keep only what is true for you, and have your compliance team review before you publish.</p>' +
+      '<div class="angles">' + r.heads.map(function (t, k) { return '<div class="box ang"><div class="ch">Headline option ' + (k + 1) + '</div><blockquote id="hl' + k + '" class="plain">' + ph(t) + '</blockquote><div class="rv">' + t.length + ' / 220 characters</div><button class="ghost" type="button" data-copy="hl' + k + '">Copy</button></div>'; }).join('') + '</div>' +
+      '<div class="box ang" style="margin-top:16px"><div class="ch">About section</div><blockquote id="ab0" class="plain pre">' + ph(r.about) + '</blockquote><button class="ghost" type="button" data-copy="ab0">Copy</button></div>' +
+      '<div class="box ang bubble-box" style="margin-top:16px"><div class="ch">Connection message</div><blockquote id="cm0" class="bubble">' + ph(r.conn) + '</blockquote><div class="rv">' + r.conn.length + ' / 280 characters</div><button class="ghost" type="button" data-copy="cm0">Copy</button></div></section>';
+    h += '<section class="sec fade"><details class="asm"><summary>What this review can and cannot tell you</summary><ul>' + r.limits.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '<li>Scores come from fixed rules (for example: is an audience named in the headline, are credentials listed), not from AI.</li></ul></details></section>';
+    h += cta('cta2');
+    h += '<p class="disc">Automated educational review, not legal advice or a compliance certification. Your compliance team should review wording, substantiation, disclosures and applicability before anything is published.</p>';
+    return h;
+  }
+
+  /* 5. The lead goes to GHL (stage email_capture, like the site's email boxes). The profile text itself is never sent. */
+  var C = window.AB_CONFIG || {}, T0 = Date.now(), utm = {};
+  try { new URLSearchParams(location.search).forEach(function (v, k) { if (/^(utm_|gclid$|fbclid$|gbraid$|wbraid$)/.test(k)) utm[k] = v.slice(0, 200); }); } catch (x) {}
+  function post(p) {
+    var url = String(C.ghlWebhookUrl || '').trim(); if (!url || PREVIEW) return;
+    var b = new URLSearchParams(); Object.keys(p).forEach(function (k) { b.append(k, p[k] === undefined || p[k] === null ? '' : String(p[k])); });
+    try { if (navigator.sendBeacon && navigator.sendBeacon(url, b)) return; } catch (e) {}
+    try { fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true, body: b }).catch(function () {}); } catch (e) {}
+  }
+  function sendLead(x, r) {
+    var hp = $('website').value, bot = hp ? 'honeypot' : (Date.now() - T0 < 3000 ? 'too_fast' : '');
+    try { if (sessionStorage.getItem('ab_lc_sent') === x.email) return; sessionStorage.setItem('ab_lc_sent', x.email); } catch (e) {}
+    post({ stage: 'email_capture', email: x.email, form: 'linkedin-check', cta: 'linkedin-check', lead_magnet: 'LinkedIn Profile Check',
+      page_url: location.origin + location.pathname, referrer: d.referrer,
+      utm_source: utm.utm_source || '', utm_medium: utm.utm_medium || '', utm_campaign: utm.utm_campaign || '', utm_term: utm.utm_term || '',
+      utm_content: utm.utm_content || '', gclid: utm.gclid || '', fbclid: utm.fbclid || '',
+      bot_flag: bot ? 'true' : 'false', bot_reason: bot, submitted_at: new Date().toISOString(), funnel_entry: String(C.funnelEntry || ''),
+      fbp: (function () { var k = d.cookie.match(/(?:^|;\s*)_fbp=([^;]+)/); return k ? decodeURIComponent(k[1]) : ''; })(),
+      email_consent: 'notice', consent_text: $('notice').textContent.trim(), v: 'li-check',
+      lc_overall: r.overall, lc_risk_level: r.level, lc_flags: r.flags.length, lc_credibility: r.s.cred, lc_owner_appeal: r.s.appeal, lc_headline: r.s.headline, lc_readiness: r.s.ready });
+  }
+
+  /* 6. Wiring. */
+  var busy = false, last = null;
+  function show(x, r) {
+    $('intro').hidden = true; var rp = $('report'); rp.innerHTML = render(x, r); rp.hidden = false; $('sticky').hidden = false;
+    window.scrollTo(0, 0); $('rh').focus();
+    $('edit').addEventListener('click', function () { rp.hidden = true; $('sticky').hidden = true; $('intro').hidden = false; $('load').hidden = true; $('go').disabled = false; $('go-l').textContent = 'Check My Profile'; busy = false; $('headline').focus(); });
+    Array.prototype.forEach.call(rp.querySelectorAll('[data-copy]'), function (btn) {
+      btn.addEventListener('click', function () {
+        var el = $(btn.getAttribute('data-copy')), t = el.textContent;
+        function ok() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1600); }
+        function fail() { var rg = d.createRange(); rg.selectNodeContents(el); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(rg); btn.textContent = 'Selected: press Ctrl/Cmd+C'; }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, fail); else fail();
+      });
+    });
+  }
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-cta]'); if (!a || !last) return;
+    try { var p = JSON.parse(sessionStorage.getItem('ab_prefill') || '{}') || {}; if (p.email !== last.email) p.at = Date.now(); p.email = last.email; p.from = location.pathname; p.sent = last.email; sessionStorage.setItem('ab_prefill', JSON.stringify(p)); } catch (x) {}
+  });
+  $('f').addEventListener('submit', function (e) {
+    e.preventDefault(); if (busy) return;
+    var x = read(); if (!x) return;
+    busy = true; last = x; $('go').disabled = true;
+    var r = analyze(x); sendLead(x, r);
+    $('go-l').innerHTML = '<span class="spin" aria-hidden="true"></span> Reviewing your profile…';
+    var L = $('load'), items = L.querySelectorAll('li'); L.hidden = false;
+    var step = 0;
+    (function next() {
+      Array.prototype.forEach.call(items, function (li, k) { li.className = k < step ? 'done' : k === step ? 'on' : ''; });
+      if (step < items.length) { step++; setTimeout(next, 750); } else show(x, r);
+    })();
+  });
+})();
+</script>
+</body>
+</html>
