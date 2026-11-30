@@ -148,7 +148,7 @@ function fmtDate(iso,tz){if(!iso)return 'not in CRM';const d=new Date(iso);retur
 function fmtStamp(iso,tz){const d=new Date(iso);return d.toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:tz,timeZoneName:'short'});}
 function daysSince(iso){return Math.floor((Date.now()-new Date(iso).getTime())/86400000);}
 
-fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('data.json returned '+r.status);return r.json();}).then(render).catch(e=>{
+Promise.all([fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('data.json returned '+r.status);return r.json();}),fetch('meta.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,m])=>{d.meta=m;if(m)d.sources['Meta Ads']='live';render(d);}).catch(e=>{
   $('#sub').textContent='Could not load the data file';
   const box=el('div','err','The dashboard data did not load: '+e.message+'. Ask Claude to rebuild the command center.');
   $('#main').appendChild(box);
@@ -276,6 +276,23 @@ function render(D){
   }
   g.append(kc);
 
+
+  /* ---------- Meta Ads (separate daily read, meta.json) ---------- */
+  const M=D.meta;
+  const mc=el('section','card c12'); mc.id='meta-ads';
+  mc.append(el('h2','ct','Meta Ads'));
+  if(!M){mc.append(el('p','cs','MISSING. The daily Meta read has not run yet.'));}
+  else{
+    mc.append(el('p','cs','Ad account '+M.accountName+' ('+M.accountId+'), last 30 days, read '+fmtStamp(M.asOf,tz)+'.'+(M.hasPaymentMethod===false?' No payment method on the account, so nothing can spend yet.':'')));
+    if(!M.campaigns||!M.campaigns.length){mc.append(el('p','miss-note','No campaigns in this account yet.'));}
+    else{const tw=el('div','tw'),t=el('table'),hr=el('tr');['Campaign','Status','Spend','Impressions','Clicks','Leads','Cost per lead'].forEach(h=>hr.append(el('th',null,h)));
+      const th=el('thead');th.append(hr);t.append(th);const tb=el('tbody');
+      M.campaigns.forEach(c=>{const tr=el('tr');[c.name,c.status||'',money(c.spend||0),String(c.impressions||0),String(c.clicks||0),String(c.leads||0),c.costPerLead?money(c.costPerLead):'—'].forEach(v=>tr.append(el('td',null,v)));tb.append(tr);});
+      t.append(tb);tw.append(t);mc.append(tw);}
+    if(M.note) mc.append(el('p','cs',M.note));
+  }
+  g.append(mc);
+
   /* ---------- chart ---------- */
   const cc=el('section','card c7'); cc.id='new-prospects';
   cc.append(el('h2','ct','New prospects added, weekly'),el('p','cs','Contacts created in GoHighLevel per week, your own test contacts left out. Last 8 weeks.'));
@@ -286,7 +303,7 @@ function render(D){
   const ms=el('section','card c5'); ms.id='not-connected';
   ms.append(el('h2','ct','Not connected yet'),el('p','cs','These read MISSING until the source is connected. No number is estimated.'));
   const ul=el('ul','list');
-  [['LinkedIn and Meta ad spend','LinkedIn Ads, Meta Ads'],['Karat Card charges by vendor','QuickBooks sync or a Karat card CSV'],['Booked and attended calls','iClosed or GoHighLevel calendar'],['Their replies in Gmail','the Gmail bridge for nick@advisorbooking.com']].forEach(([a,b])=>{
+  [['LinkedIn ad spend','LinkedIn Ads'],['Karat Card charges by vendor','QuickBooks sync or a Karat card CSV'],['Booked and attended calls','iClosed or GoHighLevel calendar'],['Their replies in Gmail','the Gmail bridge for nick@advisorbooking.com']].forEach(([a,b])=>{
     if(a.indexOf('Gmail')>-1 && D.sources.Gmail==='live') return;
     const li=el('li'); li.append(el('b',null,a+': '),document.createTextNode('MISSING, filled by '+b)); ul.append(li);});
   ms.append(ul);

@@ -32,8 +32,8 @@ def _post(url, data, headers, secrets):
 
 
 class Reader:
-    def __init__(self, keys_file):
-        rt, ci, cs = _creds(keys_file)
+    def __init__(self, keys_file, creds=None):
+        rt, ci, cs = creds or _creds(keys_file)
         self._secrets = (rt, ci, cs)
         form = urllib.parse.urlencode(dict(client_id=ci, client_secret=cs, refresh_token=rt, grant_type="refresh_token")).encode()
         self._tok = _post("https://oauth2.googleapis.com/token", form, {"Content-Type": "application/x-www-form-urlencoded"}, self._secrets)["access_token"]
@@ -50,12 +50,14 @@ class Reader:
 
 
 def snapshot():
-    """Returns (data, error). data is None when Google Ads is not available for this run."""
+    """Returns (data, error). data is None when Google Ads is not available for this run.
+    Keys come from GADS_KEYS_FILE, or from GADS_CLIENT_ID, GADS_CLIENT_SECRET and GADS_REFRESH_TOKEN."""
     path = os.environ.get("GADS_KEYS_FILE")
-    if not path or not os.path.exists(path):
-        return None, "no keys available to this run (GADS_KEYS_FILE not set)"
+    env = [os.environ.get(k, "").strip() for k in ("GADS_REFRESH_TOKEN", "GADS_CLIENT_ID", "GADS_CLIENT_SECRET")]
+    if (not path or not os.path.exists(path)) and not all(env):
+        return None, "no keys available to this run"
     try:
-        g = Reader(path)
+        g = Reader(path) if path and os.path.exists(path) else Reader(None, tuple(env))
         camps = g.search("SELECT campaign.id, campaign.name, campaign.status, campaign.serving_status, campaign_budget.amount_micros FROM campaign WHERE campaign.status != 'REMOVED'")
         m30 = {r["campaign"]["id"]: r.get("metrics", {}) for r in g.search(
             "SELECT campaign.id, metrics.cost_micros, metrics.impressions, metrics.clicks, metrics.conversions FROM campaign WHERE campaign.status != 'REMOVED' AND segments.date DURING LAST_30_DAYS")}

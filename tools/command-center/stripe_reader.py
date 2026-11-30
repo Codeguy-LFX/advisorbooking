@@ -6,7 +6,7 @@ import datetime as dt, json, os, subprocess
 
 
 def _get(path):
-    r = subprocess.run(["curl", "-sS", "-m", "40", "-w", "\n%{http_code}", "-H", "Authorization: Bearer proxy-injected",
+    r = subprocess.run(["curl", "-g", "-sS", "-m", "40", "-w", "\n%{http_code}", "-H", "Authorization: Bearer proxy-injected",
                         "https://api.stripe.com" + path], capture_output=True, text=True)
     body, _, code = r.stdout.rpartition("\n")
     if code != "200":
