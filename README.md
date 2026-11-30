@@ -28,6 +28,7 @@ Static marketing site for Advisor Booking (De Jesus Ventures LLC). No build step
 | `v2/blog/` | `/v2/blog/` + 3 posts | Value-only posts from Nick's emails (no CTA in the text, no pricing, no claims), indexable, with BlogPosting, FAQPage and BreadcrumbList data and sitemap entries. Generated. |
 | `v2/methodology.html` | `/v2/methodology` | Retired Nov 8, 2026: forwards to `/v2/`. The three original post URLs forward to `/v2/blog/`. |
 | `privacy.html`, `terms.html` | `/privacy`, `/terms` | Privacy Policy and Terms of Use |
+| `services-agreement.html` | `/services-agreement` | The client services agreement for every plan (click-to-accept at Stripe checkout; Stripe's Terms of service URL points here). `noindex`, not in the nav or sitemap. Text is owner-approved: do not edit without the owner. |
 | `404.html` | | Not-found page |
 
 GitHub Pages serves `page.html` at `/page`, so the clean URLs above work without redirects.
