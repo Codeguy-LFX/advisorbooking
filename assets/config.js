@@ -57,6 +57,9 @@ window.AB_CONFIG = {
   linkedinQualifiedConversionId: "32508642",
   // Old booking-based LinkedIn conversion. No longer read by any page. Leave empty.
   linkedinConversionId: "",
+  // Leadsy website visitor identification (assets/leadsy.js): loaded on every page that loads the Google tag
+  // (gads.js), never on /booked, /not-a-fit, /contact, /about, /privacy, /terms. Empty = off.
+  leadsyPid: "lpDbTK6HqP1JqU7Z",
   // Hand-updated counters shown on the site.
   pilotSeatsTotal: 5,
   pilotSeatsRemaining: 5,
