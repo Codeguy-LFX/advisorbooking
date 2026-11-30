@@ -5,9 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Dormant CRM Estimator (preview) | Advisor Booking</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Dormant CRM Revenue Estimator for Independent RIAs | Advisor Booking</title>
+<meta name="description" content="Free for independent RIAs: estimate the meetings, assets and fee revenue in the dormant contacts of your CRM, with a plan to reach out. About 60 seconds.">
 <script>
-/* PREVIEW of the Dormant CRM Estimator. A cold-email link may carry ?email=. It is read here, kept in memory for the form,
+/* The Dormant CRM Estimator (/crm-estimator). A cold-email link may carry ?email=. It is read here, kept in memory for the form,
    and taken out of the address bar before anything else on the page runs, so the address never carries it again. */
 (function () {
   try {
@@ -20,21 +24,38 @@
   } catch (x) {}
 })();
 </script>
+<link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/geist.css">
+<link rel="stylesheet" href="/assets/kit.css">
+<script>
+/* No font flicker, as on the paid pages: the first paint waits until Geist and Geist Mono are ready (300 ms at most). */
+(function (w, d) {
+  var h = d.documentElement, t;
+  if (!d.fonts || !d.fonts.load || !w.Promise) return;
+  function go() { clearTimeout(t); h.classList.remove('est-wait'); }
+  h.classList.add('est-wait'); t = setTimeout(go, 300);
+  Promise.all([d.fonts.load('500 16px Geist'), d.fonts.load('500 12px "Geist Mono"')]).then(go, go);
+})(window, document);
+</script>
+<script src="/assets/config.js"></script>
+<script src="/assets/gads.js" async></script>
+<script src="/assets/leadsy.js" async></script>
 <style>
-:root{--g:#059669;--g2:#10b981;--g-soft:#ecfdf5;--g-line:#a7f3d0;--ink:#0f172a;--text:#334155;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--red:#b91c1c}
+:root{--g:#0f7a62;--g2:#2fbf8f;--g-soft:#e7f3ee;--g-line:#bfe0d3;--ink:#0d0f0e;--text:#2a2f2d;--muted:#646c68;--line:#e6eae8;--red:#b42318}
+.est-wait body{visibility:hidden}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(#ecfdf5,#fff 420px,#f8fafc);line-height:1.5}
+body{margin:0;font-family:var(--f-sans);color:var(--ink);background:linear-gradient(#eef6f2,#fff 420px,#fafbfa);line-height:1.5}
+h1,h2,h3,h4{margin:0}
 a{color:var(--g)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 .pv{background:#0f172a;color:#e2e8f0;font-size:12.5px;text-align:center;padding:8px 16px}
-.pv b{color:#6ee7b7}
+.pv b{color:#2fbf8f}
 header.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
-.brand{font-weight:700;font-size:18px;color:var(--g);text-decoration:none;letter-spacing:-.01em}
+.top .k-brand{color:var(--ink)}.top .k-brand svg{width:30px;height:30px}
 .top small{font-size:12px;color:var(--muted);font-weight:500}
 .hero{text-align:center;max-width:760px;margin:0 auto;padding:18px 0 28px}
-.chip{display:inline-block;border:1px solid var(--g-line);background:var(--g-soft);color:#065f46;font-size:12px;font-weight:600;border-radius:999px;padding:4px 12px}
+.chip{display:inline-block;border:1px solid var(--g-line);background:var(--g-soft);color:#0b6551;font-size:12px;font-weight:600;border-radius:999px;padding:4px 12px}
 h1{font-size:clamp(32px,6vw,50px);line-height:1.08;letter-spacing:-.025em;margin:18px 0 0;font-weight:800}
 h1 span{color:var(--g)}
 .lede{font-size:18px;color:#475569;max-width:640px;margin:18px auto 0}
@@ -44,7 +65,7 @@ form.est{max-width:680px;margin:0 auto;padding:26px}
 @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}.span2{grid-column:span 2}}
 label.l{display:block;font-size:14px;font-weight:600;color:#334155;margin-bottom:6px}
 .inp{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px;outline:0;transition:border-color .15s,box-shadow .15s}
-.inp:focus{border-color:var(--g);box-shadow:0 0 0 4px #d1fae5}
+.inp:focus{border-color:var(--g);box-shadow:0 0 0 4px #e7f3ee}
 .inp[aria-invalid=true]{border-color:var(--red)}
 .help{font-size:12.5px;color:var(--muted);margin-top:5px}
 .err{font-size:13px;color:var(--red);margin-top:5px}
@@ -54,7 +75,7 @@ label.l{display:block;font-size:14px;font-weight:600;color:#334155;margin-bottom
 .check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#475569}
 .check input{margin-top:3px;width:18px;height:18px;accent-color:var(--g)}
 .btn{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;margin-top:22px;border:0;border-radius:12px;background:var(--g);color:#fff;font:inherit;font-weight:650;font-size:16.5px;padding:15px 24px;cursor:pointer;transition:background .15s}
-.btn:hover{background:#047857}.btn:focus-visible{outline:0;box-shadow:0 0 0 4px #a7f3d0}.btn:disabled{opacity:.6;cursor:not-allowed}
+.btn:hover{background:#0b6551}.btn:focus-visible{outline:0;box-shadow:0 0 0 4px #bfe0d3}.btn:disabled{opacity:.6;cursor:not-allowed}
 .spin{width:16px;height:16px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 .foot-note{text-align:center;font-size:12.5px;color:var(--muted);margin:14px 0 0}
@@ -63,7 +84,7 @@ label.l{display:block;font-size:14px;font-weight:600;color:#334155;margin-bottom
 .loading li{display:flex;gap:10px;align-items:center;padding:6px 0;color:#94a3b8;font-size:15px}
 .loading li.on{color:var(--ink);font-weight:550}.loading li.done{color:var(--g)}
 .loading li::before{content:"";width:9px;height:9px;border-radius:50%;background:#cbd5e1;flex:none}
-.loading li.on::before{background:var(--g2);box-shadow:0 0 0 4px #d1fae5}.loading li.done::before{background:var(--g)}
+.loading li.on::before{background:var(--g2);box-shadow:0 0 0 4px #e7f3ee}.loading li.done::before{background:var(--g)}
 .report{padding:34px 0 110px}
 @media(min-width:768px){.report{padding-bottom:48px}}
 .rhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px}
@@ -80,7 +101,7 @@ label.l{display:block;font-size:14px;font-weight:600;color:#334155;margin-bottom
 .ring{display:flex;gap:18px;align-items:center}
 .ring svg{width:112px;height:112px;flex:none}
 .ring .n{font-size:30px;font-weight:800;fill:var(--g)}.ring .d{font-size:11px;fill:var(--muted)}
-.badge{display:inline-block;background:var(--g-soft);color:#065f46;border:1px solid var(--g-line);border-radius:999px;padding:3px 11px;font-weight:650;font-size:14px;margin-top:10px}
+.badge{display:inline-block;background:var(--g-soft);color:#0b6551;border:1px solid var(--g-line);border-radius:999px;padding:3px 11px;font-weight:650;font-size:14px;margin-top:10px}
 .badge.sm{font-size:11.5px;padding:2px 9px;margin:0}
 .metrics{display:grid;gap:16px;grid-template-columns:1fr;margin-top:16px}
 @media(min-width:600px){.metrics{grid-template-columns:1fr 1fr}}
@@ -107,7 +128,7 @@ table.sc tr.base td{background:var(--g-soft);font-weight:650}
 .ang .ch{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;font-weight:650;color:var(--g)}
 .ang h4{margin:6px 0 10px;font-size:16px}
 .ang blockquote{margin:0;background:#f8fafc;border-radius:10px;padding:14px;font-size:14px;font-style:italic;color:#334155}
-.ang .rv{font-size:12.5px;color:#047857;margin-top:10px}
+.ang .rv{font-size:12.5px;color:#0b6551;margin-top:10px}
 .ang .ghost{margin-top:12px;font-size:13px;padding:7px 12px}
 ul.str{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 ul.str li{display:flex;gap:10px;font-size:15px}
@@ -115,14 +136,14 @@ ul.str li::before{content:"";flex:none;width:20px;height:20px;margin-top:1px;bor
 details.asm{background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 18px}
 details.asm summary{cursor:pointer;font-weight:650;padding:12px 0}
 details.asm ul{margin:0 0 14px;padding-left:20px;font-size:14px;color:var(--text)}
-.cta{margin-top:40px;border-radius:24px;background:#022c22;color:#fff;text-align:center;padding:36px 24px}
+.cta{margin-top:40px;border-radius:24px;background:#0d0f0e;color:#fff;text-align:center;padding:36px 24px}
 .cta h3{font-size:clamp(24px,4vw,32px);margin:0;letter-spacing:-.02em;font-weight:750}
-.cta p{color:#a7f3d0;max-width:640px;margin:14px auto 0}
-.cta .go{display:inline-flex;align-items:center;justify-content:center;min-height:50px;margin-top:22px;background:#fff;color:#065f46;font-weight:750;font-size:17px;border-radius:12px;padding:12px 34px;text-decoration:none}
-.cta .go:hover{background:#ecfdf5}
+.cta p{color:#bfe0d3;max-width:640px;margin:14px auto 0}
+.cta .go{display:inline-flex;align-items:center;justify-content:center;min-height:50px;margin-top:22px;background:#fff;color:#0b6551;font-weight:750;font-size:17px;border-radius:12px;padding:12px 34px;text-decoration:none}
+.cta .go:hover{background:#e7f3ee}
 .cta .go:focus-visible{outline:0;box-shadow:0 0 0 4px var(--g2)}
-.cta .commit{font-size:14px;color:#d1fae5;margin-top:22px}
-.cta .fine{font-size:12px;color:#6ee7b7;margin-top:8px}
+.cta .commit{font-size:14px;color:#e7f3ee;margin-top:22px}
+.cta .fine{font-size:12px;color:#2fbf8f;margin-top:8px}
 .disc{font-size:12.5px;color:var(--muted);margin-top:32px;border-top:1px solid var(--line);padding-top:18px}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(0,0,0,.08)}
 .sticky .go{display:flex;justify-content:center;background:var(--g);color:#fff;font-weight:700;border-radius:12px;padding:13px;text-decoration:none}
@@ -132,13 +153,14 @@ footer.ft{text-align:center;font-size:12.5px;color:var(--muted);padding:30px 0 4
 @keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.fade{animation:none}.spin{animation-duration:2s}}
 [hidden]{display:none!important}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
 <body>
-<div class="pv"><b>PREVIEW</b> · not live, not linked anywhere · nothing you type here is saved or sent</div>
+<div class="pv" id="pv" hidden><b>PREVIEW</b> · not live, not linked anywhere · nothing you type here is saved or sent</div>
 <div class="wrap">
-<header class="top"><a class="brand" href="/">Advisor Booking</a><small>Built for independent RIAs</small></header>
+<header class="top"><a class="k-brand k-brand--full" href="/" aria-label="Advisor Booking home"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="5" width="26" height="24" rx="6" fill="#0d0f0e"/><rect x="6" y="12" width="20" height="14" rx="3" fill="#fff"/><rect x="9.5" y="2" width="3" height="7" rx="1.5" fill="#fff"/><rect x="19.5" y="2" width="3" height="7" rx="1.5" fill="#fff"/><rect x="15" y="15" width="8" height="8" rx="2" fill="#0F7A62"/><path d="M16.9 19.1l1.5 1.5 2.8-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Advisor Booking</span></a><small>Built for independent RIAs</small></header>
 
 <div id="intro">
 <section class="hero">
@@ -152,7 +174,7 @@ footer.ft{text-align:center;font-size:12.5px;color:var(--muted);padding:30px 0 4
     <div class="span2">
       <label class="l" for="email">Work email</label>
       <input class="inp" id="email" type="email" autocomplete="email" maxlength="254" placeholder="you@yourfirm.com" aria-describedby="email-h email-e">
-      <div class="help" id="email-h">Identifies your report. Your report appears right here on the page.</div>
+      <div class="help" id="email-h">Your report appears right here on the page.</div>
       <div class="err" id="email-e"></div>
     </div>
     <div>
@@ -178,11 +200,10 @@ footer.ft{text-align:center;font-size:12.5px;color:var(--muted);padding:30px 0 4
       <div class="help" id="feeRate-h">Enter 1 for 1%, not 0.01.</div>
       <div class="err" id="feeRate-e"></div>
     </div>
-    <div class="span2">
-      <label class="check"><input type="checkbox" id="consent"> <span>Advisor Booking may email me about CRM reactivation and booking qualified meetings. (Optional. Not needed for your report.)</span></label>
-    </div>
+    <div class="hp" aria-hidden="true"><label>Website <input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
   </div>
   <button class="btn" id="go" type="submit"><span id="go-l">Estimate My Dormant Revenue</span></button>
+  <p class="foot-note" id="notice">By getting your report, you agree that Advisor Booking may email you about it and about our services. You can unsubscribe at any time. See our <a href="/privacy">Privacy Policy</a>.</p>
   <p class="foot-note">No CRM access. No contact list upload. Illustrative estimates only.</p>
 </form>
 
@@ -199,13 +220,19 @@ footer.ft{text-align:center;font-size:12.5px;color:var(--muted);padding:30px 0 4
 </div>
 
 <div class="sticky" id="sticky" hidden><a class="go" href="/fit-check" data-cta="sticky">Get Started</a></div>
-<footer class="ft">© Advisor Booking (De Jesus Ventures LLC) · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms</a></footer>
+<footer class="k-legal">
+<p class="k-legal__links"><a href="/privacy" target="_blank" rel="noopener">Privacy</a><a href="/terms" target="_blank" rel="noopener">Terms</a></p>
+<p class="k-legal__disc">Advisor Booking is a marketing and appointment-setting company. We are not an investment adviser. Nothing on this page is investment advice or a promise of new clients, assets, or performance.</p>
+</footer>
 
 <script>
 (function () {
   'use strict';
   var d = document, $ = function (id) { return d.getElementById(id); };
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  /* The same file is the review copy at /preview/estimator/: there it shows the PREVIEW bar and sends nothing. */
+  var PREVIEW = /^\/preview\//.test(location.pathname);
+  if (PREVIEW) $('pv').hidden = false;
 
   /* 1. The email from the cold-email link (already removed from the address by the script in the head). */
   var pre = String(window.AB_EST_EMAIL || '').trim().toLowerCase();
@@ -230,7 +257,6 @@ footer.ft{text-align:center;font-size:12.5px;color:var(--muted);padding:30px 0 4
       if (!isFinite(v) || v < r.min || v > r.max || (r.int && Math.round(v) !== v)) { setErr(k, r.msg); ok = false; first = first || k; }
       else { setErr(k, ''); out[k] = v; }
     });
-    out.marketingConsent = $('consent').checked;
     if (!ok) $(first).focus();
     return ok ? out : null;
   }
@@ -260,7 +286,7 @@ footer.ft{text-align:center;font-size:12.5px;color:var(--muted);padding:30px 0 4
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function pct(v) { return Math.round(v * 100) + '%'; }
 
-  /* 5. The written plan. In this preview it is fixed text (the spec's own fallback content), not AI. */
+  /* 5. The written plan: fixed text (the spec's own fallback content), not AI. */
   var SEGMENTS = [
     { label: 'Past prospects', elig: 'People who met you or asked about your services but never became clients.', step: 'Filter for prospects last contacted 12 to 24 months ago and review each for fit and contact permission.' },
     { label: 'Lost leads', elig: 'Inquiries that went quiet before a first meeting.', step: 'Check why each went quiet and remove anyone who asked not to be contacted.' },
@@ -286,8 +312,8 @@ footer.ft{text-align:center;font-size:12.5px;color:var(--muted);padding:30px 0 4
   function ring(score) {
     var c = 2 * Math.PI * 52, off = c * (1 - score / 100);
     return '<svg viewBox="0 0 120 120" role="img" aria-label="Dormant opportunity score: ' + score + ' out of 100">' +
-      '<circle cx="60" cy="60" r="52" fill="none" stroke="#D1FAE5" stroke-width="10"/>' +
-      '<circle cx="60" cy="60" r="52" fill="none" stroke="#059669" stroke-width="10" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="' + c.toFixed(2) + '" stroke-dashoffset="' + off.toFixed(2) + '"/>' +
+      '<circle cx="60" cy="60" r="52" fill="none" stroke="#e7f3ee" stroke-width="10"/>' +
+      '<circle cx="60" cy="60" r="52" fill="none" stroke="#0f7a62" stroke-width="10" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="' + c.toFixed(2) + '" stroke-dashoffset="' + off.toFixed(2) + '"/>' +
       '<text x="60" y="64" text-anchor="middle" class="n">' + score + '</text><text x="60" y="82" text-anchor="middle" class="d">out of 100</text></svg>';
   }
   function cta(id) {
@@ -334,7 +360,32 @@ footer.ft{text-align:center;font-size:12.5px;color:var(--muted);padding:30px 0 4
     return h;
   }
 
-  /* 7. Wiring. */
+  /* 7. The lead goes to GHL: the same "Master Lead Entry" webhook and record as the site's email boxes (stage
+     email_capture: GHL waits 5 minutes, then sends the fit-call email and adds the lead to nurture; no internal alert),
+     plus the four numbers and the modeled results. Once per email per tab. */
+  var C = window.AB_CONFIG || {}, T0 = Date.now(), utm = {};
+  try { new URLSearchParams(location.search).forEach(function (v, k) { if (/^(utm_|gclid$|fbclid$|gbraid$|wbraid$)/.test(k)) utm[k] = v.slice(0, 200); }); } catch (x) {}
+  function post(p) {
+    var url = String(C.ghlWebhookUrl || '').trim(); if (!url || PREVIEW) return;
+    var b = new URLSearchParams(); Object.keys(p).forEach(function (k) { b.append(k, p[k] === undefined || p[k] === null ? '' : String(p[k])); });
+    try { if (navigator.sendBeacon && navigator.sendBeacon(url, b)) return; } catch (e) {}
+    try { fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true, body: b }).catch(function () {}); } catch (e) {}
+  }
+  function sendLead(i) {
+    var key = 'ab_est_sent', m = calculate(i), b = m.base, hp = $('website').value, bot = hp ? 'honeypot' : (Date.now() - T0 < 2000 ? 'too_fast' : '');
+    try { if (sessionStorage.getItem(key) === i.email + '|' + [i.contacts, i.pctInactive, i.avgAum, i.feeRate].join('|')) return; sessionStorage.setItem(key, i.email + '|' + [i.contacts, i.pctInactive, i.avgAum, i.feeRate].join('|')); } catch (x) {}
+    post({ stage: 'email_capture', email: i.email, form: 'crm-estimator', cta: 'crm-estimator', lead_magnet: 'Dormant CRM Estimator',
+      page_url: location.origin + location.pathname, referrer: d.referrer,
+      utm_source: utm.utm_source || '', utm_medium: utm.utm_medium || '', utm_campaign: utm.utm_campaign || '', utm_term: utm.utm_term || '',
+      utm_content: utm.utm_content || '', gclid: utm.gclid || '', fbclid: utm.fbclid || '',
+      bot_flag: bot ? 'true' : 'false', bot_reason: bot, submitted_at: new Date().toISOString(), funnel_entry: String(C.funnelEntry || ''),
+      fbp: (function () { var k = d.cookie.match(/(?:^|;\s*)_fbp=([^;]+)/); return k ? decodeURIComponent(k[1]) : ''; })(),
+      email_consent: 'notice', consent_text: $('notice').textContent.trim(), v: 'crm-est',
+      est_crm_contacts: i.contacts, est_pct_inactive: i.pctInactive, est_avg_household_aum: i.avgAum, est_fee_rate: i.feeRate,
+      est_dormant: m.dormant, est_worth_reviewing: m.worth, est_meetings_base: b.meetings, est_aum_base: b.aum, est_revenue_base: b.revenue, est_score: m.score });
+  }
+
+  /* 8. Wiring. */
   var busy = false, last = null;
   function show(i) {
     $('intro').hidden = true; var r = $('report'); r.innerHTML = render(i); r.hidden = false; $('sticky').hidden = false;
@@ -351,12 +402,12 @@ footer.ft{text-align:center;font-size:12.5px;color:var(--muted);padding:30px 0 4
   /* "Get Started": hand the email to the quiz the way the site's email box does (this tab only, never in the address). */
   d.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-cta]'); if (!a || !last) return;
-    try { var p = JSON.parse(sessionStorage.getItem('ab_prefill') || '{}') || {}; if (p.email !== last.email) p.at = Date.now(); p.email = last.email; p.from = location.pathname; sessionStorage.setItem('ab_prefill', JSON.stringify(p)); } catch (x) {}
+    try { var p = JSON.parse(sessionStorage.getItem('ab_prefill') || '{}') || {}; if (p.email !== last.email) p.at = Date.now(); p.email = last.email; p.from = location.pathname; p.sent = last.email; sessionStorage.setItem('ab_prefill', JSON.stringify(p)); } catch (x) {}
   });
   $('f').addEventListener('submit', function (e) {
     e.preventDefault(); if (busy) return;
     var i = read(); if (!i) return;
-    busy = true; last = i; $('go').disabled = true;
+    busy = true; last = i; $('go').disabled = true; sendLead(i);
     $('go-l').innerHTML = '<span class="spin" aria-hidden="true"></span> Building your report…';
     var L = $('load'), items = L.querySelectorAll('li'); L.hidden = false;
     var step = 0;
