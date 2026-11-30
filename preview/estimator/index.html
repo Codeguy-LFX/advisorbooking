@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Dormant CRM Estimator (preview) | Advisor Booking</title>
+<script>
+/* PREVIEW of the Dormant CRM Estimator. A cold-email link may carry ?email=. It is read here, kept in memory for the form,
+   and taken out of the address bar before anything else on the page runs, so the address never carries it again. */
+(function () {
+  try {
+    var u = new URL(location.href), e = u.searchParams.get('email');
+    if (e !== null) {
+      window.AB_EST_EMAIL = e;
+      u.searchParams.delete('email');
+      history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+    }
+  } catch (x) {}
+})();
+</script>
+<link rel="stylesheet" href="/assets/fonts/geist.css">
+<style>
+:root{--g:#059669;--g2:#10b981;--g-soft:#ecfdf5;--g-line:#a7f3d0;--ink:#0f172a;--text:#334155;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--red:#b91c1c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(#ecfdf5,#fff 420px,#f8fafc);line-height:1.5}
+a{color:var(--g)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.pv{background:#0f172a;color:#e2e8f0;font-size:12.5px;text-align:center;padding:8px 16px}
+.pv b{color:#6ee7b7}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.brand{font-weight:700;font-size:18px;color:var(--g);text-decoration:none;letter-spacing:-.01em}
+.top small{font-size:12px;color:var(--muted);font-weight:500}
+.hero{text-align:center;max-width:760px;margin:0 auto;padding:18px 0 28px}
+.chip{display:inline-block;border:1px solid var(--g-line);background:var(--g-soft);color:#065f46;font-size:12px;font-weight:600;border-radius:999px;padding:4px 12px}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.08;letter-spacing:-.025em;margin:18px 0 0;font-weight:800}
+h1 span{color:var(--g)}
+.lede{font-size:18px;color:#475569;max-width:640px;margin:18px auto 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 40px -20px rgba(2,44,34,.18)}
+form.est{max-width:680px;margin:0 auto;padding:26px}
+.grid{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}.span2{grid-column:span 2}}
+label.l{display:block;font-size:14px;font-weight:600;color:#334155;margin-bottom:6px}
+.inp{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px;outline:0;transition:border-color .15s,box-shadow .15s}
+.inp:focus{border-color:var(--g);box-shadow:0 0 0 4px #d1fae5}
+.inp[aria-invalid=true]{border-color:var(--red)}
+.help{font-size:12.5px;color:var(--muted);margin-top:5px}
+.err{font-size:13px;color:var(--red);margin-top:5px}
+.err:empty{display:none}
+.suffix{position:relative}.suffix .inp{padding-right:36px}.suffix i{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--muted)}
+.prefix{position:relative}.prefix .inp{padding-left:28px}.prefix i{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--muted)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#475569}
+.check input{margin-top:3px;width:18px;height:18px;accent-color:var(--g)}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;margin-top:22px;border:0;border-radius:12px;background:var(--g);color:#fff;font:inherit;font-weight:650;font-size:16.5px;padding:15px 24px;cursor:pointer;transition:background .15s}
+.btn:hover{background:#047857}.btn:focus-visible{outline:0;box-shadow:0 0 0 4px #a7f3d0}.btn:disabled{opacity:.6;cursor:not-allowed}
+.spin{width:16px;height:16px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.foot-note{text-align:center;font-size:12.5px;color:var(--muted);margin:14px 0 0}
+.loading{max-width:680px;margin:22px auto 0;padding:22px 26px}
+.loading ol{list-style:none;margin:0;padding:0}
+.loading li{display:flex;gap:10px;align-items:center;padding:6px 0;color:#94a3b8;font-size:15px}
+.loading li.on{color:var(--ink);font-weight:550}.loading li.done{color:var(--g)}
+.loading li::before{content:"";width:9px;height:9px;border-radius:50%;background:#cbd5e1;flex:none}
+.loading li.on::before{background:var(--g2);box-shadow:0 0 0 4px #d1fae5}.loading li.done::before{background:var(--g)}
+.report{padding:34px 0 110px}
+@media(min-width:768px){.report{padding-bottom:48px}}
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px}
+.rhead h2{font-size:clamp(26px,4.5vw,38px);line-height:1.1;letter-spacing:-.02em;margin:0;font-weight:800;outline:0}
+.rhead p{margin:6px 0 0;color:var(--muted)}
+.ghost{background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:9px 14px;font:inherit;font-size:14px;font-weight:600;color:#334155;cursor:pointer}
+.ghost:hover{border-color:var(--g);color:var(--g)}
+.row3{display:grid;gap:16px;grid-template-columns:1fr;margin-top:26px}
+@media(min-width:860px){.row3{grid-template-columns:repeat(3,1fr)}}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.box h3{font-size:14px;font-weight:650;color:#475569;margin:0}
+.big{font-size:32px;font-weight:750;letter-spacing:-.02em;color:var(--g);margin-top:10px;line-height:1.1}
+.sub{font-size:13px;color:var(--muted);margin-top:6px}
+.ring{display:flex;gap:18px;align-items:center}
+.ring svg{width:112px;height:112px;flex:none}
+.ring .n{font-size:30px;font-weight:800;fill:var(--g)}.ring .d{font-size:11px;fill:var(--muted)}
+.badge{display:inline-block;background:var(--g-soft);color:#065f46;border:1px solid var(--g-line);border-radius:999px;padding:3px 11px;font-weight:650;font-size:14px;margin-top:10px}
+.badge.sm{font-size:11.5px;padding:2px 9px;margin:0}
+.metrics{display:grid;gap:16px;grid-template-columns:1fr;margin-top:16px}
+@media(min-width:600px){.metrics{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.metrics{grid-template-columns:repeat(3,1fr)}}
+section.sec{margin-top:40px}
+section.sec>h3{font-size:21px;letter-spacing:-.015em;margin:0 0 6px;font-weight:750}
+section.sec>p.intro{margin:0 0 16px;color:var(--muted);font-size:14.5px}
+table.sc{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14.5px}
+table.sc th,table.sc td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line)}
+table.sc th:first-child,table.sc td:first-child{text-align:left}
+table.sc thead th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:#f8fafc;font-weight:600}
+table.sc tr.base td{background:var(--g-soft);font-weight:650}
+.scwrap{overflow-x:auto}
+.segs{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:720px){.segs{grid-template-columns:1fr 1fr}}
+.seg{position:relative}
+.seg.top{box-shadow:0 0 0 2px var(--g2)}
+.seg .pr{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.seg h4{margin:0;font-size:17px}
+.seg p{margin:10px 0 0;font-size:14.5px;color:var(--text)}
+.seg p b{color:var(--ink)}
+.angles{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:900px){.angles{grid-template-columns:repeat(3,1fr)}}
+.ang .ch{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;font-weight:650;color:var(--g)}
+.ang h4{margin:6px 0 10px;font-size:16px}
+.ang blockquote{margin:0;background:#f8fafc;border-radius:10px;padding:14px;font-size:14px;font-style:italic;color:#334155}
+.ang .rv{font-size:12.5px;color:#047857;margin-top:10px}
+.ang .ghost{margin-top:12px;font-size:13px;padding:7px 12px}
+ul.str{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.str li{display:flex;gap:10px;font-size:15px}
+ul.str li::before{content:"";flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;background:var(--g2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.5 2.5L14 7.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+details.asm{background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 18px}
+details.asm summary{cursor:pointer;font-weight:650;padding:12px 0}
+details.asm ul{margin:0 0 14px;padding-left:20px;font-size:14px;color:var(--text)}
+.cta{margin-top:40px;border-radius:24px;background:#022c22;color:#fff;text-align:center;padding:36px 24px}
+.cta h3{font-size:clamp(24px,4vw,32px);margin:0;letter-spacing:-.02em;font-weight:750}
+.cta p{color:#a7f3d0;max-width:640px;margin:14px auto 0}
+.cta .go{display:inline-flex;align-items:center;justify-content:center;min-height:50px;margin-top:22px;background:#fff;color:#065f46;font-weight:750;font-size:17px;border-radius:12px;padding:12px 34px;text-decoration:none}
+.cta .go:hover{background:#ecfdf5}
+.cta .go:focus-visible{outline:0;box-shadow:0 0 0 4px var(--g2)}
+.cta .commit{font-size:14px;color:#d1fae5;margin-top:22px}
+.cta .fine{font-size:12px;color:#6ee7b7;margin-top:8px}
+.disc{font-size:12.5px;color:var(--muted);margin-top:32px;border-top:1px solid var(--line);padding-top:18px}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+.sticky .go{display:flex;justify-content:center;background:var(--g);color:#fff;font-weight:700;border-radius:12px;padding:13px;text-decoration:none}
+@media(min-width:768px){.sticky{display:none}}
+footer.ft{text-align:center;font-size:12.5px;color:var(--muted);padding:30px 0 40px}
+.fade{animation:fu .5s ease-out both}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}.spin{animation-duration:2s}}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="pv"><b>PREVIEW</b> · not live, not linked anywhere · nothing you type here is saved or sent</div>
+<div class="wrap">
+<header class="top"><a class="brand" href="/">Advisor Booking</a><small>Built for independent RIAs</small></header>
+
+<div id="intro">
+<section class="hero">
+  <span class="chip">Free for independent RIAs · About 60 seconds</span>
+  <h1>The Revenue Sitting <span>Dormant in Your CRM</span></h1>
+  <p class="lede">Enter four numbers from your CRM. See how many old contacts may be worth a second look, the meetings, assets and fee revenue they could represent, and a practical plan to reach out.</p>
+</section>
+
+<form class="est card" id="f" novalidate method="dialog" onsubmit="return false">
+  <div class="grid">
+    <div class="span2">
+      <label class="l" for="email">Work email</label>
+      <input class="inp" id="email" type="email" autocomplete="email" maxlength="254" placeholder="you@yourfirm.com" aria-describedby="email-h email-e">
+      <div class="help" id="email-h">Identifies your report. Your report appears right here on the page.</div>
+      <div class="err" id="email-e"></div>
+    </div>
+    <div>
+      <label class="l" for="contacts">Total CRM contacts</label>
+      <input class="inp" id="contacts" type="text" inputmode="numeric" value="2,500" aria-describedby="contacts-e">
+      <div class="err" id="contacts-e"></div>
+    </div>
+    <div>
+      <label class="l" for="pctInactive">Inactive contacts</label>
+      <div class="suffix"><input class="inp" id="pctInactive" type="text" inputmode="decimal" value="60" aria-describedby="pctInactive-h pctInactive-e"><i>%</i></div>
+      <div class="help" id="pctInactive-h">No meaningful contact in the last 12 months.</div>
+      <div class="err" id="pctInactive-e"></div>
+    </div>
+    <div>
+      <label class="l" for="avgAum">Average new household AUM</label>
+      <div class="prefix"><i>$</i><input class="inp" id="avgAum" type="text" inputmode="numeric" value="1,000,000" aria-describedby="avgAum-h avgAum-e"></div>
+      <div class="help" id="avgAum-h">The typical investable assets of a new household you would take on.</div>
+      <div class="err" id="avgAum-e"></div>
+    </div>
+    <div>
+      <label class="l" for="feeRate">Annual advisory fee</label>
+      <div class="suffix"><input class="inp" id="feeRate" type="text" inputmode="decimal" value="1.00" aria-describedby="feeRate-h feeRate-e"><i>%</i></div>
+      <div class="help" id="feeRate-h">Enter 1 for 1%, not 0.01.</div>
+      <div class="err" id="feeRate-e"></div>
+    </div>
+    <div class="span2">
+      <label class="check"><input type="checkbox" id="consent"> <span>Advisor Booking may email me about CRM reactivation and booking qualified meetings. (Optional. Not needed for your report.)</span></label>
+    </div>
+  </div>
+  <button class="btn" id="go" type="submit"><span id="go-l">Estimate My Dormant Revenue</span></button>
+  <p class="foot-note">No CRM access. No contact list upload. Illustrative estimates only.</p>
+</form>
+
+<div class="loading card" id="load" role="status" aria-live="polite" hidden>
+  <ol>
+    <li>Sizing your dormant contact pool…</li>
+    <li>Modeling an illustrative reactivation funnel…</li>
+    <li>Preparing your segment and messaging plan…</li>
+  </ol>
+</div>
+</div>
+
+<main class="report" id="report" hidden></main>
+</div>
+
+<div class="sticky" id="sticky" hidden><a class="go" href="/fit-check" data-cta="sticky">Get Started</a></div>
+<footer class="ft">© Advisor Booking (De Jesus Ventures LLC) · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms</a></footer>
+
+<script>
+(function () {
+  'use strict';
+  var d = document, $ = function (id) { return d.getElementById(id); };
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  /* 1. The email from the cold-email link (already removed from the address by the script in the head). */
+  var pre = String(window.AB_EST_EMAIL || '').trim().toLowerCase();
+  if (pre && pre.length <= 254 && EMAIL.test(pre)) { $('email').value = pre; setTimeout(function () { $('contacts').focus(); $('contacts').select(); }, 0); }
+
+  /* 2. Reading and checking the form. Same limits as the spec. */
+  function num(v) { v = String(v).replace(/[$,%\s]/g, ''); return v === '' ? NaN : Number(v); }
+  var RULES = {
+    contacts: { min: 50, max: 500000, int: true, msg: 'Enter a whole number from 50 to 500,000.' },
+    pctInactive: { min: 0, max: 100, msg: 'Enter a percentage from 0 to 100.' },
+    avgAum: { min: 100000, max: 50000000, msg: 'Enter an amount from $100,000 to $50,000,000.' },
+    feeRate: { min: 0.1, max: 3, msg: 'Enter a fee from 0.10% to 3.00% (1 means 1%).' }
+  };
+  function setErr(id, m) { $(id + '-e').textContent = m || ''; $(id).setAttribute('aria-invalid', m ? 'true' : 'false'); }
+  function read() {
+    var ok = true, out = {}, first = null;
+    var em = $('email').value.trim();
+    if (!em || em.length > 254 || !EMAIL.test(em)) { setErr('email', 'Enter a valid work email.'); ok = false; first = first || 'email'; } else setErr('email', '');
+    out.email = em;
+    Object.keys(RULES).forEach(function (k) {
+      var r = RULES[k], v = num($(k).value);
+      if (!isFinite(v) || v < r.min || v > r.max || (r.int && Math.round(v) !== v)) { setErr(k, r.msg); ok = false; first = first || k; }
+      else { setErr(k, ''); out[k] = v; }
+    });
+    out.marketingConsent = $('consent').checked;
+    if (!ok) $(first).focus();
+    return ok ? out : null;
+  }
+
+  /* 3. The numbers. Deterministic, from the spec's assumptions (not industry benchmarks). */
+  var SCEN = [
+    { key: 'Conservative', meetingRate: 0.15, clientRate: 0.15 },
+    { key: 'Base', meetingRate: 0.25, clientRate: 0.20 },
+    { key: 'Upside', meetingRate: 0.35, clientRate: 0.25 }
+  ];
+  function calculate(i) {
+    var dormant = Math.round(i.contacts * i.pctInactive / 100);
+    var worth = Math.round(dormant * 0.10);
+    var quick = Math.min(worth, Math.round(worth * 0.25));
+    var sc = SCEN.map(function (s) {
+      var meetings = Math.round(worth * s.meetingRate), clients = meetings * s.clientRate, aum = Math.round(clients * i.avgAum);
+      return { key: s.key, meetingRate: s.meetingRate, clientRate: s.clientRate, meetings: meetings, clients: clients, aum: aum, revenue: Math.round(aum * i.feeRate / 100) };
+    });
+    var score = Math.round(100 * Math.min(1, Math.log1p(worth) / Math.log1p(500)));
+    return { dormant: dormant, worth: worth, quick: quick, sc: sc, base: sc[1], score: score, growth: score >= 75 ? 'High' : score >= 40 ? 'Moderate' : 'Limited' };
+  }
+
+  /* 4. Formatting. */
+  function n(v) { return Math.round(v).toLocaleString('en-US'); }
+  function money(v) { return '$' + Math.round(v).toLocaleString('en-US'); }
+  function compact(v) { if (v >= 1e9) return '$' + (v / 1e9).toFixed(1) + 'B'; if (v >= 1e6) return '$' + (v / 1e6).toFixed(1) + 'M'; if (v >= 1e3) return '$' + Math.round(v / 1e3) + 'K'; return money(v); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pct(v) { return Math.round(v * 100) + '%'; }
+
+  /* 5. The written plan. In this preview it is fixed text (the spec's own fallback content), not AI. */
+  var SEGMENTS = [
+    { label: 'Past prospects', elig: 'People who met you or asked about your services but never became clients.', step: 'Filter for prospects last contacted 12 to 24 months ago and review each for fit and contact permission.' },
+    { label: 'Lost leads', elig: 'Inquiries that went quiet before a first meeting.', step: 'Check why each went quiet and remove anyone who asked not to be contacted.' },
+    { label: 'Centers of influence', elig: 'Accountants, attorneys and other professionals you already know. A referral relationship, not a sale.', step: 'Pick the 10 you know best and plan a professional catch-up, not a pitch.' },
+    { label: 'Former clients', elig: 'Households that left. Renewed contact may not be appropriate for every one.', step: 'Ask your compliance team what kind of check-in is allowed before anyone reaches out.' }
+  ];
+  var ANGLES = [
+    { ch: 'Email', title: 'Past prospect check-in', msg: 'Hi [First name], we previously connected about financial planning. If reviewing your priorities would be useful, would you be open to a brief conversation? If not, no problem, and let me know if you prefer not to hear from us.' },
+    { ch: 'LinkedIn', title: 'Professional reconnection', msg: 'Hi [First name], I’m reconnecting with professionals in [area]. If it would be useful, I’d welcome a short conversation about the types of clients we each serve.' },
+    { ch: 'Phone', title: 'Planning-priority update', msg: 'Hi [First name], this is [Name] from [Firm]. Is now an appropriate time? I’m checking whether a conversation about your current planning priorities would be useful. There’s no obligation.' }
+  ];
+  var REVIEW = 'Use only when the relationship, channel permissions and your firm’s approval allow it. Replace the placeholders and honor opt-outs.';
+  function strengths(i, m) {
+    var s = [];
+    s.push(n(i.contacts) + ' contacts is a list you already own, so there is no new data to buy before you start.');
+    if (m.dormant > 0) s.push('About ' + n(m.dormant) + ' dormant contacts gives you room to start small and only reach out to the best fits.');
+    else s.push('No dormant contacts entered: your CRM looks active, so the focus is keeping it clean.');
+    s.push('At ' + compact(i.avgAum) + ' per household and a ' + i.feeRate.toFixed(2) + '% fee, each new household is worth about ' + money(i.avgAum * i.feeRate / 100) + ' a year in gross fees.');
+    return s;
+  }
+
+  /* 6. The report. */
+  function ring(score) {
+    var c = 2 * Math.PI * 52, off = c * (1 - score / 100);
+    return '<svg viewBox="0 0 120 120" role="img" aria-label="Dormant opportunity score: ' + score + ' out of 100">' +
+      '<circle cx="60" cy="60" r="52" fill="none" stroke="#D1FAE5" stroke-width="10"/>' +
+      '<circle cx="60" cy="60" r="52" fill="none" stroke="#059669" stroke-width="10" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="' + c.toFixed(2) + '" stroke-dashoffset="' + off.toFixed(2) + '"/>' +
+      '<text x="60" y="64" text-anchor="middle" class="n">' + score + '</text><text x="60" y="82" text-anchor="middle" class="d">out of 100</text></svg>';
+  }
+  function cta(id) {
+    return '<section class="cta fade" id="' + id + '"><h3>Turn dormant contacts into real conversations.</h3>' +
+      '<p>Advisor Booking builds your ideal-client list, cleans and reactivates CRM contacts, and runs outreach through your firm’s compliance-approval process. A real person handles every reply and books qualified meetings.</p>' +
+      '<a class="go" href="/fit-check" data-cta="' + id + '">Get Started</a>' +
+      '<p class="commit">In your first 90 days from launch, we commit to at least 15 attended, qualified meetings that match your written criteria. If we’re short, we keep working free until you’ve taken 15 such meetings.</p>' +
+      '<p class="fine">That commitment is separate from this estimate, and not every meeting will come from dormant CRM contacts. Qualification criteria and terms are confirmed on your intro call.</p></section>';
+  }
+  function render(i) {
+    var m = calculate(i), b = m.base, lo = m.sc[0], hi = m.sc[2], zero = m.dormant === 0;
+    var h = '';
+    h += '<div class="rhead fade"><div><h2 id="rh" tabindex="-1">The Revenue Sitting Dormant in Your CRM</h2><p>Your illustrative CRM reactivation opportunity.</p></div><button class="ghost" type="button" id="edit">Edit inputs</button></div>';
+    h += '<div class="row3 fade">' +
+      '<div class="box"><h3>Dormant opportunity score</h3><div class="ring">' + ring(m.score) + '<div class="sub">A relative measure of how much contact opportunity this models. Not a chance of success.</div></div></div>' +
+      '<div class="box"><h3>Growth potential</h3><div class="badge">' + m.growth + '</div><div class="sub">Based on modeled contact volume only. It does not judge your firm, your capacity or your outreach permissions.</div></div>' +
+      '<div class="box"><h3>Fee revenue per new household</h3><div class="big">' + money(i.avgAum * i.feeRate / 100) + '</div><div class="sub">' + compact(i.avgAum) + ' at ' + i.feeRate.toFixed(2) + '% a year, gross, before any costs.</div></div></div>';
+    h += '<div class="metrics fade">' +
+      '<div class="box"><h3>Dormant contacts worth reviewing</h3><div class="big">' + n(m.worth) + '</div><div class="sub">Of ' + n(m.dormant) + ' dormant. Assumes 10% merit a second look.</div></div>' +
+      '<div class="box"><h3>Modeled reactivation meetings</h3><div class="big">' + n(b.meetings) + '</div><div class="sub">Base case. Range ' + n(lo.meetings) + ' to ' + n(hi.meetings) + '.</div></div>' +
+      '<div class="box"><h3>Modeled new-client AUM</h3><div class="big">' + compact(b.aum) + '</div><div class="sub">Base case. Range ' + compact(lo.aum) + ' to ' + compact(hi.aum) + '.</div></div>' +
+      '<div class="box"><h3>Modeled annual fee revenue</h3><div class="big">' + money(b.revenue) + '</div><div class="sub">Annualized gross advisory fees, not profit.</div></div>' +
+      '<div class="box"><h3>Suggested starting segment</h3><div class="big" style="font-size:24px">Past prospects</div><div class="sub"><span class="badge sm">Suggested · check in your CRM</span><br>They already know you, so the context is most recent. Your CRM has to confirm it.</div></div>' +
+      '<div class="box"><h3>Quick-win batch to review first</h3><div class="big">' + n(m.quick) + '</div><div class="sub">A suggested first batch to review, not verified contacts. Start with people last contacted 12 to 24 months ago.</div></div></div>';
+    if (zero) h += '<p class="sub fade" style="margin-top:14px">With no inactive contacts, no dormant opportunity is modeled. Keeping your CRM clean and current is the better next step.</p>';
+    h += cta('cta1');
+    h += '<section class="sec fade"><h3>Three scenarios</h3><p class="intro">The same list under three sets of assumptions. Expected households are averages, so they can be fractions.</p><div class="scwrap"><table class="sc"><thead><tr><th>Scenario</th><th>Meeting rate</th><th>Meetings</th><th>New households</th><th>AUM</th><th>Annual gross fees</th></tr></thead><tbody>' +
+      m.sc.map(function (s) { return '<tr' + (s.key === 'Base' ? ' class="base"' : '') + '><td>' + s.key + '</td><td>' + pct(s.meetingRate) + '</td><td>' + n(s.meetings) + '</td><td>' + s.clients.toFixed(1) + '</td><td>' + compact(s.aum) + '</td><td>' + money(s.revenue) + '</td></tr>'; }).join('') +
+      '</tbody></table></div></section>';
+    h += '<section class="sec fade"><h3>Segmentation plan</h3><p class="intro">A starting order to test, not a verified ranking: your CRM decides. No counts are shown because only your CRM knows them.</p><div class="segs">' +
+      SEGMENTS.map(function (s, k) { return '<div class="box seg' + (k === 0 ? ' top' : '') + '"><div class="pr"><h4>' + s.label + '</h4><span class="badge sm">' + (k === 0 ? 'Start here' : 'Priority ' + (k + 1)) + '</span></div><p><b>Who:</b> ' + s.elig + '</p><p><b>First step:</b> ' + s.step + '</p></div>'; }).join('') + '</div></section>';
+    h += '<section class="sec fade"><h3>Three message angles</h3><p class="intro">Examples to adapt, not approved copy. Your compliance team reviews them before anything is sent.</p><div class="angles">' +
+      ANGLES.map(function (a, k) { return '<div class="box ang"><div class="ch">' + a.ch + '</div><h4>' + a.title + '</h4><blockquote id="ang' + k + '">' + esc(a.msg) + '</blockquote><div class="rv">' + REVIEW + '</div><button class="ghost" type="button" data-copy="ang' + k + '">Copy</button></div>'; }).join('') + '</div></section>';
+    h += '<section class="sec fade"><h3>What you have going for you</h3><ul class="str">' + strengths(i, m).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></section>';
+    h += '<section class="sec fade"><details class="asm"><summary>How these numbers are worked out</summary><ul>' +
+      '<li>Dormant contacts = total contacts × % inactive = ' + n(i.contacts) + ' × ' + i.pctInactive + '% = ' + n(m.dormant) + '.</li>' +
+      '<li>Worth reviewing = 10% of dormant = ' + n(m.worth) + '. Quick-win batch = 25% of those = ' + n(m.quick) + '.</li>' +
+      '<li>Meetings = worth reviewing × meeting rate (15%, 25%, 35%). New households = meetings × close rate (15%, 20%, 25%).</li>' +
+      '<li>AUM = new households × ' + money(i.avgAum) + '. Annual fees = AUM × ' + i.feeRate.toFixed(2) + '%.</li>' +
+      '<li>Score = how close the reviewable list is to 500 contacts, on a log scale. Growth potential: High at 75+, Moderate at 40+, else Limited.</li>' +
+      '<li>These rates are this tool’s assumptions, not industry benchmarks or Advisor Booking results.</li></ul></details></section>';
+    h += cta('cta2');
+    h += '<p class="disc">These are illustrative scenarios based on your inputs and the stated assumptions, not forecasts or guarantees. Actual results depend on contact quality, permissions, fit, implementation, conversion and the assets that transfer. Annual revenue is gross advisory-fee revenue, not profit. Example messages need your firm’s compliance review before use.</p>';
+    return h;
+  }
+
+  /* 7. Wiring. */
+  var busy = false, last = null;
+  function show(i) {
+    $('intro').hidden = true; var r = $('report'); r.innerHTML = render(i); r.hidden = false; $('sticky').hidden = false;
+    window.scrollTo(0, 0); $('rh').focus();
+    $('edit').addEventListener('click', function () { r.hidden = true; $('sticky').hidden = true; $('intro').hidden = false; $('load').hidden = true; $('go').disabled = false; $('go-l').textContent = 'Estimate My Dormant Revenue'; busy = false; $('contacts').focus(); });
+    Array.prototype.forEach.call(r.querySelectorAll('[data-copy]'), function (btn) {
+      btn.addEventListener('click', function () {
+        var t = $(btn.getAttribute('data-copy')).textContent;
+        var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1600); };
+        if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, done); else done();
+      });
+    });
+  }
+  /* "Get Started": hand the email to the quiz the way the site's email box does (this tab only, never in the address). */
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-cta]'); if (!a || !last) return;
+    try { var p = JSON.parse(sessionStorage.getItem('ab_prefill') || '{}') || {}; if (p.email !== last.email) p.at = Date.now(); p.email = last.email; p.from = location.pathname; sessionStorage.setItem('ab_prefill', JSON.stringify(p)); } catch (x) {}
+  });
+  $('f').addEventListener('submit', function (e) {
+    e.preventDefault(); if (busy) return;
+    var i = read(); if (!i) return;
+    busy = true; last = i; $('go').disabled = true;
+    $('go-l').innerHTML = '<span class="spin" aria-hidden="true"></span> Building your report…';
+    var L = $('load'), items = L.querySelectorAll('li'); L.hidden = false;
+    var step = 0;
+    (function next() {
+      Array.prototype.forEach.call(items, function (li, k) { li.className = k < step ? 'done' : k === step ? 'on' : ''; });
+      if (step < items.length) { step++; setTimeout(next, 750); } else show(i);
+    })();
+  });
+})();
+</script>
+</body>
+</html>
