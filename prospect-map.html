@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Ideal Client Prospect Map for Independent RIAs | Advisor Booking</title>
+<meta name="description" content="Free for independent RIAs: your niche clarity score, five target segments, LinkedIn filters and outreach drafts, from five quick questions.">
+<script>
+/* The Ideal Client Prospect Map (/prospect-map). A cold-email link may carry ?email= and ?website=. They are read here,
+   kept in memory for the form, and taken out of the address bar before anything else on the page runs. */
+(function () {
+  try {
+    var u = new URL(location.href), e = u.searchParams.get('email'), w = u.searchParams.get('website');
+    if (e !== null || w !== null) {
+      if (e !== null) window.AB_EST_EMAIL = e;
+      if (w !== null) window.AB_GC_SITE = w;
+      u.searchParams.delete('email'); u.searchParams.delete('website');
+      history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+    }
+  } catch (x) {}
+})();
+</script>
+<link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/geist.css">
+<link rel="stylesheet" href="/assets/kit.css">
+<script>
+/* No font flicker, as on the paid pages: the first paint waits until Geist and Geist Mono are ready (300 ms at most). */
+(function (w, d) {
+  var h = d.documentElement, t;
+  if (!d.fonts || !d.fonts.load || !w.Promise) return;
+  function go() { clearTimeout(t); h.classList.remove('est-wait'); }
+  h.classList.add('est-wait'); t = setTimeout(go, 300);
+  Promise.all([d.fonts.load('500 16px Geist'), d.fonts.load('500 12px "Geist Mono"')]).then(go, go);
+})(window, document);
+</script>
+<script src="/assets/config.js"></script>
+<script src="/assets/gads.js" async></script>
+<script src="/assets/leadsy.js" async></script>
+<style>
+:root{--g:#0f7a62;--g2:#2fbf8f;--g-soft:#e7f3ee;--g-line:#bfe0d3;--ink:#0d0f0e;--text:#2a2f2d;--muted:#646c68;--line:#e6eae8;--red:#b42318}
+.est-wait body{visibility:hidden}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--f-sans);color:var(--ink);background:linear-gradient(#eef6f2,#fff 420px,#fafbfa);line-height:1.5}
+h1,h2,h3,h4{margin:0}
+a{color:var(--g)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.pv{background:#0f172a;color:#e2e8f0;font-size:12.5px;text-align:center;padding:8px 16px}
+.pv b{color:#2fbf8f}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.top .k-brand{color:var(--ink)}.top .k-brand svg{width:30px;height:30px}
+.top small{font-size:12px;color:var(--muted);font-weight:500}
+.hero{text-align:center;max-width:760px;margin:0 auto;padding:18px 0 28px}
+.chip{display:inline-block;border:1px solid var(--g-line);background:var(--g-soft);color:#0b6551;font-size:12px;font-weight:600;border-radius:999px;padding:4px 12px}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.08;letter-spacing:-.025em;margin:18px 0 0;font-weight:800}
+h1 span{color:var(--g)}
+.lede{font-size:18px;color:#475569;max-width:640px;margin:18px auto 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 40px -20px rgba(2,44,34,.18)}
+form.est{max-width:680px;margin:0 auto;padding:26px}
+.grid{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}.span2{grid-column:span 2}}
+label.l{display:block;font-size:14px;font-weight:600;color:#334155;margin-bottom:6px}
+.inp{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px;outline:0;transition:border-color .15s,box-shadow .15s}
+.inp:focus{border-color:var(--g);box-shadow:0 0 0 4px #e7f3ee}
+.inp[aria-invalid=true]{border-color:var(--red)}
+.help{font-size:12.5px;color:var(--muted);margin-top:5px}
+.err{font-size:13px;color:var(--red);margin-top:5px}
+.err:empty{display:none}
+.suffix{position:relative}.suffix .inp{padding-right:36px}.suffix i{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--muted)}
+.prefix{position:relative}.prefix .inp{padding-left:28px}.prefix i{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--muted)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#475569}
+.check input{margin-top:3px;width:18px;height:18px;accent-color:var(--g)}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;margin-top:22px;border:0;border-radius:12px;background:var(--g);color:#fff;font:inherit;font-weight:650;font-size:16.5px;padding:15px 24px;cursor:pointer;transition:background .15s}
+.btn:hover{background:#0b6551}.btn:focus-visible{outline:0;box-shadow:0 0 0 4px #bfe0d3}.btn:disabled{opacity:.6;cursor:not-allowed}
+.spin{width:16px;height:16px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.foot-note{text-align:center;font-size:12.5px;color:var(--muted);margin:14px 0 0}
+.loading{max-width:680px;margin:22px auto 0;padding:22px 26px}
+.loading ol{list-style:none;margin:0;padding:0}
+.loading li{display:flex;gap:10px;align-items:center;padding:6px 0;color:#94a3b8;font-size:15px}
+.loading li.on{color:var(--ink);font-weight:550}.loading li.done{color:var(--g)}
+.loading li::before{content:"";width:9px;height:9px;border-radius:50%;background:#cbd5e1;flex:none}
+.loading li.on::before{background:var(--g2);box-shadow:0 0 0 4px #e7f3ee}.loading li.done::before{background:var(--g)}
+.report{padding:34px 0 110px}
+@media(min-width:768px){.report{padding-bottom:48px}}
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px}
+.rhead h2{font-size:clamp(26px,4.5vw,38px);line-height:1.1;letter-spacing:-.02em;margin:0;font-weight:800;outline:0}
+.rhead p{margin:6px 0 0;color:var(--muted)}
+.ghost{background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:9px 14px;font:inherit;font-size:14px;font-weight:600;color:#334155;cursor:pointer}
+.ghost:hover{border-color:var(--g);color:var(--g)}
+.row3{display:grid;gap:16px;grid-template-columns:1fr;margin-top:26px}
+@media(min-width:860px){.row3{grid-template-columns:repeat(3,1fr)}}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.box h3{font-size:14px;font-weight:650;color:#475569;margin:0}
+.big{font-size:32px;font-weight:750;letter-spacing:-.02em;color:var(--g);margin-top:10px;line-height:1.1}
+.sub{font-size:13px;color:var(--muted);margin-top:6px}
+.ring{display:flex;gap:18px;align-items:center}
+.ring svg{width:112px;height:112px;flex:none}
+.ring .n{font-size:30px;font-weight:800;fill:var(--g)}.ring .d{font-size:11px;fill:var(--muted)}
+.badge{display:inline-block;background:var(--g-soft);color:#0b6551;border:1px solid var(--g-line);border-radius:999px;padding:3px 11px;font-weight:650;font-size:14px;margin-top:10px}
+.badge.sm{font-size:11.5px;padding:2px 9px;margin:0}
+.metrics{display:grid;gap:16px;grid-template-columns:1fr;margin-top:16px}
+@media(min-width:600px){.metrics{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.metrics{grid-template-columns:repeat(3,1fr)}}
+section.sec{margin-top:40px}
+section.sec>h3{font-size:21px;letter-spacing:-.015em;margin:0 0 6px;font-weight:750}
+section.sec>p.intro{margin:0 0 16px;color:var(--muted);font-size:14.5px}
+table.sc{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14.5px}
+table.sc th,table.sc td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line)}
+table.sc th:first-child,table.sc td:first-child{text-align:left}
+table.sc thead th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:#f8fafc;font-weight:600}
+table.sc tr.base td{background:var(--g-soft);font-weight:650}
+.scwrap{overflow-x:auto}
+.segs{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:720px){.segs{grid-template-columns:1fr 1fr}}
+.seg{position:relative}
+.seg.top{box-shadow:0 0 0 2px var(--g2)}
+.seg .pr{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.seg h4{margin:0;font-size:17px}
+.seg p{margin:10px 0 0;font-size:14.5px;color:var(--text)}
+.seg p b{color:var(--ink)}
+.angles{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:900px){.angles{grid-template-columns:repeat(3,1fr)}}
+.ang .ch{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;font-weight:650;color:var(--g)}
+.ang h4{margin:6px 0 10px;font-size:16px}
+.ang blockquote{margin:0;background:#f8fafc;border-radius:10px;padding:14px;font-size:14px;font-style:italic;color:#334155}
+.ang .rv{font-size:12.5px;color:#0b6551;margin-top:10px}
+.ang .ghost{margin-top:12px;font-size:13px;padding:7px 12px}
+ul.str{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.str li{display:flex;gap:10px;font-size:15px}
+ul.str li::before{content:"";flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;background:var(--g2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.5 2.5L14 7.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+details.asm{background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 18px}
+details.asm summary{cursor:pointer;font-weight:650;padding:12px 0}
+details.asm ul{margin:0 0 14px;padding-left:20px;font-size:14px;color:var(--text)}
+.cta{margin-top:40px;border-radius:24px;background:#0d0f0e;color:#fff;text-align:center;padding:36px 24px}
+.cta h3{font-size:clamp(24px,4vw,32px);margin:0;letter-spacing:-.02em;font-weight:750}
+.cta p{color:#bfe0d3;max-width:640px;margin:14px auto 0}
+.cta .go{display:inline-flex;align-items:center;justify-content:center;min-height:50px;margin-top:22px;background:#fff;color:#0b6551;font-weight:750;font-size:17px;border-radius:12px;padding:12px 34px;text-decoration:none}
+.cta .go:hover{background:#e7f3ee}
+.cta .go:focus-visible{outline:0;box-shadow:0 0 0 4px var(--g2)}
+.cta .commit{font-size:14px;color:#e7f3ee;margin-top:22px}
+.cta .fine{font-size:12px;color:#2fbf8f;margin-top:8px}
+.disc{font-size:12.5px;color:var(--muted);margin-top:32px;border-top:1px solid var(--line);padding-top:18px}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+.sticky .go{display:flex;justify-content:center;background:var(--g);color:#fff;font-weight:700;border-radius:12px;padding:13px;text-decoration:none}
+@media(min-width:768px){.sticky{display:none}}
+footer.ft{text-align:center;font-size:12.5px;color:var(--muted);padding:30px 0 40px}
+.fade{animation:fu .5s ease-out both}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}.spin{animation-duration:2s}}
+[hidden]{display:none!important}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.opt{font-weight:400;color:var(--muted)}
+.ticks{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;padding:0;margin:20px 0 0;font-size:14.5px;color:var(--text)}
+.ticks li::before{content:"\2713";color:var(--g);font-weight:700;margin-right:7px}
+.ta{min-height:200px;resize:vertical;line-height:1.6}
+.row2{display:grid;gap:16px;grid-template-columns:1fr;margin-top:26px}
+@media(min-width:760px){.row2{grid-template-columns:1.2fr 1fr}}
+.mrow{display:flex;align-items:center;gap:12px}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:650;border:1px solid transparent;white-space:nowrap}
+.tag.ok{background:#e7f3ee;color:#0b6551;border-color:#bfe0d3}.tag.mid{background:#fef6e7;color:#8a5a00;border-color:#f4dca8}.tag.bad{background:#fdecea;color:#b42318;border-color:#f6c9c4}
+.big.v-mid{color:#8a5a00}.big.v-bad{color:#b42318}
+.big-tag{font-size:18px;padding:5px 16px;margin-top:12px}
+.bar{height:8px;border-radius:99px;background:#eef1ef;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;transition:width .7s}
+.bar i.ok{background:var(--g)}.bar i.mid{background:#d99a1e}.bar i.bad{background:#d24a3c}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.flags{display:grid;gap:14px}
+.flag{background:#fffaf0;border:1px solid #f4dca8;border-left:4px solid #d99a1e;border-radius:12px;padding:16px 18px}
+.flag .fh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.flag q{font-weight:700;font-size:16px}.flag .fm{font-size:12.5px;color:var(--muted);margin-top:4px}
+.flag p{margin:8px 0 0;font-size:14.5px}.flag .try b{color:var(--g)}.flag .ask{font-size:12.5px;color:var(--muted)}
+.okbox{background:#e7f3ee;border-color:#bfe0d3;color:#0b6551}
+.three{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:960px){.three{grid-template-columns:repeat(3,1fr)}}
+.col h4{font-size:16px;margin:0 0 10px;padding-top:2px}
+.col{border-top:4px solid var(--g)}
+.three .col:nth-child(2){border-top-color:#d24a3c}
+.lst{list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:14.5px}
+.lst li{padding-left:22px;position:relative}
+.lst.ok li::before{content:"\2713";position:absolute;left:0;color:var(--g);font-weight:700}
+.lst.bad li::before{content:"!";position:absolute;left:5px;color:#b42318;font-weight:800}
+.lst.rec li{padding-left:0}
+mark{background:#fef3c7;color:inherit;border-radius:4px;padding:0 2px}
+blockquote.plain{font-style:normal}
+blockquote.pre{white-space:pre-wrap}
+blockquote.bubble{background:#e7f3ee;border:1px solid #bfe0d3;border-radius:16px;font-style:normal}
+
+.seg-pick{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.seg-pick label{display:inline-flex;align-items:center;gap:8px;border:1px solid #cbd5e1;border-radius:12px;padding:10px 14px;cursor:pointer;font-size:15px;background:#fff;min-height:44px}
+.seg-pick input{accent-color:var(--g);width:17px;height:17px}
+.seg-pick label:has(input:checked){border-color:var(--g);background:var(--g-soft);font-weight:600}
+.verdict{margin-top:22px;border-radius:14px;padding:14px 18px;font-size:15.5px;border:1px solid}
+.verdict.ok{background:#e7f3ee;border-color:#bfe0d3;color:#0b6551}.verdict.mid{background:#fef6e7;border-color:#f4dca8;color:#6b4600}.verdict.bad{background:#fdecea;border-color:#f6c9c4;color:#8f1c13}
+.msgview{white-space:pre-wrap;font-size:15px;line-height:1.7}
+mark.fl{padding:1px 3px;border-radius:4px}mark.fl.bad{background:#fdecea;box-shadow:inset 0 -2px 0 #d24a3c}mark.fl.mid{background:#fef3c7;box-shadow:inset 0 -2px 0 #d99a1e}
+mark.fl sup,.flag q sup{font-size:10px;font-weight:700;margin-left:2px;color:#8f1c13}
+.flag.canspam{margin-top:14px}
+ul.checks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ul.checks li{display:flex;gap:10px;font-size:14.5px;align-items:flex-start}
+ul.checks li>span:first-child{flex:none;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:12px}
+ul.checks li.ok>span:first-child{background:#e7f3ee;color:var(--g)}ul.checks li.no>span:first-child{background:#fef3c7;color:#8a5a00}
+.subj{font-size:13.5px;font-weight:600;margin:0 0 8px;color:var(--text)}
+
+.rbtn{display:flex;gap:8px}
+.unknown{width:112px;height:112px;flex:none;border-radius:50%;border:10px solid #eef1ef;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:600;color:var(--muted);padding:6px;line-height:1.3}
+details.ed{margin-top:22px}
+.edgrid{display:grid;gap:12px 18px;grid-template-columns:1fr;margin:4px 0 14px}
+@media(min-width:640px){.edgrid{grid-template-columns:1fr 1fr}}@media(min-width:1000px){.edgrid{grid-template-columns:1fr 1fr 1fr}}
+.edf{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:600;color:var(--text)}
+.edf em{font-style:normal;font-size:11px;font-weight:650;color:#0b6551;background:#e7f3ee;border-radius:99px;padding:1px 7px;margin-left:4px}
+.edi{display:flex;align-items:center;gap:6px;border:1px solid #cbd5e1;border-radius:10px;padding:0 10px;background:#fff}
+.edi:focus-within{border-color:var(--g);box-shadow:0 0 0 3px #e7f3ee}
+.edi i{font-style:normal;color:var(--muted);font-weight:500}
+.edi input{border:0;outline:0;font:inherit;font-weight:500;font-size:15px;padding:9px 0;width:100%;min-width:0;background:transparent}
+.edi input[aria-invalid=true]{color:#b42318}
+#ed-err{color:#b42318}
+.calh{font-size:14px;margin:18px 0 10px;color:var(--text)}
+.cal{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(min-width:860px){.cal{grid-template-columns:repeat(12,1fr)}}
+.wk{border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center;background:#fff}
+.wk span{display:block;font-size:11px;color:var(--muted)}.wk b{display:block;font-size:22px;margin-top:2px;color:#9aa3a0}
+.wk.on{background:#e7f3ee;border-color:#bfe0d3}.wk.on b{color:var(--g)}
+.rq{display:grid;gap:14px}
+.rq fieldset{border:0;padding:0;margin:0}
+.rq legend{font-weight:600;font-size:14.5px;margin-bottom:8px}
+.rq label{display:inline-flex;align-items:center;gap:6px;margin:0 14px 6px 0;font-size:14px;cursor:pointer;min-height:32px}
+.rq input{accent-color:var(--g);width:17px;height:17px}
+.flag.act{background:#fff;border-color:var(--line);border-left-color:var(--g)}
+@media print{.pv,.sticky,.k-legal,.rbtn,.cta,#ed-err,.top small{display:none!important}details.ed .edi{border:0}.report{padding:0}.box,.flag{box-shadow:none;break-inside:avoid}body{background:#fff}}
+
+.mini{margin:10px 0 0;padding-left:20px;font-size:14px;display:grid;gap:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{border:1px solid #bfe0d3;background:#e7f3ee;color:#0b6551;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:550}
+.two{display:grid;gap:16px;grid-template-columns:1fr}@media(min-width:760px){.two{grid-template-columns:1fr 1fr}}
+.two h4,#filters h4{font-size:14px;margin:0;color:var(--text)}
+.segl{display:grid;gap:16px}
+.segc .sh{display:flex;gap:12px;align-items:flex-start}
+.segc .rank{flex:none;width:36px;height:36px;border-radius:50%;background:var(--g);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.segc h4{margin:2px 0 6px;font-size:17px}
+.segc .fm{display:flex;flex-wrap:wrap;gap:6px}
+.segc p{font-size:14.5px;margin:10px 0 0}
+.segc .crit{font-size:13.5px;color:var(--text);background:#f8faf9;border-radius:10px;padding:10px 12px}
+.segc details{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+.segc summary{cursor:pointer;font-weight:650;padding:6px 0}
+.step{margin-top:10px}.step .ghost{margin-top:8px;font-size:13px;padding:6px 12px}
+.step .ch{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:650;color:var(--g);margin-bottom:6px}
+.step blockquote{margin:0;background:#f8fafc;border-radius:10px;padding:12px 14px;font-size:14px}
+pre.bool{background:#0d0f0e;color:#7ee2b8;border-radius:12px;padding:14px 16px;font-family:var(--f-mono);font-size:13px;white-space:pre-wrap;word-break:break-word;margin:8px 0}
+.tag:not(.ok):not(.mid):not(.bad){background:#f1f3f2;color:var(--muted);border-color:var(--line)}
+</style>
+</head>
+<body>
+<div class="pv" id="pv" hidden><b>PREVIEW</b> · not live, not linked anywhere · nothing you type here is saved or sent</div>
+<div class="wrap">
+<header class="top"><a class="k-brand k-brand--full" href="/" aria-label="Advisor Booking home"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="5" width="26" height="24" rx="6" fill="#0d0f0e"/><rect x="6" y="12" width="20" height="14" rx="3" fill="#fff"/><rect x="9.5" y="2" width="3" height="7" rx="1.5" fill="#fff"/><rect x="19.5" y="2" width="3" height="7" rx="1.5" fill="#fff"/><rect x="15" y="15" width="8" height="8" rx="2" fill="#0F7A62"/><path d="M16.9 19.1l1.5 1.5 2.8-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Advisor Booking</span></a><small>Built for independent RIAs</small></header>
+
+<div id="intro">
+<section class="hero">
+  <span class="chip">Free prospect strategy tool for independent RIAs</span>
+  <h1>Your next ideal clients start <span>with a clearer map.</span></h1>
+  <p class="lede">Answer five quick questions about who you serve. Get your niche clarity score, five target segments, LinkedIn search filters and outreach drafts, in about a minute.</p>
+  <ul class="ticks"><li>Five prioritized segments</li><li>LinkedIn titles and search string</li><li>3-step outreach drafts</li></ul>
+</section>
+
+<form class="est card" id="f" novalidate method="dialog" onsubmit="return false">
+  <div class="grid">
+    <div class="span2">
+      <label class="l" for="email">Work email</label>
+      <input class="inp" id="email" type="email" autocomplete="email" maxlength="254" placeholder="you@yourfirm.com" aria-describedby="email-h email-e">
+      <div class="help" id="email-h">Your map appears right here on the page.</div>
+      <div class="err" id="email-e"></div>
+    </div>
+    <div>
+      <label class="l" for="site">Firm website <span class="opt">(optional)</span></label>
+      <input class="inp" id="site" type="text" inputmode="url" autocomplete="url" maxlength="300" placeholder="yourfirm.com" aria-describedby="site-e">
+      <div class="err" id="site-e"></div>
+    </div>
+    <div>
+      <label class="l" for="metro">Where are most of the clients you want? <span class="opt">(optional)</span></label>
+      <input class="inp" id="metro" type="text" maxlength="60" placeholder="e.g. Austin, TX" aria-describedby="metro-h">
+      <div class="help" id="metro-h">A city or metro area. Leave empty if you serve clients nationally.</div>
+    </div>
+    <div class="span2">
+      <span class="l" id="aud-l">Who is your ideal client?</span>
+      <div class="seg-pick" role="radiogroup" aria-labelledby="aud-l">
+        <label><input type="radio" name="aud" value="owners" checked> <span>Business owners</span></label>
+        <label><input type="radio" name="aud" value="doctors"> <span>Physicians and dentists</span></label>
+        <label><input type="radio" name="aud" value="execs"> <span>Corporate executives</span></label>
+        <label><input type="radio" name="aud" value="retire"> <span>People near retirement</span></label>
+        <label><input type="radio" name="aud" value="pros"> <span>Attorneys, CPAs and other professionals</span></label>
+        <label><input type="radio" name="aud" value="mixed"> <span>A mix, no single focus</span></label>
+      </div>
+    </div>
+    <div class="span2">
+      <span class="l" id="svc-l">What do you help them with? <span class="opt">(pick all that apply)</span></span>
+      <div class="seg-pick" role="group" aria-labelledby="svc-l" id="svcs"></div>
+    </div>
+    <div>
+      <label class="l" for="min">Your usual minimum</label>
+      <select class="inp" id="min"><option value="0">No minimum</option><option value="250000">$250,000</option><option value="500000">$500,000</option><option value="1000000" selected>$1,000,000</option><option value="2000000">$2,000,000+</option></select>
+    </div>
+    <div class="hp" aria-hidden="true"><label>Website2 <input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+  </div>
+  <button class="btn" id="go" type="submit"><span id="go-l">Build My Prospect Map</span></button>
+  <p class="foot-note" id="notice">By getting your map, you agree that Advisor Booking may email you about it and about our services. You can unsubscribe at any time. See our <a href="/privacy">Privacy Policy</a>.</p>
+  <p class="foot-note">No contact data is bought or shown. Segments are targeting ideas to test, not real people.</p>
+</form>
+
+<div class="loading card" id="load" role="status" aria-live="polite" hidden>
+  <ol>
+    <li>Reviewing your positioning…</li>
+    <li>Building segment ideas…</li>
+    <li>Preparing your filters and outreach drafts…</li>
+  </ol>
+</div>
+</div>
+
+<main class="report" id="report" hidden></main>
+</div>
+
+<div class="sticky" id="sticky" hidden><a class="go" href="/fit-check" data-cta="sticky">Get Started</a></div>
+<footer class="k-legal">
+<p class="k-legal__links"><a href="/privacy" target="_blank" rel="noopener">Privacy</a><a href="/terms" target="_blank" rel="noopener">Terms</a></p>
+<p class="k-legal__disc">Advisor Booking is a marketing and appointment-setting company. We are not an investment adviser. Nothing on this page is investment advice or a promise of new clients, assets, or performance.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var d = document, $ = function (id) { return d.getElementById(id); };
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  /* The same file is the review copy at /preview/prospect-map/: there it shows the PREVIEW bar and sends nothing. */
+  var PREVIEW = /^\/preview\//.test(location.pathname);
+  if (PREVIEW) $('pv').hidden = false;
+
+  var pre = String(window.AB_EST_EMAIL || '').trim().toLowerCase();
+  if (pre && pre.length <= 254 && EMAIL.test(pre)) { $('email').value = pre; $('email-h').textContent = 'Filled in from your invitation. Your map appears right here on the page.'; }
+  if (window.AB_GC_SITE) $('site').value = String(window.AB_GC_SITE).trim().slice(0, 300);
+
+  /* 1. Services, and which ones fit each audience (used for the messaging-angle score). */
+  var SVC = [['plan', 'Financial planning'], ['inv', 'Investment management'], ['tax', 'Tax planning (with their CPA)'], ['exit', 'Exit and succession planning'], ['401k', 'Company retirement plans'], ['equity', 'Equity compensation'], ['income', 'Retirement income'], ['estate', 'Estate planning coordination'], ['ins', 'Insurance review']];
+  var FIT = { owners: ['exit', 'tax', '401k', 'plan'], doctors: ['plan', 'tax', '401k', 'exit'], execs: ['equity', 'tax', 'plan', 'income'], retire: ['income', 'tax', 'estate', 'inv'], pros: ['401k', 'tax', 'exit', 'plan'], mixed: ['plan', 'inv', 'tax', 'income'] };
+  $('svcs').innerHTML = SVC.map(function (s) { return '<label><input type="checkbox" name="svc" value="' + s[0] + '"' + (s[0] === 'plan' || s[0] === 'inv' ? ' checked' : '') + '> <span>' + s[1] + '</span></label>'; }).join('');
+
+  /* 2. The segment library: five targeting hypotheses per audience. Never real people; LinkedIn shows titles, industries,
+        company size and location, not age, wealth or plans to sell, so those need qualifying on the call. */
+  var LIB = {
+    owners: { who: 'business owners', titles: ['Owner', 'Founder', 'President', 'CEO', 'Managing Partner'], industries: ['Construction', 'Manufacturing', 'Professional services', 'Wholesale and distribution', 'Healthcare services'], sizes: ['11 to 50 employees', '51 to 200 employees'],
+      q: ['Roughly what share of your net worth is in the business?', 'Have you thought about when and how you might step back?', 'Who handles your tax planning today, and how often do you meet?', 'Is there a company retirement plan, and who looks after it?'],
+      segs: [
+        { n: 'Owners thinking about an exit in the next 3 to 10 years', why: 'Exit and succession are where an owner’s business and personal plans meet, and the planning starts years before a sale.', trig: 'a sale or succession', topic: 'planning around a future sale of their company', titles: ['Owner', 'Founder', 'President', 'CEO'], ind: ['Construction', 'Manufacturing', 'Wholesale'], size: ['11-50', '51-200'], kw: ['succession', 'family business', 'founded'], svc: 'exit' },
+        { n: 'Founders who recently sold a company', why: 'After a sale, cash and decisions arrive at once. Many founders want help they did not need before.', trig: 'a liquidity event', topic: 'planning after selling a company', titles: ['Founder', 'Former Owner', 'Board Member', 'Advisor'], ind: ['Any'], size: ['Self-employed', '1-10'], kw: ['acquired by', 'exited', 'former founder'], svc: 'plan' },
+        { n: 'Owners of professional practices', why: 'Law, accounting and engineering firm owners balance owner pay, a partnership and a plan for who takes over.', trig: 'a partner retiring or a buyout', topic: 'owner pay, retirement plans and practice succession', titles: ['Managing Partner', 'Founding Partner', 'Principal'], ind: ['Law practice', 'Accounting', 'Architecture and planning'], size: ['11-50', '51-200'], kw: ['partner', 'firm owner'], svc: '401k' },
+        { n: 'Second-generation family business owners', why: 'A business passing between generations raises questions about fairness, control and timing that need planning.', trig: 'a transition between generations', topic: 'succession between generations', titles: ['President', 'CEO', 'Owner', 'Vice President'], ind: ['Manufacturing', 'Retail', 'Construction'], size: ['51-200', '201-500'], kw: ['family-owned', 'second generation', 'third generation'], svc: 'exit' },
+        { n: 'Owners reviewing the company retirement plan', why: 'The company plan is a practical door into the owner’s own retirement and tax planning.', trig: 'a plan review or a change of provider', topic: 'the company retirement plan and their own retirement', titles: ['Owner', 'CEO', 'CFO', 'President'], ind: ['Professional services', 'Healthcare services', 'Technology services'], size: ['11-50', '51-200'], kw: ['401(k)', 'benefits'], svc: '401k' }] },
+    doctors: { who: 'physicians and dentists', titles: ['Physician', 'Owner', 'Partner', 'Medical Director', 'DDS', 'DMD'], industries: ['Medical practice', 'Hospitals and health care', 'Dentistry'], sizes: ['1 to 10 employees', '11 to 50 employees'],
+      q: ['Do you own your practice or a share of it?', 'Are you weighing an offer from a group or private equity?', 'When would you like to cut back or retire?', 'How is your practice retirement plan set up?'],
+      segs: [
+        { n: 'Practice owners weighing a sale to a group', why: 'Offers from groups and private equity bring a one-time decision with tax and retirement effects.', trig: 'a practice sale', topic: 'planning around a possible practice sale', titles: ['Owner', 'Managing Partner', 'Founder'], ind: ['Medical practice', 'Dentistry'], size: ['11-50'], kw: ['private practice', 'practice owner'], svc: 'exit' },
+        { n: 'Physicians 5 to 10 years from retirement', why: 'The years before retirement decide how practice income turns into retirement income.', trig: 'retirement', topic: 'the move from practice income to retirement income', titles: ['Physician', 'Partner', 'Medical Director'], ind: ['Medical practice', 'Hospitals and health care'], size: ['11-50', '201-500'], kw: ['MD', 'board certified'], svc: 'income' },
+        { n: 'Two-physician households', why: 'Two high incomes and two sets of benefits make tax and retirement choices more complex.', trig: 'a change in either career', topic: 'coordinating two physician careers and their benefits', titles: ['Physician', 'Surgeon'], ind: ['Hospitals and health care'], size: ['201-500', '501-1000'], kw: ['MD'], svc: 'tax' },
+        { n: 'Dental and orthodontic practice owners', why: 'Owner-dentists run a business and a clinical career at the same time.', trig: 'an expansion or a sale', topic: 'owner pay, retirement plans and the practice’s future', titles: ['Owner', 'DDS', 'DMD', 'Orthodontist'], ind: ['Dentistry'], size: ['1-10', '11-50'], kw: ['practice owner'], svc: '401k' },
+        { n: 'Newly partnered physicians', why: 'A partnership buy-in changes income, debt and benefits in one step.', trig: 'a partnership buy-in', topic: 'planning around a new partnership', titles: ['Partner', 'Physician'], ind: ['Medical practice'], size: ['11-50', '51-200'], kw: ['new partner', 'partnership'], svc: 'plan' }] },
+    execs: { who: 'executives', titles: ['Vice President', 'Senior Vice President', 'Chief Financial Officer', 'Chief Operating Officer', 'General Manager'], industries: ['Technology', 'Financial services', 'Healthcare', 'Manufacturing'], sizes: ['501 to 1,000 employees', '1,001 to 5,000 employees', '5,001+ employees'],
+      q: ['Do you receive stock options or RSUs, and how much is concentrated in one stock?', 'Do you have deferred compensation or a change-of-control plan?', 'Are you thinking about a career change or retirement in the next few years?', 'Who coordinates your tax planning today?'],
+      segs: [
+        { n: 'Executives with stock options or RSUs', why: 'Equity pay creates decisions about timing, taxes and concentration that repeat every year.', trig: 'a vesting or exercise decision', topic: 'planning around equity compensation', titles: ['Vice President', 'Senior Vice President', 'Director'], ind: ['Technology', 'Biotechnology'], size: ['1001-5000', '5001-10000'], kw: ['RSU', 'publicly traded'], svc: 'equity' },
+        { n: 'Leaders at pre-IPO or venture-backed companies', why: 'Early equity can become liquid quickly, and the planning is best done before it does.', trig: 'an IPO or acquisition', topic: 'planning before a liquidity event', titles: ['Co-Founder', 'Vice President', 'Chief Technology Officer'], ind: ['Technology', 'Software'], size: ['51-200', '201-500'], kw: ['venture-backed', 'Series B', 'Series C'], svc: 'equity' },
+        { n: 'Executives within 5 years of retirement', why: 'Pensions, deferred pay and equity all need a plan for when the paycheck stops.', trig: 'retirement', topic: 'the move from paycheck to retirement income', titles: ['Senior Vice President', 'Chief Financial Officer', 'General Manager'], ind: ['Manufacturing', 'Energy', 'Financial services'], size: ['5001-10000', '10001+'], kw: ['25 years', 'retiring'], svc: 'income' },
+        { n: 'Executives who recently left or retired', why: 'A departure brings rollovers, deferred pay elections and new choices about time.', trig: 'a recent departure', topic: 'decisions after leaving a company', titles: ['Former Vice President', 'Advisor', 'Board Member'], ind: ['Any'], size: ['Self-employed', '1-10'], kw: ['former', 'retired'], svc: 'income' },
+        { n: 'Executives changing companies or relocating', why: 'A move changes equity, benefits and taxes all at once.', trig: 'a job change', topic: 'planning around a career move', titles: ['Vice President', 'Senior Director', 'Chief Operating Officer'], ind: ['Technology', 'Healthcare'], size: ['1001-5000', '5001-10000'], kw: ['new role', 'joined'], svc: 'tax' }] },
+    retire: { who: 'people nearing retirement', titles: ['Director', 'Senior Manager', 'Vice President', 'Engineer', 'Principal'], industries: ['Manufacturing', 'Utilities', 'Government administration', 'Healthcare', 'Education'], sizes: ['1,001 to 5,000 employees', '5,001+ employees'],
+      q: ['When would you like to retire?', 'Do you have a pension, a 401(k) or both?', 'Have you decided when to claim Social Security?', 'Who helps you plan for taxes in retirement?'],
+      segs: [
+        { n: 'Employees within 5 years of retirement with a 401(k)', why: 'The rollover and the first withdrawals are decisions people want help with.', trig: 'retirement', topic: 'the move from paycheck to retirement income', titles: ['Director', 'Senior Manager', 'Principal Engineer'], ind: ['Manufacturing', 'Utilities', 'Healthcare'], size: ['1001-5000', '5001-10000'], kw: ['20+ years', 'senior'], svc: 'income' },
+        { n: 'Recently retired, setting up income', why: 'The first years of retirement set the pattern for withdrawals and taxes.', trig: 'the first year of retirement', topic: 'setting up retirement income', titles: ['Retired', 'Former Director', 'Board Member'], ind: ['Any'], size: ['Self-employed'], kw: ['retired', 'former'], svc: 'income' },
+        { n: 'Public employees with pensions', why: 'Pension options are one-time choices with long effects.', trig: 'a pension election', topic: 'pension and retirement income decisions', titles: ['Director', 'Administrator', 'Principal', 'Superintendent'], ind: ['Government administration', 'Education'], size: ['1001-5000', '10001+'], kw: ['public sector', 'state'], svc: 'income' },
+        { n: 'Couples deciding when to claim Social Security', why: 'Claiming timing for two people is a practical question that opens a broader plan.', trig: 'a claiming decision', topic: 'when and how to claim Social Security', titles: ['Senior Manager', 'Director', 'Vice President'], ind: ['Any'], size: ['Any'], kw: ['retirement'], svc: 'income' },
+        { n: 'Retirees approaching required withdrawals', why: 'Required minimum distributions change taxes, and planning a few years ahead helps.', trig: 'required withdrawals', topic: 'taxes and withdrawals in retirement', titles: ['Retired', 'Former Vice President', 'Consultant'], ind: ['Any'], size: ['Self-employed'], kw: ['retired', 'consultant'], svc: 'tax' }] },
+    pros: { who: 'attorneys, CPAs and other professionals', titles: ['Partner', 'Managing Partner', 'Principal', 'Shareholder', 'Of Counsel'], industries: ['Law practice', 'Accounting', 'Architecture and planning', 'Engineering services'], sizes: ['11 to 50 employees', '51 to 200 employees'],
+      q: ['Are you an equity partner or a shareholder?', 'How does your firm handle partner retirement and buyouts?', 'How is the firm retirement plan set up?', 'Who looks at your personal tax planning?'],
+      segs: [
+        { n: 'Equity partners at law firms', why: 'Partner pay, capital accounts and retirement terms make for specific planning questions.', trig: 'a partnership change', topic: 'partner pay, retirement and the firm’s buyout terms', titles: ['Partner', 'Shareholder', 'Managing Partner'], ind: ['Law practice'], size: ['11-50', '51-200'], kw: ['equity partner'], svc: '401k' },
+        { n: 'CPA firm owners', why: 'Firm owners plan for succession while advising clients on theirs.', trig: 'a succession or merger', topic: 'succession and the firm’s future', titles: ['Managing Partner', 'Owner', 'Principal'], ind: ['Accounting'], size: ['11-50'], kw: ['CPA', 'firm owner'], svc: 'exit' },
+        { n: 'Engineering and architecture firm principals', why: 'Principals often hold firm equity that needs a plan for retirement.', trig: 'an ownership transition', topic: 'ownership transition and retirement', titles: ['Principal', 'President', 'Owner'], ind: ['Architecture and planning', 'Engineering services'], size: ['11-50', '51-200'], kw: ['principal', 'PE', 'AIA'], svc: 'exit' },
+        { n: 'Professionals within 10 years of retirement', why: 'Professional careers often end with a buyout and a change in income.', trig: 'retirement', topic: 'the move from practice income to retirement income', titles: ['Senior Partner', 'Of Counsel', 'Principal'], ind: ['Law practice', 'Accounting'], size: ['51-200', '201-500'], kw: ['senior partner'], svc: 'income' },
+        { n: 'Professionals as referral partners', why: 'Attorneys and CPAs who serve your ideal clients can be a steady source of introductions.', trig: 'a shared client need', topic: 'the clients we each serve', titles: ['Partner', 'Estate Planning Attorney', 'Tax Partner'], ind: ['Law practice', 'Accounting'], size: ['1-10', '11-50'], kw: ['estate planning', 'tax'], svc: 'plan' }] }
+  };
+  LIB.mixed = { who: 'the clients you serve', titles: LIB.owners.titles.slice(0, 3).concat(LIB.execs.titles.slice(0, 2)), industries: ['Professional services', 'Healthcare', 'Technology'], sizes: ['11 to 200 employees'],
+    q: ['Which of your current clients would you most like ten more of?', 'What do those clients have in common?', 'Where do most of them live or work?'],
+    segs: [LIB.owners.segs[0], LIB.doctors.segs[1], LIB.execs.segs[0], LIB.retire.segs[0], LIB.pros.segs[4]] };
+
+  /* 3. Reading the form. */
+  function siteNorm(v) {
+    v = String(v || '').trim(); if (!v) return '';
+    try { var u = new URL(/^[a-z][a-z0-9+.-]*:/i.test(v) ? v : 'https://' + v);
+      if (!/^https?:$/.test(u.protocol) || u.username || u.password || u.port || !/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(u.hostname) || /^\d+\.\d+\.\d+\.\d+$/.test(u.hostname)) return null;
+      return u.hostname.replace(/^www\./, ''); } catch (e) { return null; }
+  }
+  function setErr(id, m) { $(id + '-e').textContent = m || ''; $(id).setAttribute('aria-invalid', m ? 'true' : 'false'); }
+  function read() {
+    var em = $('email').value.trim(), first = null;
+    if (!em || em.length > 254 || !EMAIL.test(em)) { setErr('email', 'Enter a valid work email.'); first = first || 'email'; } else setErr('email', '');
+    var site = siteNorm($('site').value); if (site === null) { setErr('site', 'Enter a website like yourfirm.com, or leave it empty.'); first = first || 'site'; } else setErr('site', '');
+    if (first) { $(first).focus(); return null; }
+    return { email: em, site: site || '', metro: $('metro').value.trim().replace(/[<>]/g, '').slice(0, 60), aud: (d.querySelector('input[name=aud]:checked') || {}).value || 'owners',
+      svcs: Array.prototype.map.call(d.querySelectorAll('input[name=svc]:checked'), function (c) { return c.value; }), min: Number($('min').value) };
+  }
+
+  /* 4. Scores: fixed rubrics on the answers, each with its reason. */
+  function score(x) {
+    var fit = FIT[x.aud], matched = x.svcs.filter(function (s) { return fit.indexOf(s) > -1; });
+    var aud = x.aud === 'mixed' ? 15 : 40, need = Math.min(30, matched.length * 10), cons = (x.min >= 500000 ? 15 : x.min > 0 ? 8 : 0) + (x.metro ? 15 : 0);
+    var niche = aud + need + cons;
+    var angle = Math.round(100 * Math.min(1, matched.length / Math.min(3, fit.length)));
+    return { niche: niche, nicheWhy: [x.aud === 'mixed' ? 'No single client focus yet (15 of 40).' : 'One clear client type (40 of 40).', matched.length + ' of your services match what this client type usually needs (' + need + ' of 30).', (x.min ? 'A stated minimum' : 'No stated minimum') + (x.metro ? ' and a target area' : ', no target area') + ' (' + cons + ' of 30).'],
+      angle: angle, matched: matched, missing: fit.filter(function (s) { return x.svcs.indexOf(s) < 0; }) };
+  }
+  function bandN(v) { return v >= 70 ? ['ok', 'Clear'] : v >= 40 ? ['mid', 'Developing'] : ['bad', 'Limited']; }
+
+  /* 5. Outreach drafts, built from the segment and kept inside LinkedIn's limits. */
+  function drafts(seg, L, x) {
+    var place = x.metro || '[city]';
+    var note = 'Hi [First name], I work with ' + L.who + ' in ' + place + ' on ' + seg.topic + '. Saw your work at [Company] and thought it would be good to connect.';
+    if (note.length > 300) note = 'Hi [First name], I work with ' + L.who + ' on ' + seg.topic + '. Would be glad to connect.';
+    var follow = 'Thanks for connecting, [First name]. Many ' + L.who + ' I meet start thinking about ' + seg.topic + ' a few years before ' + seg.trig + '. If a short conversation about your own plans would be useful, would you be open to it? If not, no problem at all.';
+    var subj = 'A question about ' + seg.trig.replace(/^(a|an|the) /, '');
+    var email = 'Hi [First name],\n\nI work with ' + L.who + ' in ' + place + ' on ' + seg.topic + '. [One specific, public detail about them.]\n\nWould you be open to a 20-minute conversation about how you are thinking about it? There is no cost and no obligation.\n\nIf you would rather not hear from me, just reply and let me know.\n\n[Your name], [Firm name]\n[Physical mailing address]';
+    return { note: note, follow: follow, subj: subj, email: email };
+  }
+  function boolean(titles) { return '(' + titles.map(function (t) { return /\s/.test(t) ? '"' + t + '"' : t; }).join(' OR ') + ') NOT (Assistant OR Intern OR Student)'; }
+
+  /* 6. The report (all typed text goes on the page as text, never as HTML). */
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function ph(s) { return esc(s).replace(/\[[^\]]+\]/g, function (m) { return '<mark>' + m + '</mark>'; }); }
+  function chips(arr) { return '<div class="chips">' + arr.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</div>'; }
+  function ring(v, label) {
+    var c = 2 * Math.PI * 50, off = c * (1 - v / 100), col = v >= 70 ? '#0f7a62' : v >= 40 ? '#d99a1e' : '#d24a3c';
+    return '<svg viewBox="0 0 120 120" role="img" aria-label="' + label + ': ' + v + ' out of 100"><circle cx="60" cy="60" r="50" fill="none" stroke="#e7f3ee" stroke-width="9"/>' +
+      '<circle cx="60" cy="60" r="50" fill="none" stroke="' + col + '" stroke-width="9" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="' + c.toFixed(2) + '" stroke-dashoffset="' + off.toFixed(2) + '"/>' +
+      '<text x="60" y="64" text-anchor="middle" class="n">' + v + '</text><text x="60" y="82" text-anchor="middle" class="d">out of 100</text></svg>';
+  }
+  function cta(id) {
+    return '<section class="cta fade" id="' + id + '"><h3>Turn your prospect map into qualified meetings.</h3>' +
+      '<p>Advisor Booking builds your ideal-client list, reactivates dormant CRM contacts, and runs LinkedIn and email outreach through your firm’s compliance-approval process. A real person handles every reply and books qualified meetings onto your calendar.</p>' +
+      '<a class="go" href="/fit-check" data-cta="' + id + '">Get Started</a>' +
+      '<p class="commit">In your first 90 days from launch, we commit to at least 15 attended, qualified meetings that match your written criteria. If we’re short, we keep working free until you’ve taken 15 such meetings.</p>' +
+      '<p class="fine">That commitment is a service term, not part of this map. Qualification criteria and terms are confirmed on your intro call.</p></section>';
+  }
+  function render(x) {
+    var L = LIB[x.aud], s = score(x), nb = bandN(s.niche), ab = bandN(s.angle), allTitles = L.titles, h = '';
+    var svcName = function (k) { return (SVC.filter(function (z) { return z[0] === k; })[0] || ['', k])[1]; };
+    h += '<div class="rhead fade"><div><h2 id="rh" tabindex="-1">Your Ideal Client Map and Target Segments</h2><p>' + (x.site ? esc(x.site) + ' · ' : '') + new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + ' · Based on your answers. Segments are hypotheses to test, not verified prospect data.</p></div><button class="ghost" type="button" id="edit">Change my answers</button></div>';
+    h += '<div class="metrics fade">' +
+      '<div class="box"><h3>Niche clarity score</h3><div class="ring">' + ring(s.niche, 'Niche clarity') + '<div class="sub"><span class="tag ' + nb[0] + '">' + nb[1] + '</span><br>' + s.nicheWhy.map(esc).join(' ') + '</div></div></div>' +
+      '<div class="box"><h3>Estimated addressable prospects</h3><div class="big" style="font-size:22px">Not estimated</div><div class="sub">We do not have sourced regional data behind a number, so we won’t guess one. A list build for your segments gives a real count.</div></div>' +
+      '<div class="box"><h3>Top 5 target segments</h3><ol class="mini">' + L.segs.map(function (g) { return '<li>' + esc(g.n) + '</li>'; }).join('') + '</ol></div>' +
+      '<div class="box"><h3>Recommended titles</h3>' + chips(allTitles.slice(0, 4)) + '<div class="sub"><a href="#filters">See all filters</a></div></div>' +
+      '<div class="box"><h3>Geographic focus</h3><div class="big" style="font-size:22px">' + (x.metro ? esc(x.metro) : 'National') + '</div><div class="sub">' + (x.metro ? 'Use this as the LinkedIn location filter. Not checked against market data.' : 'No target area given. A defined area makes lists smaller and messages more specific.') + '</div></div>' +
+      '<div class="box"><h3>Messaging angle match</h3><div class="ring">' + ring(s.angle, 'Messaging angle match') + '<div class="sub"><span class="tag ' + ab[0] + '">' + ab[1] + '</span><br>' + (s.matched.length ? 'Your ' + s.matched.map(svcName).map(function (t) { return t.toLowerCase(); }).join(', ') + ' match what ' + L.who + ' usually ask about.' : 'None of the services you picked are the ones ' + L.who + ' usually ask about first.') + (s.missing.length ? ' Consider leading with ' + svcName(s.missing[0]).toLowerCase() + ' if you offer it.' : '') + '</div></div></div></div>';
+    h += cta('cta1');
+    h += '<section class="sec fade"><h3>Ideal client profile</h3><div class="box"><p style="margin:0 0 14px">' + esc((x.aud === 'mixed' ? 'You serve a mix today. Pick one group to start: a single focus makes outreach more specific.' : 'Your ideal client: ' + L.who + (x.metro ? ' in and around ' + x.metro : '') + (x.min ? ', with at least $' + x.min.toLocaleString('en-US') + ' to invest' : '') + '. Size and industry ranges below are recommendations, not facts from your answers.')) + '</p>' +
+      '<div class="two"><div><h4>Titles</h4>' + chips(L.titles) + '</div><div><h4>Industries</h4>' + chips(L.industries) + '</div><div><h4>Company sizes</h4>' + chips(L.sizes) + '</div><div><h4>Questions to qualify on the call</h4><ul class="lst ok">' + L.q.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul></div></div></div></section>';
+    h += '<section class="sec fade"><h3>Your 5 target segments</h3><p class="intro">Each is a hypothetical, role-based persona, not a real person. Drafts are for your compliance team’s review before use.</p><div class="segl">' + L.segs.map(function (g, i) {
+      var dr = drafts(g, L, x), id = 's' + i, fitd = x.svcs.indexOf(g.svc) > -1;
+      return '<div class="box segc"><div class="sh"><span class="rank">' + (i + 1) + '</span><div><h4>' + esc(g.n) + '</h4><div class="fm"><span class="tag ' + (i < 2 ? 'ok' : 'mid') + '">' + (i < 2 ? 'High' : 'Medium') + ' priority</span> <span class="tag">Hypothesis</span>' + (fitd ? ' <span class="tag ok">Matches a service you offer</span>' : '') + '</div></div></div>' +
+        '<p><b>Why it fits:</b> ' + esc(g.why) + '</p><p><b>Planning moment:</b> ' + esc(g.trig) + '.</p>' +
+        '<p class="crit"><b>LinkedIn:</b> titles ' + esc(g.titles.join(', ')) + ' · industries ' + esc(g.ind.join(', ')) + ' · company size ' + esc(g.size.join(', ')) + (x.metro ? ' · location ' + esc(x.metro) : '') + ' · keywords ' + esc(g.kw.join(', ')) + '</p>' +
+        '<details' + (i === 0 ? ' open' : '') + '><summary>3-step outreach drafts</summary>' +
+        '<div class="step"><div class="ch">Step 1 · LinkedIn connection note · ' + dr.note.length + '/300</div><blockquote id="' + id + 'a" class="plain">' + ph(dr.note) + '</blockquote><button class="ghost" type="button" data-copy="' + id + 'a">Copy</button></div>' +
+        '<div class="step"><div class="ch">Step 2 · LinkedIn follow-up · ' + dr.follow.length + '/500</div><blockquote id="' + id + 'b" class="plain">' + ph(dr.follow) + '</blockquote><button class="ghost" type="button" data-copy="' + id + 'b">Copy</button></div>' +
+        '<div class="step"><div class="ch">Step 3 · Email</div><div class="subj">Subject: ' + ph(dr.subj) + '</div><blockquote id="' + id + 'c" class="plain pre">' + ph(dr.email) + '</blockquote><button class="ghost" type="button" data-copy="' + id + 'c">Copy</button></div>' +
+        '<p class="sub">Hypothetical persona. Draft outreach for compliance review before use.</p></details></div>';
+    }).join('') + '</div></section>';
+    var allKw = []; L.segs.forEach(function (g) { g.kw.forEach(function (k) { if (allKw.indexOf(k) < 0) allKw.push(k); }); });
+    h += '<section class="sec fade" id="filters"><h3>Recommended titles and filters</h3><div class="box"><div class="two"><div><h4>Titles</h4>' + chips(L.titles) + '</div><div><h4>Industries</h4>' + chips(L.industries) + '</div><div><h4>Location</h4>' + chips([x.metro || 'United States']) + '</div><div><h4>Company size</h4>' + chips(L.sizes) + '</div><div><h4>Keywords</h4>' + chips(allKw.slice(0, 8)) + '</div></div>' +
+      '<h4 style="margin-top:16px">Title search string</h4><pre class="bool" id="bool">' + esc(boolean(L.titles)) + '</pre><button class="ghost" type="button" data-copy="bool">Copy</button>' +
+      '<ul class="lst" style="margin-top:14px"><li>Company size and some other filters need LinkedIn Sales Navigator.</li><li>Check industry names against LinkedIn’s current list; they change.</li><li>LinkedIn has no filter for age, wealth or plans to sell. Qualify those on the call.</li></ul></div></section>';
+    h += '<section class="sec fade"><details class="asm"><summary>How this map is built</summary><ul><li>Everything comes from your answers and a fixed library of segments for each client type. No website or database is read, and no data leaves your browser except your email and answers to us.</li><li>Niche clarity: one client type (up to 40), services that match that type (up to 30), a stated minimum and a target area (up to 30).</li><li>Messaging angle match: how many of your services are the ones this client type usually asks about first.</li><li>No prospect count is shown because we have no sourced regional data behind one.</li></ul></details></section>';
+    h += cta('cta2');
+    h += '<p class="disc">Based on your answers and general targeting patterns, not a purchased contact database. Segments are hypotheses, not real people. Outreach drafts are examples and must go through your compliance review before use.</p>';
+    return h;
+  }
+
+  /* 7. The lead goes to GHL (stage email_capture) with the answers. */
+  var C = window.AB_CONFIG || {}, T0 = Date.now(), utm = {};
+  try { new URLSearchParams(location.search).forEach(function (v, k) { if (/^(utm_|gclid$|fbclid$|gbraid$|wbraid$)/.test(k)) utm[k] = v.slice(0, 200); }); } catch (x) {}
+  function post(p) {
+    var url = String(C.ghlWebhookUrl || '').trim(); if (!url || PREVIEW) return;
+    var b = new URLSearchParams(); Object.keys(p).forEach(function (k) { b.append(k, p[k] === undefined || p[k] === null ? '' : String(p[k])); });
+    try { if (navigator.sendBeacon && navigator.sendBeacon(url, b)) return; } catch (e) {}
+    try { fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true, body: b }).catch(function () {}); } catch (e) {}
+  }
+  function sendLead(x) {
+    var s = score(x), hp = $('website').value, bot = hp ? 'honeypot' : (Date.now() - T0 < 3000 ? 'too_fast' : '');
+    try { if (sessionStorage.getItem('ab_pm_sent') === x.email) return; sessionStorage.setItem('ab_pm_sent', x.email); } catch (e) {}
+    post({ stage: 'email_capture', email: x.email, form: 'prospect-map', cta: 'prospect-map', lead_magnet: 'Ideal Client Prospect Map', website: x.site,
+      page_url: location.origin + location.pathname, referrer: d.referrer,
+      utm_source: utm.utm_source || '', utm_medium: utm.utm_medium || '', utm_campaign: utm.utm_campaign || '', utm_term: utm.utm_term || '',
+      utm_content: utm.utm_content || '', gclid: utm.gclid || '', fbclid: utm.fbclid || '',
+      bot_flag: bot ? 'true' : 'false', bot_reason: bot, submitted_at: new Date().toISOString(), funnel_entry: String(C.funnelEntry || ''),
+      fbp: (function () { var k = d.cookie.match(/(?:^|;\s*)_fbp=([^;]+)/); return k ? decodeURIComponent(k[1]) : ''; })(),
+      email_consent: 'notice', consent_text: $('notice').textContent.trim(), v: 'prospect-map',
+      pm_audience: x.aud, pm_metro: x.metro, pm_services: x.svcs.join(','), pm_minimum: x.min, pm_niche_score: s.niche });
+  }
+
+  /* 8. Wiring. */
+  var busy = false, last = null;
+  function show(x) {
+    $('intro').hidden = true; var rp = $('report'); rp.innerHTML = render(x); rp.hidden = false; $('sticky').hidden = false;
+    window.scrollTo(0, 0); $('rh').focus();
+    $('edit').addEventListener('click', function () { rp.hidden = true; $('sticky').hidden = true; $('intro').hidden = false; $('load').hidden = true; $('go').disabled = false; $('go-l').textContent = 'Build My Prospect Map'; busy = false; window.scrollTo(0, 0); });
+    Array.prototype.forEach.call(rp.querySelectorAll('[data-copy]'), function (btn) {
+      btn.addEventListener('click', function () {
+        var el = $(btn.getAttribute('data-copy')), t = el.textContent;
+        function ok() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1600); }
+        function fail() { var rg = d.createRange(); rg.selectNodeContents(el); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(rg); btn.textContent = 'Selected: press Ctrl/Cmd+C'; }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, fail); else fail();
+      });
+    });
+  }
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-cta]'); if (!a || !last) return;
+    try { var p = JSON.parse(sessionStorage.getItem('ab_prefill') || '{}') || {}; if (p.email !== last.email) p.at = Date.now(); p.email = last.email; p.from = location.pathname; p.sent = last.email; sessionStorage.setItem('ab_prefill', JSON.stringify(p)); } catch (x) {}
+  });
+  $('f').addEventListener('submit', function (e) {
+    e.preventDefault(); if (busy) return;
+    var x = read(); if (!x) return;
+    busy = true; last = x; $('go').disabled = true; sendLead(x);
+    $('go-l').innerHTML = '<span class="spin" aria-hidden="true"></span> Building your map…';
+    var L = $('load'), items = L.querySelectorAll('li'); L.hidden = false;
+    var step = 0;
+    (function next() {
+      Array.prototype.forEach.call(items, function (li, k) { li.className = k < step ? 'done' : k === step ? 'on' : ''; });
+      if (step < items.length) { step++; setTimeout(next, 650); } else show(x);
+    })();
+  });
+})();
+</script>
+</body>
+</html>
