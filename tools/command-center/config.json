@@ -20,5 +20,43 @@
     ".nz"
   ],
   "gmailBridgeDays": 120,
-  "_internalNote": "Your own personal email and phone are passed in CC_INTERNAL (comma separated) when the command runs, so they never sit in this public repo."
+  "_internalNote": "Your own personal email and phone are passed in CC_INTERNAL (comma separated) when the command runs, so they never sit in this public repo.",
+  "kpis": [
+    {
+      "key": "waitingOnYou",
+      "label": "Waiting on you",
+      "why": "Prospects who wrote last and got no answer",
+      "redIf": ">0",
+      "redText": "someone is waiting on a reply"
+    },
+    {
+      "key": "callsBooked7",
+      "label": "Calls booked, 7 days",
+      "why": "Sales calls booked in the last 7 days",
+      "redIf": "<2",
+      "redText": "under 2 calls this week"
+    },
+    {
+      "key": "costPerCall30",
+      "label": "Ad cost per booked call",
+      "why": "Google, Meta and LinkedIn spend divided by calls booked",
+      "redIf": ">500",
+      "redText": "over $500 a call"
+    },
+    {
+      "key": "foundingSeatsSold",
+      "label": "Founding seats sold",
+      "why": "Paying pilot firms out of 5",
+      "redIf": null,
+      "redText": ""
+    },
+    {
+      "key": "runwayMonths",
+      "label": "Runway",
+      "why": "Checking balance divided by last 30 days of money out",
+      "redIf": "<3",
+      "redText": "under 3 months of cash"
+    }
+  ],
+  "_kpiNote": "Defaults chosen by Claude on Dec 1, 2026. Nick edits labels and red lines here; redIf is a comparison against the number."
 }

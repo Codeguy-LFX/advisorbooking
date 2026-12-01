@@ -50,12 +50,13 @@ def ts(v):
     """GHL dates come as ISO strings or epoch milliseconds."""
     if v is None or v == "":
         return None
-    if isinstance(v, (int, float)):
-        return dt.datetime.fromtimestamp(v / 1000, dt.timezone.utc)
+    if isinstance(v, (int, float)) or (isinstance(v, str) and v.isdigit()):
+        return dt.datetime.fromtimestamp(int(v) / 1000, dt.timezone.utc)
     try:
-        return dt.datetime.fromisoformat(str(v).replace("Z", "+00:00"))
+        t = dt.datetime.fromisoformat(str(v).replace("Z", "+00:00"))
     except ValueError:
         return None
+    return t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)
 
 
 def plain(body):
@@ -84,7 +85,9 @@ def own_words(text):
         if not keep and SIG_CUT.match(l):
             break
         keep.append(l)
-    return " ".join(keep).strip()
+    out = " ".join(keep).strip()
+    out = re.sub(r"\[?<?https?://\S+>?\]?", "", out)
+    return re.sub(r"\s{2,}", " ", out).strip()
 
 
 QUOTE_RE = re.compile(r"On (?P<when>[A-Z][a-z]{2}, [A-Z][a-z]{2} \d{1,2}, \d{4} at \d{1,2}:\d{2}\s?[AP]M)[^\n]*?(?:&lt;|<)(?P<email>[^>&\s]+@[^>&\s]+)(?:&gt;|>)\s*wrote:\s*\n(?P<body>.*)", re.S)
@@ -176,6 +179,15 @@ def main():
     for o in opps:
         opp_by_contact.setdefault(o.get("contactId"), []).append(o)
 
+    cf_names = {f["id"]: f["name"] for f in ghl(f"/locations/{LOC}/customFields").get("customFields", [])}
+
+    def fields(c):
+        out = {}
+        for f in c.get("customFields") or c.get("customField") or []:
+            v = f.get("value")
+            out[cf_names.get(f.get("id"), f.get("id"))] = v[0] if isinstance(v, list) and len(v) == 1 else v
+        return out
+
     prospects = [c for c in contacts if not is_internal(c)]
     emails = sorted({(c.get("email") or "").lower() for c in prospects if c.get("email")})
 
@@ -210,6 +222,7 @@ def main():
                     subj = ""
             else:
                 subj = m.get("subject") or ""
+            m["_subject"], m["_body"] = subj, body_html
             automated = src in AUTO_SOURCES or bool(AUTO_SUBJ_RE.match(subj or "")) or (
                 m.get("direction") == "inbound" and bool(AUTO_REPLY_RE.search((subj or "") + "\n" + plain(body_html)[:400])))
             text = plain(re.sub(r"(?i)<br\s*/?>", "\n", body_html))
@@ -240,6 +253,21 @@ def main():
         stop_hit = next((e for e in events if e[1] == "inbound" and STOP_RE.search(e[3] or "")), None)
         o = sorted(opp_by_contact.get(cid, []), key=lambda x: x.get("monetaryValue") or 0, reverse=True)
         open_o = [x for x in o if x.get("status") == "open"]
+        fx = fields(c)
+        try:
+            notes = [n.get("body", "") for n in ghl(f"/contacts/{cid}/notes").get("notes", []) if n.get("body")]
+            tasks = [t.get("title", "") for t in ghl(f"/contacts/{cid}/tasks").get("tasks", []) if not t.get("completed")]
+        except Exception:
+            notes, tasks = None, None
+        calls = []
+        if fx.get("iclosed_call_id") or fx.get("event_start_time") or "meeting booked" in [t.lower() for t in (c.get("tags") or [])]:
+            calls.append({"when": str(fx.get("event_start_time") or "")[:25], "source": "iClosed booking in GoHighLevel",
+                          "status": str(fx.get("call_status") or fx.get("Call Outcome") or "booked")})
+        for m in msgs_by_contact.get(cid, []):
+            subj = m.get("_subject") or m.get("subject") or ""
+            if re.match(r"(?i)^(automatic reply: )?(accepted|invitation): .*\bx nick\b|^(automatic reply: )?accepted: .*nick", subj):
+                calls.append({"when": (m.get("dateAdded") or "")[:10], "source": "calendar invite in email", "status": "booked"})
+                break
         name = " ".join(x for x in [c.get("firstName"), c.get("lastName")] if x) or c.get("contactName") or ""
         if "@" in name:
             name = ""
@@ -267,17 +295,39 @@ def main():
             "ourLastWords": next((e[3][:400] for e in reversed(events) if e[1] == "outbound"), None),
             "humanMessages": len(events),
             "outsideUs": any(domain.endswith(t) for t in CFG["outsideIcpCountryTlds"]),
+            "notes": notes,
+            "openTasks": tasks,
+            "calls": calls,
+            "company": fx.get("Company/Firm") or c.get("companyName") or "",
+            "aum": fx.get("AUM") or "",
+            "sources": sorted({e[4].split(" (")[0] for e in events}),
+            "lastInbound": (last_in[0].isoformat() if last_in else None),
+            "humanIn7": sum(1 for e in events if e[1] == "inbound" and (NOW - e[0]).days < 7),
             "skip": ("do not contact flag in CRM" if c.get("dnd") else (f'replied "{stop_hit[3][:60]}"' if stop_hit else None)),
         })
+
+    def why_stalled(p):
+        d = lambda iso: dt.datetime.fromisoformat(iso).astimezone(dt.timezone.utc).strftime("%b %-d")
+        if not p["lastContact"]:
+            return "No conversation on record."
+        if p["spokeLast"] == "them":
+            return f"They wrote on {d(p['lastContact'])} and nobody has answered."
+        if p["calls"]:
+            return f"Had a call booked; your last message went out {d(p['lastContact'])} and nothing has come back."
+        if p["theirLastWords"]:
+            return f"They replied \"{p['theirLastWords'][:40]}\", you answered on {d(p['lastContact'])}, and nothing since."
+        return f"You wrote on {d(p['lastContact'])}; no reply from them is on record."
+    for p in people:
+        p["whyStalled"] = why_stalled(p)
 
     stale = [p for p in people if p["daysQuiet"] is not None and p["daysQuiet"] >= CFG["staleDays"] and not p["skip"]]
     active = [p for p in people if p["lastContact"] and not p["skip"]]
 
-    # One-sentence rule: client spoke last beats us; then deal value; then a real reply in their own words;
+    # One-sentence rule: client spoke last beats us; then anyone who has had a call; then deal value; then a real reply in their own words;
     # then most days quiet; out-of-US domains last.
     def rank_key(p):
         real_words = bool(p["theirLastWords"]) and len(p["theirLastWords"]) > 6
-        return (p["outsideUs"], p["spokeLast"] != "them", -(p["dealValue"] or 0), not real_words,
+        return (p["outsideUs"], p["spokeLast"] != "them", not p["calls"], -(p["dealValue"] or 0), not real_words,
                 not bool(p["theirLastWords"]), -(p["daysQuiet"] or 0), p["email"])
     pool = stale if len(stale) >= 5 else stale + [p for p in sorted(active, key=rank_key) if p not in stale]
     five = sorted(pool, key=rank_key)[:5] if len(stale) < 5 else sorted(stale, key=rank_key)[:5]
@@ -317,8 +367,68 @@ def main():
     if stripe_err:
         notes.append(f"Stripe: {stripe_err}.")
 
+    # ---------- this week ----------
+    calls_all = [dict(c, person=p["name"] if p["name"] != "not in CRM" else p["email"]) for p in people for c in p["calls"]]
+    def recent(iso, days):
+        t = ts(iso)
+        return bool(t) and (NOW - t).days < days
+    week = {
+        "newProspects": sum(1 for c in prospects if recent(c.get("dateAdded"), 7)),
+        "repliesIn": sum(p["humanIn7"] for p in people),
+        "callsBooked": sum(1 for c in calls_all if recent(c["when"], 7)),
+        "callsBooked30": sum(1 for c in calls_all if recent(c["when"], 30)),
+        "callsAttended30": sum(1 for c in calls_all if recent(c["when"], 30) and re.search(r"(?i)show|attend|complete", c["status"])),
+    }
+
+    # ---------- CRM hygiene (proposals only, nothing is changed) ----------
+    hyg = []
+    noname = [p["email"] for p in people if p["name"] == "not in CRM"]
+    if noname:
+        hyg.append({"issue": f"{len(noname)} prospects have no first or last name", "fix": "Add names so drafts and reports read correctly", "who": noname})
+    nopipe = [p["email"] for p in people if p["lastContact"] and not p["stage"]]
+    if nopipe:
+        hyg.append({"issue": f"{len(nopipe)} prospects with a conversation are not in the Sales pipeline", "fix": "Add them as opportunities so deal value shows", "who": nopipe})
+    abroad = [p["email"] for p in people if p["outsideUs"]]
+    if abroad:
+        hyg.append({"issue": "Prospects outside the US", "fix": "Tag as not a fit or remove from outreach", "who": abroad})
+    seen_em = {}
+    for c in contacts:
+        e = (c.get("email") or "").lower()
+        if e:
+            seen_em[e] = seen_em.get(e, 0) + 1
+    dups = [e for e, n in seen_em.items() if n > 1]
+    if dups:
+        hyg.append({"issue": "Duplicate contacts with the same email", "fix": "Merge them in GoHighLevel", "who": dups})
+    tests = [c.get("email") or c.get("phone") or c.get("id") for c in contacts if is_internal(c)]
+    if tests:
+        hyg.append({"issue": f"{len(tests)} of your own test contacts are in the CRM", "fix": "Tag them as test so they stay out of counts", "who": tests})
+    broken = set()
+    for msgs in msgs_by_contact.values():
+        for m in msgs:
+            b = (m.get("_body") or m.get("body") or "")
+            if re.search(r"(?<!\{)\bcontact\.[a-z_]+\}\}", b):
+                broken.add((m.get("subject") or "(no subject)")[:60])
+    if broken:
+        hyg.append({"issue": "A workflow email has a broken merge tag (shows contact.last_name}} as text)", "fix": "Fix the tag to {{contact.last_name}} in the workflow", "who": sorted(broken)})
+    no_ph = [p["email"] for p in people if p["lastContact"] and not p["phone"]]
+    if no_ph:
+        hyg.append({"issue": f"{len(no_ph)} active prospects have no phone number", "fix": "Add one when you have it, for call follow up", "who": no_ph})
+
+    urgent = None
+    if stale:
+        u = sorted(stale, key=rank_key)[0]
+        urgent = {"name": u["name"] if u["name"] != "not in CRM" else u["email"], "why": u["whyStalled"]}
+
     data = {
         "builtAt": NOW.isoformat(),
+        "week": week,
+        "calls": calls_all,
+        "hygiene": hyg,
+        "mostUrgent": urgent,
+        "active": [{k: p[k] for k in ("id", "name", "email", "phone", "company", "stage", "dealValue", "lastContact", "spokeLast",
+                                      "theirLastWords", "theirLastWordsDate", "whyStalled", "calls", "openTasks", "outsideUs", "skip")}
+                   for p in sorted(active, key=lambda p: p["lastContact"])],
+        "kpiConfig": CFG.get("kpis", []),
         "stripe": stripe,
         "googleAds": gads,
         "karat": bank,

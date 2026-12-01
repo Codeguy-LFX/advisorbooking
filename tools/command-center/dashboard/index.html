@@ -115,6 +115,37 @@ tr:last-child td{border-bottom:0}
 .list li{margin:3px 0}
 footer{margin-top:20px;padding-top:12px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink-3);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .err{padding:20px;border:1px solid var(--bad);border-radius:12px;background:var(--bad-soft);color:var(--bad);margin-top:16px}
+
+.grid.kp{grid-template-columns:repeat(5,minmax(0,1fr))}
+.grid.kp .v{font-size:22px}
+@media (max-width:860px){.grid.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;max-width:1180px;margin:10px auto 0}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{appearance:none;background:none;border:0;border-bottom:2px solid transparent;font:500 13.5px var(--font);color:var(--ink-2);padding:9px 12px;cursor:pointer;white-space:nowrap}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:4px}
+.tabs .count{display:inline-block;min-width:18px;padding:0 5px;margin-left:6px;border-radius:999px;background:var(--bad-soft);color:var(--bad);font:600 10.5px/18px var(--font-mono);text-align:center}
+header.top{position:sticky;top:0;z-index:20;padding-bottom:0}
+.kpi.red{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 35%,transparent)}
+.kpi.red .v,.kpi.red .d b{color:var(--bad)}
+.kpi .d b{font-weight:600}
+.needs{list-style:none;margin:0;padding:0}
+.needs li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:13px}
+.needs li:last-child{border-bottom:0}
+.needs .dot{flex:none;width:8px;height:8px;border-radius:50%;margin-top:6px;background:var(--ink-3)}
+.needs .dot.bad{background:var(--bad)}.needs .dot.warn{background:var(--warn)}
+.needs a{color:var(--accent)}
+.sec{font:600 10.5px var(--font-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);margin:22px 0 -4px}
+td.wrap{white-space:normal;min-width:180px}
+.pill{display:inline-block;font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.pill.them{background:var(--bad-soft);color:var(--bad)}.pill.us{background:var(--surface-2);color:var(--ink-2)}
+.pill.stale{background:var(--warn-soft);color:var(--warn)}
+tr.isstale td:first-child{box-shadow:inset 3px 0 0 var(--warn)}
+.hy{padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:13px}
+.hy:last-child{border-bottom:0}
+.hy .who{font-size:11.5px;color:var(--ink-3);margin-top:2px;overflow-wrap:anywhere}
+
 @media (max-width:860px){.c3{grid-column:span 6}.c5,.c7{grid-column:span 12}
   .wrow{grid-template-columns:24px minmax(0,1fr) auto}.wrow .wq{grid-column:2}.wrow .wy{grid-column:2/-1}}
 @media (max-width:520px){.drawer{padding-left:6px}.v{font-size:22px}}
@@ -131,6 +162,7 @@ footer{margin-top:20px;padding-top:12px;border-top:1px solid var(--line);font-si
       </div>
       <div class="chips" id="chips"></div>
     </div>
+    <nav class="tabs" role="tablist" id="tabs" aria-label="Dashboard sections"></nav>
   </header>
   <main id="main"></main>
   <footer>
@@ -164,161 +196,215 @@ function render(D){
   Object.entries(D.sources).forEach(([n,s])=>{const c=el('span','chip'+(s==='live'?' on':''));c.append(el('i'),document.createTextNode(n+(s==='live'?'':': '+s)));c.title=n+': '+s;chips.appendChild(c);});
   $('#foot').textContent='Live in this refresh: '+Object.entries(D.sources).filter(([n,s])=>s==='live').map(([n])=>n).join(', ')+'.';
 
-  const g=el('div','grid'); $('#main').appendChild(g);
+  const active=D.active||[], G=D.googleAds, M=D.meta, S=D.stripe, K=D.karat, W=D.week||{};
+  const waiting=active.filter(p=>p.spokeLast==='them'&&!p.skip);
+  const adSpend30=(G?G.spend30:0)+(M&&M.campaigns?M.campaigns.reduce((a,c)=>a+(c.spend||0),0):0);
+  const runway=K&&K.moneyOut30>0?K.balanceTotal/K.moneyOut30:null;
+  const kv={
+    waitingOnYou:{v:waiting.length,show:String(waiting.length),d:waiting.length?waiting.map(p=>label(p)).join(', '):'nobody is waiting on a reply'},
+    callsBooked7:{v:W.callsBooked,show:String(W.callsBooked||0),d:(W.callsBooked30||0)+' in 30 days, '+(W.callsAttended30||0)+' marked attended'},
+    costPerCall30:{v:W.callsBooked30?adSpend30/W.callsBooked30:null,show:!adSpend30?'no ad spend yet':(W.callsBooked30?money(adSpend30/W.callsBooked30):'no calls yet'),d:money(adSpend30)+' ad spend, '+(W.callsBooked30||0)+' booked call'+(W.callsBooked30===1?'':'s')+' in 30 days'},
+    foundingSeatsSold:{v:D.foundingSeats.sold,show:D.foundingSeats.sold+' of '+D.foundingSeats.total,d:'from the site counters, as of '+D.foundingSeats.asOf},
+    runwayMonths:{v:runway,show:runway==null?(K?'no spend yet':'MISSING'):runway.toFixed(1)+' months',d:K?money(K.balanceTotal)+' in checking, '+money(K.moneyOut30)+' out in 30 days. Card charges not included':'Karat not connected'}
+  };
+  const isRed=(rule,v)=>{if(!rule||v==null)return false;const m=rule.match(/^([<>])(\d+(?:\.\d+)?)$/);if(!m)return false;return m[1]==='>'?v>+m[2]:v<+m[2];};
 
-  /* ---------- Five people to talk to today ---------- */
-  const w=el('section','card c12 who'); w.id='five';
-  w.append(el('h2','ct','Five people to talk to today'));
-  w.append(el('p','cs','From GoHighLevel. Ranked: whoever is waiting on you first, then deal value, then people who wrote back in their own words, then days quiet. Outside-US firms go last.'));
-  if(D.counts.staleCount===0 && D.five.length){
-    const b=el('div','banner'); b.append(el('b',null,'Nobody has been quiet '+D.staleDays+' days yet. '),
-      document.createTextNode('These are the people going quiet, oldest silence first. The first one crosses '+D.staleDays+' days on '+fmtDate(new Date(new Date(D.five.map(p=>p.lastContact).sort()[0]).getTime()+D.staleDays*86400000).toISOString(),tz)+'.'));
-    w.append(b);
-  }
-  if(!D.five.length){ w.append(el('p','miss-note','MISSING: no prospect in GoHighLevel has a conversation on record yet.')); }
-  D.five.forEach((p,i)=>{
-    const r=el('div','wrow'); r.tabIndex=0; r.setAttribute('role','button'); r.setAttribute('aria-expanded','false'); r.setAttribute('aria-controls','draw-'+i); r.id='row-'+i;
-    r.append(el('div','wn',String(i+1)));
-    const nm=el('div'); const t=el('div','wnm',p.name&&p.name!=='not in CRM'?p.name:p.email); t.append(el('span','caret','▶')); nm.append(t);
-    nm.append(el('div','wem',(p.name&&p.name!=='not in CRM')?p.email:'Name not in CRM')); r.append(nm);
-    r.append(p.dealValue?el('div','wv',money(p.dealValue)):el('div','wv miss',p.stage?'Deal open, no value set':'No deal in CRM'));
-    const q=el('div','wq',(p.daysQuiet==null?'no conversation':daysSince(p.lastContact)+' days quiet')); q.append(el('br'));
-    q.append(el('span','tag '+(p.spokeLast==='them'?'them':'us'),p.spokeLast==='them'?'THEY SPOKE LAST':'YOU SPOKE LAST')); r.append(q);
-    r.append(el('div','wy',whyLine(p,tz)));
-    w.append(r);
-
-    const dr=el('div','drawer'); dr.id='draw-'+i; dr.hidden=true; dr.setAttribute('aria-labelledby','row-'+i);
-    const said=el('div','said');
-    if(p.theirLastWords){said.append('Last thing they said, ',el('b',null,fmtDate(p.theirLastWordsDate,tz)),': “'+p.theirLastWords+'”');
-      if(p.theirLastWordsSource && p.theirLastWordsSource.indexOf('quoted')>-1) said.append(el('span',null,' (seen quoted in your reply)'));}
-    else said.append('Their own words are not in CRM. Their reply likely sits in Gmail, which is not connected yet.');
-    dr.append(said);
-    const d=p.draft;
-    if(d){
-      const bub=el('div','bubble'); bub.append(el('div','blab','Drafted for you, email'));
-      const sj=el('div','subj','Subject: '+d.subject); bub.append(sj);
-      const tx=el('span','dtext',d.draft); bub.append(tx); dr.append(bub);
-      const lean=el('div','lean',d.lean); dr.append(lean);
-      const acts=el('div','acts');
-      const copy=el('button','btn primary','Copy this draft'); copy.type='button';
-      const open=el('a','btn ghost','Open in Gmail'); open.target='_blank'; open.rel='noopener';
-      const redo=el('button','btn ghost','Write me another'); redo.type='button';
-      acts.append(copy,open,redo); dr.append(acts);
-      let showingAlt=false;
-      const sync=()=>{open.href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(p.email)+'&su='+encodeURIComponent(d.subject)+'&body='+encodeURIComponent(tx.textContent);};
-      sync();
-      copy.addEventListener('click',async()=>{
-        try{await navigator.clipboard.writeText(tx.textContent);copy.textContent='Copied';setTimeout(()=>copy.textContent='Copy this draft',1500);}
-        catch(e){const rg=document.createRange();rg.selectNodeContents(tx);const s=getSelection();s.removeAllRanges();s.addRange(rg);copy.textContent='Selected, press copy';setTimeout(()=>copy.textContent='Copy this draft',2200);}
-      });
-      redo.addEventListener('click',()=>{showingAlt=!showingAlt;tx.textContent=showingAlt?d.alt:d.draft;lean.textContent=showingAlt?d.altLean:d.lean;sync();});
-      const h=el('div','hint'); h.append('If Gmail does not open from here, copy the draft and email ',el('code',null,p.email),' yourself, signed in as nick@advisorbooking.com. Nothing sends on its own. Send during their business hours.');
-      dr.append(h);
-    } else dr.append(el('p','nodraft','No draft yet. The 7am refresh writes one.'));
-    w.append(dr);
-    const toggle=()=>{const o=r.getAttribute('aria-expanded')==='true';r.setAttribute('aria-expanded',o?'false':'true');dr.hidden=o;};
-    r.addEventListener('click',toggle);
-    r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+  const TABS=[['today','Today'],['pipeline','Pipeline'],['marketing','Marketing'],['money','Money']];
+  const tabs=$('#tabs'), main=$('#main'), panes={};
+  TABS.forEach(([id,lab])=>{
+    const b=el('button',null,lab); b.id='tab-'+id; b.setAttribute('role','tab'); b.setAttribute('aria-controls','pane-'+id);
+    if(id==='today'&&waiting.length){const c=el('span','count',String(waiting.length));c.title=waiting.length+' waiting on you';b.append(c);}
+    b.addEventListener('click',()=>show(id,true)); tabs.append(b);
+    const p=el('section'); p.id='pane-'+id; p.setAttribute('role','tabpanel'); p.setAttribute('aria-labelledby','tab-'+id); p.hidden=true; main.append(p); panes[id]=p;
   });
-  const tot=D.five.reduce((a,b)=>a+(b.dealValue||0),0);
-  const wf=el('div','wfoot');
-  const s1=el('span'); s1.append(tot?'These five are worth ':'Deal value of these five: ',el('b',null,tot?money(tot):'MISSING'),tot?' together.':(D.five.some(p=>p.stage)?' (no dollar value set on their opportunities in GoHighLevel)':' (none has an opportunity in GoHighLevel)'));
-  const s2=el('span'); s2.append('Last refresh ',el('b',null,fmtStamp(D.builtAt,tz)));
-  wf.append(s1,s2); w.append(wf);
-  if(D.skipped.length){const sk=el('p','cs','Skipped: '+D.skipped.map(s=>s.name+' ('+s.why+')').join(', ')); w.append(sk);}
-  g.append(w);
+  tabs.addEventListener('keydown',e=>{const i=TABS.findIndex(([id])=>!panes[id].hidden);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=TABS[(i+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length][0];show(n,true);$('#tab-'+n).focus();}});
+  function show(id,push){TABS.forEach(([t])=>{const on=t===id;$('#tab-'+t).setAttribute('aria-selected',on?'true':'false');$('#tab-'+t).tabIndex=on?0:-1;panes[t].hidden=!on;});if(push){try{history.replaceState(null,'','#'+id);}catch(e){}}}
 
-  /* ---------- tiles ---------- */
-  const tile=(k,v,dtxt,cls,miss)=>{const c=el('div','card c3'+(cls?' '+cls:''));c.append(el('div','k',k),el('div','v'+(miss?' miss':''),v),el('div','d',dtxt));return c;};
-  const C=D.counts, F=D.foundingSeats;
-  g.append(tile('Prospects in CRM',String(C.prospects),C.prospectsWithConversation+' with a conversation, '+C.newProspectsThisWeek+' added this week'));
-  g.append(tile('Open pipeline',C.openOpportunities?money(C.openPipelineValue):'$0',C.openOpportunities+' open opportunities in Sales'+(C.openOpportunities?'':'. No prospect is in the pipeline yet'),C.openOpportunities?'':'warn'));
-  g.append(tile('Quiet '+D.staleDays+'+ days',C.staleCount?money(C.staleValue)+' / '+C.staleCount:'0',C.staleCount?'deals nobody has touched':'nobody has gone that long yet'));
-  g.append(tile('Founding seats sold',F.sold+' of '+F.total,'from the site counters, as of '+F.asOf));
+  buildToday(panes.today); buildPipeline(panes.pipeline); buildMarketing(panes.marketing); buildMoney(panes.money);
+  const start=(location.hash||'').slice(1); show(TABS.some(t=>t[0]===start)?start:'today',false);
+  window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h))show(h,false);});
 
+  /* ================= TODAY ================= */
+  function buildToday(root){
+    const g=el('div','grid'); root.append(g);
+    const kpis=D.kpiConfig&&D.kpiConfig.length?D.kpiConfig:[];
+    kpis.forEach(k=>{const x=kv[k.key]; if(!x) return; const red=isRed(k.redIf,x.v);
+      const c=el('div','card kpi c-kpi'+(red?' red':''));
+      c.append(el('div','k',k.label),el('div','v'+(x.show==='MISSING'?' miss':''),x.show));
+      const d=el('div','d'); if(red) d.append(el('b',null,'Red: '+k.redText+'. ')); d.append(document.createTextNode(x.d)); c.append(d); c.title=k.why; g.append(c);});
+    g.classList.add('kp');
 
-  /* ---------- money: Stripe + Karat ---------- */
-  const S=D.stripe, K=D.karat;
-  const mt=(k,v,d,miss)=>{const c=el('div','card c3');c.append(el('div','k',k),el('div','v'+(miss?' miss':''),v),el('div','d',d));return c;};
-  g.append(mt('Collected, 30 days',S?money(S.collected30):'MISSING',S?(S.collected30?'from Stripe':'no Stripe payments yet')+(S.source&&S.source.indexOf('chat')>-1?', as of '+fmtDate(S.asOf,tz):''):'Stripe not in this run',!S));
-  g.append(mt('Checking balance',K?money(K.balanceTotal):'MISSING',K?'Karat '+K.accounts.map(a=>a.name).join(', '):'Karat not connected',!K));
-  g.append(mt('Money out, 30 days',K?money(K.moneyOut30):'MISSING',K?'from Karat checking. Card charges not included':'Karat not connected',!K));
-  const G=D.googleAds;
-  g.append(mt('Google Ads, 30 days',G?money(G.spend30):'MISSING',G?(G.conversions30?money(G.costPerConversion30)+' per qualified lead':G.clicks30+' clicks, no qualified leads yet'):'Google Ads not in this run',!G));
-
-  /* ---------- Google Ads detail ---------- */
-  const ga=el('section','card c7'); ga.id='google-ads';
-  ga.append(el('h2','ct','Google Ads'));
-  if(!G){ga.append(el('p','cs','MISSING. This refresh could not read Google Ads. '+(D.notes.find(n=>n.indexOf('Google Ads')===0)||'')));}
-  else{
-    ga.append(el('p','cs','Last 30 days. Conversions count only "'+(G.primaryConversion[0]||'not set')+'", the qualified-lead event on /qualified. Budget '+money(G.dailyBudgetTotal)+' a day across live campaigns.'));
-    const tw=el('div','tw'),t=el('table'),hr=el('tr');
-    ['Campaign','Status','Budget/day','Spend','Clicks','Qualified leads'].forEach(h=>hr.append(el('th',null,h)));
-    const th=el('thead');th.append(hr);t.append(th);const tb=el('tbody');
-    G.campaigns.forEach(c=>{const tr=el('tr');[c.name.replace(/^US \| Search \| /,''),c.status==='ENABLED'?(c.serving==='SERVING'?'Serving':c.serving):c.status,money(c.dailyBudget),money(c.spend30),String(c.clicks30),String(c.conversions30)].forEach(v=>tr.append(el('td',null,v)));tb.append(tr);});
-    t.append(tb);tw.append(t);ga.append(tw);
-    const r=G.adReview, rv=el('p','cs'); rv.style.marginTop='10px';
-    rv.textContent='Ad review: '+(r.approved||0)+' approved'+(r['under review']?', '+r['under review']+' under review':'')+(r.disapproved?', '+r.disapproved+' disapproved':'')+'.'+(G.adsNotApproved.length?' Waiting: '+G.adsNotApproved.join('; ')+'.':'');
-    ga.append(rv);
-    if(G.topSearchTerms.length){const st=el('p','cs');st.textContent='Top search terms by spend: '+G.topSearchTerms.slice(0,5).map(x=>x.term+' ('+money(x.spend)+', '+x.clicks+' clicks)').join('; ')+'.';ga.append(st);}
-    else ga.append(el('p','cs','No search terms yet. Google needs impressions first.'));
+    const g2=el('div','grid'); root.append(g2);
+    g2.append(fivePanel());
+    const nd=el('section','card c12'); nd.id='needs-you';
+    nd.append(el('h2','ct','What needs you'),el('p','cs','Everything here comes from your connected systems. Fix or decide, then it drops off.'));
+    const ul=el('ul','needs'); const add=(lvl,text,href)=>{const li=el('li');li.append(el('span','dot '+lvl));const sp=el('span',null,text);if(href){const a=el('a',null,' Open');a.href=href;sp.append(a);}li.append(sp);ul.append(li);};
+    waiting.forEach(p=>add('bad',label(p)+' wrote on '+fmtDate(p.lastContact,tz)+' and is waiting on your reply.'));
+    if(D.mostUrgent) add('bad','Most urgent quiet deal: '+D.mostUrgent.name+'. '+D.mostUrgent.why,'#pipeline');
+    const hot=active.filter(p=>p.calls&&p.calls.length&&p.spokeLast==='us');
+    hot.forEach(p=>add('warn',label(p)+' has had a call and has not written back since '+fmtDate(p.lastContact,tz)+'. Their draft is in the five above.'));
+    if(G&&G.adsNotApproved&&G.adsNotApproved.length) add('warn',G.adsNotApproved.length+' Google ad(s) not approved yet: '+G.adsNotApproved.join('; ')+'.','#marketing');
+    if(M&&M.hasPaymentMethod===false) add('warn','Meta ad account has no payment method, so Meta ads cannot run.','#marketing');
+    if(D.hygiene&&D.hygiene.length) add('', D.hygiene.length+' CRM cleanup items are waiting for your decision.','#pipeline');
+    if(!ul.children.length) add('','Nothing needs you right now.');
+    nd.append(ul); g2.append(nd);
   }
-  g.append(ga);
 
-  const kc=el('section','card c5'); kc.id='karat';
-  kc.append(el('h2','ct','Karat checking'));
-  if(!K){kc.append(el('p','cs','MISSING. '+(D.notes.find(n=>n.indexOf('Karat')===0)||'Karat not connected.')));}
-  else{
-    kc.append(el('p','cs','Last '+K.windowDays+' days, newest first. '+K.note));
-    const ul=el('ul','list'); if(!K.recent.length) ul.append(el('li',null,'No transactions in this window.'));
-    K.recent.forEach(x=>ul.append(el('li',null,x.date+'  '+(x.amount<0?'-':'+')+money(Math.abs(x.amount))+'  '+x.description+(x.status==='pending'?' (pending)':''))));
-    kc.append(ul);
+  function fivePanel(){
+    const w=el('section','card c12 who'); w.id='five';
+    w.append(el('h2','ct','Five people to talk to today'));
+    w.append(el('p','cs','From GoHighLevel and Gmail. Ranked: whoever is waiting on you first, then anyone who has had a call, then deal value, then people who wrote back in their own words, then days quiet. Outside-US firms go last.'));
+    if(D.counts.staleCount===0 && D.five.length){
+      const first=D.five.map(p=>p.lastContact).filter(Boolean).sort()[0];
+      const b=el('div','banner'); b.append(el('b',null,'Nobody has been quiet '+D.staleDays+' days yet. '),
+        document.createTextNode('These are the people going quiet, oldest silence first among equals. The first one crosses '+D.staleDays+' days on '+fmtDate(new Date(new Date(first).getTime()+D.staleDays*86400000).toISOString(),tz)+'.'));
+      w.append(b);
+    }
+    if(!D.five.length) w.append(el('p','miss-note','MISSING: no prospect has a conversation on record yet.'));
+    D.five.forEach((p,i)=>{
+      const r=el('div','wrow'); r.tabIndex=0; r.setAttribute('role','button'); r.setAttribute('aria-expanded','false'); r.setAttribute('aria-controls','draw-'+i); r.id='row-'+i;
+      r.append(el('div','wn',String(i+1)));
+      const nm=el('div'); const t=el('div','wnm',label(p)); t.append(el('span','caret','▶')); nm.append(t);
+      nm.append(el('div','wem',(p.name&&p.name!=='not in CRM')?p.email:'Name not in CRM')); r.append(nm);
+      r.append(p.dealValue?el('div','wv',money(p.dealValue)):el('div','wv miss',p.stage?'Deal open, no value set':'No deal in CRM'));
+      const q=el('div','wq',(p.daysQuiet==null?'no conversation':daysSince(p.lastContact)+' days quiet')); q.append(el('br'));
+      q.append(el('span','tag '+(p.spokeLast==='them'?'them':'us'),p.spokeLast==='them'?'THEY SPOKE LAST':'YOU SPOKE LAST')); r.append(q);
+      r.append(el('div','wy',p.whyStalled||whyLine(p,tz)));
+      w.append(r);
+      const dr=el('div','drawer'); dr.id='draw-'+i; dr.hidden=true; dr.setAttribute('aria-labelledby','row-'+i);
+      const said=el('div','said');
+      if(p.theirLastWords){said.append('Last thing they said, ',el('b',null,fmtDate(p.theirLastWordsDate,tz)),': “'+p.theirLastWords+'”');
+        if(p.theirLastWordsSource&&p.theirLastWordsSource.indexOf('quoted')>-1) said.append(el('span',null,' (seen quoted in your reply)'));}
+      else said.append('Their own words are not in GoHighLevel or Gmail.');
+      dr.append(said);
+      const d=p.draft;
+      if(d){
+        const bub=el('div','bubble'); bub.append(el('div','blab','Drafted for you, email'),el('div','subj','Subject: '+d.subject));
+        const tx=el('span','dtext',d.draft); bub.append(tx); dr.append(bub);
+        const lean=el('div','lean',d.lean); dr.append(lean);
+        const acts=el('div','acts');
+        const copy=el('button','btn primary','Copy this draft'); copy.type='button';
+        const open=el('a','btn ghost','Open in Gmail'); open.target='_blank'; open.rel='noopener';
+        const redo=el('button','btn ghost','Write me another'); redo.type='button';
+        acts.append(copy,open,redo); dr.append(acts);
+        let alt=false; const sync=()=>{open.href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(p.email)+'&su='+encodeURIComponent(d.subject)+'&body='+encodeURIComponent(tx.textContent);}; sync();
+        copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(tx.textContent);copy.textContent='Copied';setTimeout(()=>copy.textContent='Copy this draft',1500);}catch(e){const rg=document.createRange();rg.selectNodeContents(tx);const s=getSelection();s.removeAllRanges();s.addRange(rg);copy.textContent='Selected, press copy';setTimeout(()=>copy.textContent='Copy this draft',2200);}});
+        redo.addEventListener('click',()=>{alt=!alt;tx.textContent=alt?d.alt:d.draft;lean.textContent=alt?d.altLean:d.lean;sync();});
+        const h=el('div','hint'); h.append('If Gmail does not open from here, copy the draft and email ',el('code',null,p.email),' yourself, signed in as nick@advisorbooking.com. Nothing sends on its own. Send during their business hours.'); dr.append(h);
+      } else dr.append(el('p','nodraft','No draft yet. The 7am refresh writes one.'));
+      w.append(dr);
+      const toggle=()=>{const o=r.getAttribute('aria-expanded')==='true';r.setAttribute('aria-expanded',o?'false':'true');dr.hidden=o;};
+      r.addEventListener('click',toggle); r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+    });
+    const tot=D.five.reduce((a,b)=>a+(b.dealValue||0),0);
+    const wf=el('div','wfoot'); const s1=el('span');
+    s1.append(tot?'These five are worth ':'Deal value of these five: ',el('b',null,tot?money(tot):'MISSING'),tot?' together.':' (no dollar value on their opportunities in GoHighLevel)');
+    const s2=el('span'); s2.append('Last refresh ',el('b',null,fmtStamp(D.builtAt,tz))); wf.append(s1,s2); w.append(wf);
+    if(D.skipped.length) w.append(el('p','cs','Skipped: '+D.skipped.map(s=>s.name+' ('+s.why+')').join(', ')));
+    return w;
   }
-  g.append(kc);
 
+  /* ================= PIPELINE ================= */
+  function buildPipeline(root){
+    const g=el('div','grid'); root.append(g);
+    const t=(k,v,d,cls)=>{const c=el('div','card c3'+(cls?' '+cls:''));c.append(el('div','k',k),el('div','v',v),el('div','d',d));return c;};
+    g.append(t('New prospects, 7 days',String(W.newProspects||0),D.counts.prospects+' prospects in the CRM'));
+    g.append(t('Their replies, 7 days',String(W.repliesIn||0),'human replies, auto-replies not counted'));
+    g.append(t('Calls booked, 30 days',String(W.callsBooked30||0),(W.callsAttended30||0)+' marked attended'));
+    g.append(t('Quiet '+D.staleDays+'+ days',String(D.counts.staleCount),D.counts.staleCount?money(D.counts.staleValue)+' in deal value':'nobody has gone that long yet',D.counts.staleCount?'warn':''));
 
-  /* ---------- Meta Ads (separate daily read, meta.json) ---------- */
-  const M=D.meta;
-  const mc=el('section','card c12'); mc.id='meta-ads';
-  mc.append(el('h2','ct','Meta Ads'));
-  if(!M){mc.append(el('p','cs','MISSING. The daily Meta read has not run yet.'));}
-  else{
-    mc.append(el('p','cs','Ad account '+M.accountName+' ('+M.accountId+'), last 30 days, read '+fmtStamp(M.asOf,tz)+'.'+(M.hasPaymentMethod===false?' No payment method on the account, so nothing can spend yet.':'')));
-    if(!M.campaigns||!M.campaigns.length){mc.append(el('p','miss-note','No campaigns in this account yet.'));}
-    else{const tw=el('div','tw'),t=el('table'),hr=el('tr');['Campaign','Status','Spend','Impressions','Clicks','Leads','Cost per lead'].forEach(h=>hr.append(el('th',null,h)));
-      const th=el('thead');th.append(hr);t.append(th);const tb=el('tbody');
-      M.campaigns.forEach(c=>{const tr=el('tr');[c.name,c.status||'',money(c.spend||0),String(c.impressions||0),String(c.clicks||0),String(c.leads||0),c.costPerLead?money(c.costPerLead):'—'].forEach(v=>tr.append(el('td',null,v)));tb.append(tr);});
-      t.append(tb);tw.append(t);mc.append(tw);}
-    if(M.note) mc.append(el('p','cs',M.note));
+    const tc=el('section','card c12'); tc.id='every-prospect';
+    tc.append(el('h2','ct','Every active prospect'),el('p','cs','Days since the last human message in either direction. Automated emails, auto-replies, reminders and calendar invites do not count. Rows past '+D.staleDays+' days are marked.'));
+    if(D.mostUrgent){const u=el('div','banner');u.append(el('b',null,'Most urgent: '+D.mostUrgent.name+'. '),document.createTextNode(D.mostUrgent.why));tc.append(u);}
+    const tw=el('div','tw'),tb=el('table'),hr=el('tr');
+    [['Contact'],['Days quiet',1],['Spoke last'],['Last thing they said'],['Why it stalled']].forEach(([h,r])=>{const x=el('th',null,h);if(r)x.style.textAlign='right';hr.append(x);});
+    const th=el('thead');th.append(hr);tb.append(th);const bd=el('tbody');
+    active.filter(p=>!p.skip).forEach(p=>{const tr=el('tr');const dq=daysSince(p.lastContact);if(dq>=D.staleDays)tr.className='isstale';
+      const c1=el('td','name');c1.append(document.createTextNode(label(p)));c1.append(el('div','wem',[p.phone||'no phone',p.stage||'not in pipeline',p.dealValue?money(p.dealValue):'no deal value'].join(' \u00b7 ')));if(p.calls&&p.calls.length)c1.append(el('div','wem','had a call'));if(p.outsideUs)c1.append(el('div','wem','outside the US'));tr.append(c1);
+      const dqc=el('td','num');dqc.append(dq>=D.staleDays?el('span','pill stale',String(dq)):document.createTextNode(String(dq)));tr.append(dqc);
+      const sl=el('td');sl.append(el('span','pill '+(p.spokeLast==='them'?'them':'us'),p.spokeLast==='them'?'They did':'You did'));tr.append(sl);
+      tr.append(el('td','wrap',p.theirLastWords?'“'+p.theirLastWords.slice(0,90)+'”':'not in CRM'),el('td','wrap',p.whyStalled));
+      bd.append(tr);});
+    tb.append(bd);tw.append(tb);tc.append(tw);g.append(tc);
+
+    const cl=el('section','card c5'); cl.id='calls';
+    cl.append(el('h2','ct','Calls'),el('p','cs','From iClosed bookings in GoHighLevel and calendar invites in your email. Attended only counts when the call outcome says so.'));
+    const ul=el('ul','list'); if(!(D.calls||[]).length) ul.append(el('li',null,'No calls on record yet.'));
+    (D.calls||[]).forEach(c=>ul.append(el('li',null,(c.when||'date not in CRM')+'  '+c.person+'  ('+c.status+', '+c.source+')')));
+    cl.append(ul); g.append(cl);
+
+    const hy=el('section','card c7'); hy.id='crm-cleanup';
+    hy.append(el('h2','ct','CRM cleanup'),el('p','cs','Proposed fixes only. Nothing here has been changed in GoHighLevel. You decide each one.'));
+    if(!(D.hygiene||[]).length) hy.append(el('p','miss-note','Nothing to clean up.'));
+    (D.hygiene||[]).forEach(h=>{const d=el('div','hy');d.append(el('b',null,h.issue),document.createTextNode('. '+h.fix+'.'));d.append(el('div','who',h.who.slice(0,8).join(', ')+(h.who.length>8?' and '+(h.who.length-8)+' more':'')));hy.append(d);});
+    g.append(hy);
+
+    const cc=el('section','card c12'); cc.id='new-prospects';
+    cc.append(el('h2','ct','New prospects added, weekly'),el('p','cs','Contacts created in GoHighLevel per week, your own test contacts left out. Last 8 weeks.'));
+    const ch=el('div','chart'); cc.append(ch); g.append(cc); barChart(ch,D.weeklyNewProspects);
   }
-  g.append(mc);
 
-  /* ---------- chart ---------- */
-  const cc=el('section','card c7'); cc.id='new-prospects';
-  cc.append(el('h2','ct','New prospects added, weekly'),el('p','cs','Contacts created in GoHighLevel per week, your own test contacts left out. Last 8 weeks.'));
-  const ch=el('div','chart'); cc.append(ch); g.append(cc);
-  barChart(ch,D.weeklyNewProspects);
+  /* ================= MARKETING ================= */
+  function buildMarketing(root){
+    const g=el('div','grid'); root.append(g);
+    const t=(k,v,d,miss)=>{const c=el('div','card c3');c.append(el('div','k',k),el('div','v'+(miss?' miss':''),v),el('div','d',d));return c;};
+    const conv=G?G.conversions30:0;
+    g.append(t('Ad spend, 30 days',money(adSpend30),'Google'+(M?' and Meta':'')+'. LinkedIn not connected'));
+    g.append(t('Qualified leads, 30 days',G?String(conv):'MISSING',G?'Google "'+(G.primaryConversion[0]||'')+'"':'Google Ads not in this run',!G));
+    g.append(t('Cost per qualified lead',G&&conv?money(G.spend30/conv):'none yet',G&&conv?'Google only':'no qualified leads from ads yet'));
+    g.append(t('Cost per booked call',kv.costPerCall30.show,kv.costPerCall30.d));
 
-  /* ---------- missing sources ---------- */
-  const ms=el('section','card c5'); ms.id='not-connected';
-  ms.append(el('h2','ct','Not connected yet'),el('p','cs','These read MISSING until the source is connected. No number is estimated.'));
-  const ul=el('ul','list');
-  [['LinkedIn ad spend','LinkedIn Ads'],['Karat Card charges by vendor','QuickBooks sync or a Karat card CSV'],['Booked and attended calls','iClosed or GoHighLevel calendar'],['Their replies in Gmail','the Gmail bridge for nick@advisorbooking.com']].forEach(([a,b])=>{
-    if(a.indexOf('Gmail')>-1 && D.sources.Gmail==='live') return;
-    const li=el('li'); li.append(el('b',null,a+': '),document.createTextNode('MISSING, filled by '+b)); ul.append(li);});
-  ms.append(ul);
-  if(D.notes.length){const n=el('p','cs');n.style.marginTop='10px';n.textContent=D.notes.join(' ');ms.append(n);}
-  g.append(ms);
+    const ga=el('section','card c12'); ga.id='google-ads'; ga.append(el('h2','ct','Google Ads'));
+    if(!G) ga.append(el('p','cs','MISSING. This refresh could not read Google Ads. '+(D.notes.find(n=>n.indexOf('Google Ads')===0)||'')));
+    else{
+      ga.append(el('p','cs','Last 30 days. Conversions count only "'+(G.primaryConversion[0]||'not set')+'", the qualified-lead event on /qualified. Budget '+money(G.dailyBudgetTotal)+' a day across live campaigns.'));
+      const tw=el('div','tw'),tb=el('table'),hr=el('tr');['Campaign','Status','Budget/day','Spend','Impressions','Clicks','Qualified leads'].forEach(h=>hr.append(el('th',null,h)));
+      const th=el('thead');th.append(hr);tb.append(th);const bd=el('tbody');
+      G.campaigns.forEach(c=>{const tr=el('tr');[c.name.replace(/^US \| Search \| /,''),c.status==='ENABLED'?(c.serving==='SERVING'?'Serving':c.serving):c.status,money(c.dailyBudget),money(c.spend30),String(c.impressions30),String(c.clicks30),String(c.conversions30)].forEach((v,i)=>tr.append(el('td',i>1?'num':null,v)));bd.append(tr);});
+      tb.append(bd);tw.append(tb);ga.append(tw);
+      const r=G.adReview,rv=el('p','cs');rv.style.marginTop='10px';rv.textContent='Ad review: '+(r.approved||0)+' approved'+(r['under review']?', '+r['under review']+' under review':'')+(r.disapproved?', '+r.disapproved+' disapproved':'')+'.'+(G.adsNotApproved.length?' Waiting: '+G.adsNotApproved.join('; ')+'.':'');ga.append(rv);
+      ga.append(el('p','cs',G.topSearchTerms.length?'Top search terms by spend: '+G.topSearchTerms.slice(0,5).map(x=>x.term+' ('+money(x.spend)+', '+x.clicks+' clicks)').join('; ')+'.':'No search terms yet. Google needs impressions first.'));
+    }
+    g.append(ga);
 
-  /* ---------- quiet list ---------- */
-  const tc=el('section','card c12'); tc.id='quiet-list';
-  tc.append(el('h2','ct','Every prospect quiet '+D.staleDays+'+ days'),el('p','cs','No human message in either direction for '+D.staleDays+' days. Automated emails, reminders and calendar invites do not count.'));
-  if(!D.stale.length){tc.append(el('p','miss-note','None today.'));}
-  else{const tw=el('div','tw');const t=el('table');const th=el('tr');['Contact','Stage','Value','Days quiet','Spoke last','Last thing said'].forEach(h=>th.append(el('th',null,h)));const hd=el('thead');hd.append(th);t.append(hd);const tb=el('tbody');
-    D.stale.forEach(p=>{const tr=el('tr');[p.name!=='not in CRM'?p.name:p.email,p.stage||'not in CRM',p.dealValue?money(p.dealValue):'not in CRM',String(daysSince(p.lastContact)),p.spokeLast==='them'?'They did':'You did',p.theirLastWords?'“'+p.theirLastWords+'”':'not in CRM'].forEach(v=>tr.append(el('td',null,v)));tb.append(tr);});
-    t.append(tb);tw.append(t);tc.append(tw);}
-  g.append(tc);
+    const mc=el('section','card c7'); mc.id='meta-ads'; mc.append(el('h2','ct','Meta Ads'));
+    if(!M) mc.append(el('p','cs','MISSING. The daily Meta read has not run yet. Create it in claude.ai from META-DAILY-READ.md.'));
+    else{
+      mc.append(el('p','cs','Ad account '+M.accountName+' ('+M.accountId+'), last 30 days, read '+fmtStamp(M.asOf,tz)+'.'+(M.hasPaymentMethod===false?' No payment method on the account, so nothing can spend yet.':'')));
+      if(!M.campaigns||!M.campaigns.length) mc.append(el('p','miss-note','No campaigns in this account yet.'));
+      else{const tw=el('div','tw'),tb=el('table'),hr=el('tr');['Campaign','Status','Spend','Clicks','Leads','Cost per lead'].forEach(h=>hr.append(el('th',null,h)));const th=el('thead');th.append(hr);tb.append(th);const bd=el('tbody');
+        M.campaigns.forEach(c=>{const tr=el('tr');[c.name,c.status||'',money(c.spend||0),String(c.clicks||0),String(c.leads||0),c.costPerLead?money(c.costPerLead):'none'].forEach(v=>tr.append(el('td',null,v)));bd.append(tr);});tb.append(bd);tw.append(tb);mc.append(tw);}
+      if(M.note) mc.append(el('p','cs',M.note));
+    }
+    g.append(mc);
+    const li=el('section','card c5'); li.id='linkedin-ads';
+    li.append(el('h2','ct','LinkedIn Ads'),el('p','cs','Not connected. The developer app "AB" is waiting on LinkedIn’s Advertising API approval. Decision on keeping LinkedIn ads is due around Dec 30.'));
+    g.append(li);
+  }
+
+  /* ================= MONEY ================= */
+  function buildMoney(root){
+    const g=el('div','grid'); root.append(g);
+    const t=(k,v,d,miss)=>{const c=el('div','card c3');c.append(el('div','k',k),el('div','v'+(miss?' miss':''),v),el('div','d',d));return c;};
+    g.append(t('Collected, 30 days',S?money(S.collected30):'MISSING',S?(S.collected30?'from Stripe':'no Stripe payments yet'):'Stripe not in this run',!S));
+    g.append(t('Checking balance',K?money(K.balanceTotal):'MISSING',K?'Karat '+K.accounts.map(a=>a.name).join(', '):'Karat not connected',!K));
+    g.append(t('Money out, 30 days',K?money(K.moneyOut30):'MISSING',K?'from Karat checking. Card charges not included':'Karat not connected',!K));
+    g.append(t('Runway',kv.runwayMonths.show,kv.runwayMonths.d,kv.runwayMonths.show==='MISSING'));
+
+    const sc=el('section','card c7'); sc.id='stripe'; sc.append(el('h2','ct','Stripe payments'));
+    if(!S) sc.append(el('p','cs','MISSING. '+(D.notes.find(n=>n.indexOf('Stripe')===0)||'')));
+    else{sc.append(el('p','cs','Last 90 days: '+money(S.collected90)+' collected, '+S.failed90+' failed payments. Balance '+money(S.available)+' available, '+money(S.pending)+' pending. Founding rate is $3,500 every 4 weeks.'));
+      const ul=el('ul','list'); if(!S.payments.length) ul.append(el('li',null,'No payments yet.'));
+      S.payments.forEach(x=>ul.append(el('li',null,x.date+'  '+money(x.amount)+'  '+(x.customer||'')+(x.status!=='succeeded'?' ('+x.status+')':''))));sc.append(ul);}
+    g.append(sc);
+    const kc=el('section','card c5'); kc.id='karat'; kc.append(el('h2','ct','Karat checking'));
+    if(!K) kc.append(el('p','cs','MISSING. '+(D.notes.find(n=>n.indexOf('Karat')===0)||'Karat not connected.')));
+    else{kc.append(el('p','cs','Last '+K.windowDays+' days, newest first. '+K.note));const ul=el('ul','list');if(!K.recent.length)ul.append(el('li',null,'No transactions in this window.'));
+      K.recent.forEach(x=>ul.append(el('li',null,x.date+'  '+(x.amount<0?'-':'+')+money(Math.abs(x.amount))+'  '+x.description+(x.status==='pending'?' (pending)':''))));kc.append(ul);}
+    g.append(kc);
+  }
 }
+function label(p){return p.name&&p.name!=='not in CRM'?p.name:p.email;}
 
 function whyLine(p,tz){
   const words=p.theirLastWords;
