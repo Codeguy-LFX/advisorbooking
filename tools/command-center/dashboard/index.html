@@ -190,8 +190,7 @@ function render(D){
   const tz=D.timezone||'America/New_York';
   const age=Math.round((Date.now()-new Date(D.builtAt).getTime())/3600000);
   const sub=$('#sub'); sub.textContent='';
-  sub.append('Built ',el('b',null,fmtStamp(D.builtAt,tz)));
-  if(age>=26) sub.append(el('span',null,'. This is '+age+' hours old, so treat it as stale.'));
+  if(age>=26){sub.append(el('b',null,'Stale: '),document.createTextNode('last updated '+fmtStamp(D.builtAt,tz)+', '+age+' hours ago.'));} else sub.hidden=true;
   const chips=$('#chips');
   Object.entries(D.sources).forEach(([n,s])=>{const c=el('span','chip'+(s==='live'?' on':''));c.append(el('i'),document.createTextNode(n+(s==='live'?'':': '+s)));c.title=n+': '+s;chips.appendChild(c);});
   $('#foot').textContent='Live in this refresh: '+Object.entries(D.sources).filter(([n,s])=>s==='live').map(([n])=>n).join(', ')+'.';

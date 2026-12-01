@@ -271,6 +271,8 @@ def main():
         name = " ".join(x for x in [c.get("firstName"), c.get("lastName")] if x) or c.get("contactName") or ""
         if "@" in name:
             name = ""
+        if name and name == name.lower():
+            name = " ".join(w[:1].upper() + w[1:] for w in name.split())
         domain = em.split("@")[-1] if "@" in em else ""
         people.append({
             "id": cid,
