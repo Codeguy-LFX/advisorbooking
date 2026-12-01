@@ -1,0 +1,83 @@
+/* Shared report pieces for the five lead magnets (/crm-estimator, /linkedin-check, /message-check, /gap-calculator,
+   /prospect-map): the "bottom line" summary at the top of every report, numbered section headings with a one-line
+   "what you are looking at", and the closing next-steps card. Built by assets/lm.js. */
+.lm-sum{margin-top:22px;background:#fff;border:1px solid var(--line,#e6eae8);border-radius:20px;box-shadow:0 20px 40px -24px rgba(2,44,34,.22);overflow:hidden}
+.lm-bl{padding:22px 24px;border-bottom:1px solid var(--line,#e6eae8);display:flex;gap:16px;align-items:flex-start}
+.lm-bl.ok{background:#f1f8f5}.lm-bl.mid{background:#fffaf0}.lm-bl.bad{background:#fdf3f2}
+.lm-dot{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;color:#fff}
+.lm-bl.ok .lm-dot{background:#0f7a62}.lm-bl.mid .lm-dot{background:#d99a1e}.lm-bl.bad .lm-dot{background:#d24a3c}
+.lm-kick{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:650;color:#646c68}
+.lm-line{font-size:clamp(19px,2.6vw,24px);line-height:1.3;font-weight:750;letter-spacing:-.015em;margin-top:4px;color:#0d0f0e;text-wrap:balance}
+.lm-subl{margin-top:6px;font-size:15px;color:#2a2f2d;max-width:72ch}
+.lm-scores{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--line,#e6eae8)}
+@media(min-width:640px){.lm-scores.n2{grid-template-columns:1fr 1fr}.lm-scores.n3{grid-template-columns:repeat(3,1fr)}}
+.lm-score{padding:18px 24px;border-top:1px solid var(--line,#e6eae8)}
+@media(min-width:640px){.lm-score{border-top:0;border-left:1px solid var(--line,#e6eae8)}.lm-score:first-child{border-left:0}}
+.lm-score:first-child{border-top:0}
+.lm-sl{font-size:13.5px;font-weight:650;color:#475569}
+.lm-sv{display:flex;align-items:baseline;gap:8px;margin-top:6px;flex-wrap:wrap}
+.lm-sv b{font-size:38px;line-height:1;font-weight:800;letter-spacing:-.03em;color:#0f7a62}
+.lm-sv b.mid{color:#8a5a00}.lm-sv b.bad{color:#b42318}
+.lm-sv small{font-size:14px;color:#646c68}
+.lm-sv .tag{margin-left:auto}
+.lm-sbar{height:7px;border-radius:99px;background:#eef1ef;margin-top:10px;overflow:hidden}
+.lm-sbar i{display:block;height:100%;border-radius:99px;background:#0f7a62}.lm-sbar i.mid{background:#d99a1e}.lm-sbar i.bad{background:#d24a3c}
+.lm-sw{font-size:13.5px;color:#2a2f2d;margin-top:10px}
+.lm-scale{font-size:12px;color:#646c68;margin-top:6px}
+.lm-two{display:grid;grid-template-columns:1fr}
+@media(min-width:820px){.lm-two{grid-template-columns:1.15fr 1fr}.lm-two>div+div{border-left:1px solid var(--line,#e6eae8)}}
+.lm-two>div{padding:20px 24px}
+.lm-two>div+div{border-top:1px solid var(--line,#e6eae8)}
+@media(min-width:820px){.lm-two>div+div{border-top:0}}
+.lm-two h4{margin:0 0 12px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#646c68;font-weight:650}
+ol.lm-fixes{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:f}
+ol.lm-fixes li{position:relative;padding-left:34px;font-size:15px;counter-increment:f}
+ol.lm-fixes li::before{content:counter(f);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:#0d0f0e;color:#fff;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.lm-fixes li b{display:block;color:#0d0f0e}
+ol.lm-fixes li span{color:#475569;font-size:14px}
+ol.lm-toc{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+ol.lm-toc a{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:inherit;border-radius:10px;padding:8px 10px;margin:0 -10px}
+ol.lm-toc a:hover{background:#f4f6f5}
+ol.lm-toc .lm-tn{flex:none;width:24px;height:24px;border-radius:7px;background:#e7f3ee;color:#0b6551;font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+ol.lm-toc b{display:block;font-size:15px;color:#0d0f0e}
+ol.lm-toc span span{display:block;font-size:13.5px;color:#646c68}
+.lm-h{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px}
+.lm-n{flex:none;width:34px;height:34px;border-radius:10px;background:#0d0f0e;color:#fff;font-weight:750;font-size:15px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.lm-h h3{font-size:21px;letter-spacing:-.015em;margin:0;font-weight:750}
+.lm-what{margin:4px 0 0;color:#475569;font-size:14.5px;max-width:78ch}
+.lm-what b{color:#0d0f0e}
+section.lm-sec{scroll-margin-top:16px}
+.lm-next{margin-top:40px;background:#fff;border:1px solid var(--line,#e6eae8);border-radius:18px;padding:22px 24px}
+.lm-next h3{font-size:20px;margin:0 0 4px;font-weight:750;letter-spacing:-.015em}
+.lm-next>p{margin:0 0 14px;color:#646c68;font-size:14.5px}
+.lm-legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:#475569;margin:0 0 12px}
+.lm-legend span{display:inline-flex;align-items:center;gap:6px}
+.lm-legend i{width:14px;height:10px;border-radius:3px;display:inline-block}
+@media print{.lm-sum,.lm-next{box-shadow:none}}
+/* Compliance flags (message check and LinkedIn check). */
+mark.fl{padding:1px 3px;border-radius:4px}mark.fl.bad{background:#fdecea;box-shadow:inset 0 -2px 0 #d24a3c}mark.fl.mid{background:#fef3c7;box-shadow:inset 0 -2px 0 #d99a1e}
+mark.fl sup,.flag q sup{font-size:10px;font-weight:700;margin-left:2px;color:#8f1c13}
+.msgview{white-space:pre-wrap;font-size:15px;line-height:1.7}
+.tag.vf{background:#eef2f7;color:#334155;border-color:#d5dde8}
+mark.fl.vf{background:#eef2f7;box-shadow:inset 0 -2px 0 #8796ab}
+.flag.bad{background:#fff7f6;border-color:#f6c9c4;border-left-color:#d24a3c}
+.flag.vf{background:#f8fafc;border-color:#d5dde8;border-left-color:#8796ab}
+.flag .ctx{font-size:14px;color:#475569;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.flag .fh .tag{white-space:normal;text-align:right}
+.cgrp+.cgrp{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.cgh{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:10px}.cgh span{color:var(--muted);font-weight:600}
+ul.checks li.part>span:first-child{background:#fef6e7;color:#8a5a00}
+ul.checks li.no>span:first-child{background:#fdecea;color:#b42318}
+ul.checks .ct{flex:1}ul.checks .cp{flex:none;font-size:12.5px;font-weight:650;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:2px}
+h4.chg{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#646c68;margin:16px 0 8px}
+ul.checks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ul.checks li{display:flex;gap:10px;font-size:14.5px;align-items:flex-start}
+ul.checks li>span:first-child{flex:none;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:12px}
+ul.checks li.ok>span:first-child{background:#e7f3ee;color:#0f7a62}
+.subj{font-size:13.5px;font-weight:650;margin:0 0 8px;color:#2a2f2d}
+/* LinkedIn check: the four profile score cards. */
+.pgrid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:800px){.pgrid{grid-template-columns:1fr 1fr}}
+.pscore .psh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pscore h4{margin:0;font-size:16px}
+.pscore ul.checks{margin-top:12px;gap:8px}.pscore ul.checks li{font-size:14px}

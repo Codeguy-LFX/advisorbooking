@@ -27,6 +27,7 @@
 <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/geist.css">
 <link rel="stylesheet" href="/assets/kit.css">
+<link rel="stylesheet" href="/assets/lm.css">
 <script>
 /* No font flicker, as on the paid pages: the first paint waits until Geist and Geist Mono are ready (300 ms at most). */
 (function (w, d) {
@@ -38,6 +39,8 @@
 })(window, document);
 </script>
 <script src="/assets/config.js"></script>
+<script src="/assets/lm.js"></script>
+<script src="/assets/mr-rules.js"></script>
 <script src="/assets/gads.js" async></script>
 <script src="/assets/leadsy.js" async></script>
 <style>
@@ -201,10 +204,6 @@ blockquote.bubble{background:#e7f3ee;border:1px solid #bfe0d3;border-radius:16px
 mark.fl{padding:1px 3px;border-radius:4px}mark.fl.bad{background:#fdecea;box-shadow:inset 0 -2px 0 #d24a3c}mark.fl.mid{background:#fef3c7;box-shadow:inset 0 -2px 0 #d99a1e}
 mark.fl sup,.flag q sup{font-size:10px;font-weight:700;margin-left:2px;color:#8f1c13}
 .flag.canspam{margin-top:14px}
-ul.checks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-ul.checks li{display:flex;gap:10px;font-size:14.5px;align-items:flex-start}
-ul.checks li>span:first-child{flex:none;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:12px}
-ul.checks li.ok>span:first-child{background:#e7f3ee;color:var(--g)}ul.checks li.no>span:first-child{background:#fef3c7;color:#8a5a00}
 .subj{font-size:13.5px;font-weight:600;margin:0 0 8px;color:var(--text)}
 </style>
 </head>
@@ -217,8 +216,8 @@ ul.checks li.ok>span:first-child{background:#e7f3ee;color:var(--g)}ul.checks li.
 <section class="hero">
   <span class="chip">Free message check for independent RIAs</span>
   <h1>Does your messaging pass compliance <span>and still get replies?</span></h1>
-  <p class="lede">Paste a prospecting email or LinkedIn message. See which lines a compliance team would question, how engaging it reads, a cleaned-up draft and compliant examples, in about 60 seconds.</p>
-  <ul class="ticks"><li>Checked against the SEC Marketing Rule</li><li>Engagement score</li><li>Compliant example messages</li></ul>
+  <p class="lede">Paste a prospecting email or LinkedIn message. In about a minute you see which lines a compliance team would stop, why, what to say instead, and how likely the message is to earn a reply.</p>
+  <ul class="ticks"><li>Compliance score, every flag explained</li><li>Engagement score, point by point</li><li>A cleaned-up draft and 3 compliant examples</li></ul>
 </section>
 
 <form class="est card" id="f" novalidate method="dialog" onsubmit="return false">
@@ -304,59 +303,18 @@ ul.checks li.ok>span:first-child{background:#e7f3ee;color:var(--g)}ul.checks li.
     return { email: em, ch: c, subject: c === 'email' ? $('subject').value.trim() : '', msg: msg };
   }
 
-  /* 3. THE RULE BOOK. Compliance flags are tied to the section of SEC Rule 206(4)-1 (the Marketing Rule) they relate to.
-        A flag is a potential issue for the firm's compliance team, never a finding that a rule was broken. Each rule has
-        a plain-English reason, a safer way to say it, and (where a simple swap exists) the words the cleaned-up draft uses. */
-  var RULES = [
-    { id: 'perf', cat: 'Performance or returns', sev: 'High', w: 30, cite: '206(4)-1(d) and (a)(6)',
-      re: /\b(?:\d+(?:\.\d+)?\s?%\s*(?:annual(?:ized)? |average |net |gross |yearly )?(?:returns?|growth|gains?|per year|a year|annually|yield)|beat(?:s|ing)? the (?:market|s&p|index)|outperform(?:s|ed|ing)?(?: the (?:market|s&p|index))?|market[- ]beating|track record of (?:returns?|growth|performance)|(?:our|my) (?:returns?|performance) (?:have|has|were|was)|consistent(?:ly)? (?:high |strong |positive )?returns?|alpha)\b/gi,
-      why: 'Mentions investment results. Performance in an advertisement needs net-of-fee figures, 1, 5 and 10-year periods and fair, balanced presentation.',
-      alt: 'Describe your process instead of results, for example: "We build a written plan and review it with you each year."', swap: null },
-    { id: 'hypo', cat: 'Projected or targeted returns', sev: 'High', w: 30, cite: '206(4)-1(d)(6) and (e)(8)',
-      re: /\b(?:target(?:ed)? returns?|projected (?:returns?|growth|income)|(?:expect(?:ed)?|likely|on track) to (?:earn|return|grow|double|make)|could (?:grow|double|triple|turn)(?: (?:to|into|in))?|double in \d+ years|will (?:grow|double|earn|return)|double your (?:money|portfolio|savings|investment)|grow your (?:money|portfolio|savings) (?:by|to)|turn \$?\d[\d,.]*\s?(?:k|m|million)? into)\b/gi,
-      why: 'Projected or targeted results count as hypothetical performance, which needs specific policies and disclosures. In a cold message it is very hard to do properly.',
-      alt: 'Offer to talk through the person’s own situation instead of projecting numbers.', swap: null },
-    { id: 'guar', cat: 'Guarantee or promise', sev: 'High', w: 30, cite: '206(4)-1(a)(1), (a)(3) and (a)(7)',
-      re: /\b(?:guarantee[ds]?|promise[ds]?|risk[- ]free|no[- ]risk|zero risk|can'?t lose|never lose|won'?t lose|protect(?:ed)? (?:you |your (?:money|savings|portfolio|assets) )?from (?:any )?(?:loss|losses|downside|market drops?)|safe (?:investments?|returns?|bet)|sure thing)\b/gi,
-      why: 'Sounds like a promise of an outcome. Promises about investment results can be untrue or misleading, which the general prohibitions forbid.',
-      alt: 'Say what you do, not what will happen: "I help you see the trade-offs before you decide."', swap: null },
-    { id: 'test', cat: 'Testimonial or endorsement', sev: 'Review', w: 20, cite: '206(4)-1(b)',
-      re: /\b(?:(?:my |our )?clients (?:love|say|rave|tell (?:me|us)|call (?:me|us))|5[- ]star|five[- ]star (?:reviews?|rated|service)|testimonials?|reviews? (?:from|on|say)|recommended by|(?:\w+ )?(?:said|says),? ["“])/gi,
-      why: 'Reads as a testimonial or endorsement. These are allowed only with clear disclosures (who gave it, any pay, conflicts) and the firm’s oversight.',
-      alt: 'Describe how you work: "I keep clients updated each quarter and answer within a day."', swap: null },
-    { id: 'rate', cat: 'Award, rating or ranking', sev: 'Review', w: 20, cite: '206(4)-1(c)',
-      re: /\b(?:award[- ]winning|awarded|ranked|rated (?:#?\d|one of|among|top)|named (?:to|one of|a top)|forbes|barron'?s|five star (?:wealth|professional)|top \d+ (?:advisors?|wealth managers?|firms?|rias?))\b/gi,
-      why: 'Mentions a third-party rating. It needs the date, the period it covers, who gave it, and whether anything was paid for it.',
-      alt: 'Leave it out of cold outreach, or include it only with the disclosures your compliance team requires.', swap: null },
-    { id: 'sup', cat: 'Unsupported superlative', sev: 'Review', w: 12, cite: '206(4)-1(a)(2) and (a)(3)',
-      re: /(?:#1\b|\bnumber one\b|\bbest\b(?!\s+interests?)|\btop[- ](?:rated|performing|ranked|tier|advisors?|wealth (?:managers?|advisors?)|financial (?:advisors?|planners?))\b|\bleading (?:wealth|financial|advisors?|firm|provider|expert)\b|\bpremier\b|\belite\b|\bworld[- ]class\b|\bunmatched\b|\bunparalleled\b|\bsecond to none\b|\bonly (?:advisor|firm) (?:who|that)\b)/gi,
-      why: 'A claim like "best" or "top" needs proof the firm could show the SEC on request. Without it, it can read as misleading.',
-      alt: 'Use a plain fact you can back up, such as your credential or the year you started.', swap: 'drop' },
-    { id: 'bal', cat: 'Benefit without the trade-offs', sev: 'Review', w: 10, cite: '206(4)-1(a)(4)',
-      re: /\b(?:maximi[sz]e (?:your )?(?:returns?|income|growth)|minimi[sz]e (?:your )?taxes|eliminate (?:your )?taxes|pay (?:less|no|zero) (?:in )?tax(?:es)?|tax[- ]free (?:income|growth|returns?)|save you \$?\d|retire (?:early|rich|years earlier)|financial freedom|never worry about money)\b/gi,
-      why: 'Talks about a benefit without its risks or limits. The rule asks for fair and balanced treatment of material risks.',
-      alt: 'Name the topic, not the result: "I help business owners plan around taxes with their CPA."', swap: null },
-    { id: 'adv', cat: 'Specific investment advice', sev: 'Review', w: 12, cite: '206(4)-1(a)(5)',
-      re: /(?:\$[A-Z]{1,5}\b|\b(?:you should|time to|now is the time to) (?:buy|sell|move|switch|get out|get into)\b|\b(?:buy|sell) (?:this|these|now)\b|\b(?:bitcoin|crypto|annuit(?:y|ies)|gold) (?:is|are) (?:a )?(?:great|smart|safe)\b)/g,
-      why: 'Reads as specific investment advice. Any reference to specific advice has to be fair and balanced, and cold outreach is the wrong place for it.',
-      alt: 'Invite a conversation instead of recommending a move.', swap: null },
-    { id: 'sec', cat: 'Implies SEC approval', sev: 'High', w: 30, cite: '206(4)-1(d)(3) and (a)(3)',
-      re: /\b(?:sec[- ](?:approved|endorsed|certified|vetted)|approved by the sec|endorsed by the sec|sec (?:approval|endorsement)|government[- ]approved)\b/gi,
-      why: 'Implies the SEC approved or reviewed the firm or its results. The rule forbids saying or implying that.',
-      alt: 'If relevant, say only "a registered investment adviser" and let your compliance team approve the wording.', swap: null },
-    { id: 'press', cat: 'Pressure or fear', sev: 'Review', w: 8, cite: '206(4)-1(a)(7)',
-      re: /\b(?:act now|before it'?s too late|don'?t miss (?:out|this)|limited time|last chance|market (?:crash|collapse) is coming|time is running out|urgent|spots are limited|limited (?:spots|seats|availability)|only \d+ spots)\b/gi,
-      why: 'Pressure or fear language can be materially misleading, and it lowers trust with the people you want to meet.',
-      alt: 'Give a calm, specific reason to talk now, such as a real date or decision they face.', swap: null }
-  ];
+  /* 3. The compliance rule book is shared with the LinkedIn check: assets/mr-rules.js (window.MR). */
+  var RULES = MR.RULES, SEV = MR.SEV, sentences = MR.sentences, sentAt = MR.sentAt;
 
-  /* Engagement rule book: plain checks that experienced outreach writers use. Each gives points and a fix. */
-  var CLICHE = /^(?:hi|hello|dear|hey)?[^\n]{0,40}?\b(i hope (?:this|you)[^.\n]*|hope you(?:'re| are) (?:doing )?well|my name is|i wanted to reach out|i am reaching out|i'm reaching out|allow me to introduce|just checking in|i trust this (?:email|message) finds you)/i;
-  var BUZZ = /\b(holistic|comprehensive|solutions?|leverag\w*|synerg\w*|tailored|bespoke|cutting[- ]edge|robust|seamless(?:ly)?|unlock|elevate|delve|game[- ]changer|journey|passionate|empower\w*|best[- ]in[- ]class|one[- ]stop|world[- ]class)\b/gi;
-  var TOKEN = /\[[^\]]+\]|\{\{?[^}]+\}?\}|%[A-Z_]+%/;
-  var SOFT_ASK = /\b(would you be open to|open to (?:a|an)|worth (?:a|an)|would it (?:help|make sense)|interested in (?:a|an)|happy to (?:share|send)|should i send|mind if i)\b/i;
-  var HARD_ASK = /\b(book (?:a|your) (?:call|meeting|time)|schedule (?:a|your) (?:call|meeting|consultation)|click (?:here|the link)|sign up|call me (?:today|now))\b/i;
-  var OPTOUT = /\b(unsubscribe|opt[- ]?out|let me know if (?:you'?d|you would) (?:rather|prefer) (?:not|i not)|prefer not to hear|(?:if )?you(?:'d| would) rather not hear from (?:me|us)|reply ["“]?stop|not interested\? (?:just )?(?:reply|let me know)|won'?t (?:reach out|follow up) again)\b/i;
+  /* Engagement: plain checks that experienced outreach writers use, with partial credit. */
+  var CLICHE = /\b(i hope (?:this|you)[^.\n]*|hope you(?:'re| are) (?:doing )?well|hope all is well|my name is|i wanted to reach out|i am reaching out|i'?m reaching out|allow me to introduce|just checking in|i trust this (?:email|message) finds you|quick question for you|i came across your profile and)/i;
+  var BUZZ = /\b(holistic|comprehensive|solutions?|leverag\w*|synerg\w*|tailored|bespoke|cutting[- ]edge|robust|seamless(?:ly)?|unlock|elevate|delve|game[- ]changer|journey|passionate|empower\w*|best[- ]in[- ]class|one[- ]stop|world[- ]class|white[- ]glove|value[- ]add|touch base|circle back)\b/gi;
+  var SOFT_ASK = /\b(would you be open|are you open|open to (?:a|an)|worth (?:a|an)|would it (?:help|make sense|be useful)|interested in|happy to (?:share|send)|should i send|mind if i|is that (?:something|worth)|does that (?:sound|seem)|would (?:a|it) )/i;
+  var HARD_ASK = /\b(book (?:a|your|some) (?:call|meeting|time|consultation)|schedule (?:a|your) (?:call|meeting|consultation)|grab (?:a )?time|click (?:here|the link|below)|sign up|call me (?:today|now)|use (?:the|my) (?:link|calendar)|here'?s my (?:calendar|calendly|link))\b/i;
+  var OPTOUT = /\b(unsubscribe|opt[- ]?out|(?:rather|prefer) not (?:to )?hear|reply ["“]?(?:stop|no|remove)|won'?t (?:reach out|follow up|contact you|email you) again|let me know (?:and|if) i(?:'ll| will) (?:stop|not)|not interested\? (?:just )?(?:reply|let me know)|take you off)/i;
+  var ADDRESS = /\b\d{5}(?:-\d{4})?\b|\b(?:suite|ste\.?|p\.?o\.? box|street|st\.|avenue|ave\.?|road|rd\.|boulevard|blvd\.?|drive|dr\.|parkway|pkwy)\b|\[(?:physical )?(?:mailing )?address\]/i;
+  var REASON = /\b(?:i (?:saw|noticed|read|came across|heard|listened)|congrat\w*|your (?:post|article|comment|talk|podcast|interview|company|practice|firm|business|team|work|role|move|promotion|recent|new|book|panel)|we (?:spoke|talked|met)|you (?:spoke|mentioned|posted|wrote|shared)|we both|mutual|since we (?:last )?(?:spoke|talked|met)|referred (?:me|by)|\[[^\]]*(?:detail|company|firm|topic|post|specific)[^\]]*\])/i;
+  var NAMED = /^\s*(?:[Hh]i|[Hh]ello|[Hh]ey|[Dd]ear|[Gg]ood (?:[Mm]orning|[Aa]fternoon))\b[ ,]+(?:(?:dr|mr|mrs|ms)\.? ?)?(?:\[[^\]]+\]|[A-Z][a-z'’-]+)|^\s*(?:\[first name\]|[A-Z][a-z'’-]+),/m;
   var AUD = [
     { key: 'owners', re: /\b(business owners?|owners? of|founders?|entrepreneurs?|ceo|company|business)\b/i, label: 'business owners' },
     { key: 'doctors', re: /\b(physicians?|doctors?|dentists?|surgeons?|practice)\b/i, label: 'physicians' },
@@ -364,96 +322,104 @@ ul.checks li.ok>span:first-child{background:#e7f3ee;color:var(--g)}ul.checks li.
     { key: 'retire', re: /\b(retire\w*|pension|rollover|401\(k\))\b/i, label: 'people near retirement' }
   ];
 
-  function words(s) { return (s.match(/[A-Za-z0-9'’]+/g) || []); }
+  function words(s) { return (String(s || '').match(/[A-Za-z0-9'’]+/g) || []); }
   function syll(w) { w = w.toLowerCase().replace(/[^a-z]/g, ''); if (w.length <= 3) return 1; w = w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '').replace(/^y/, ''); var m = w.match(/[aeiouy]{1,2}/g); return m ? m.length : 1; }
   function clamp(v) { return Math.max(0, Math.min(100, Math.round(v))); }
-
   function analyze(x) {
-    var text = x.msg, flags = [], seen = {}, risk = 0;
-    [['Subject line', x.subject], ['Message', text]].forEach(function (pair) {
-      if (!pair[1]) return;
-      RULES.forEach(function (r) {
-        r.re.lastIndex = 0; var m;
-        while ((m = r.re.exec(pair[1])) && flags.length < 12) {
-          var k = pair[0] + '|' + r.id + '|' + m[0].toLowerCase(); if (seen[k]) continue; seen[k] = 1;
-          flags.push({ phrase: m[0], where: pair[0], r: r });
-          if (!seen['w|' + r.id]) { risk += r.w; seen['w|' + r.id] = 1; } else risk += Math.round(r.w / 3);
-        }
-      });
-    });
-
-    /* Engagement */
-    var W = words(text), nW = W.length, sentences = text.split(/[.!?]+(?:\s|$)|\n{2,}/).filter(function (s) { return words(s).length; });
-    var avgSent = nW / Math.max(1, sentences.length);
-    var syl = W.reduce(function (a, w) { return a + syll(w); }, 0);
+    var text = x.msg;
+    var optout = OPTOUT.test(text), address = ADDRESS.test(text), canspam = x.ch === 'email' && (!optout || !address);
+    /* Compliance: the shared rule book (assets/mr-rules.js). For email, a missing opt-out costs 6 points and a missing
+       mailing address 3 (CAN-SPAM, a separate law from the SEC rule). */
+    var C1 = MR.check([{ text: x.subject || '', where: 'Subject line' }, { text: text, where: 'Message' }], x.ch === 'email' ? (optout ? 0 : 6) + (address ? 0 : 3) : 0);
+    var flags = C1.flags, order = C1.order, score = C1.score, level = C1.level;
+    /* Engagement score: each check earns full, part or no credit. */
+    var W = words(text), nW = W.length, sents = sentences(text).filter(function (s) { return words(s.text).length > 2; });
+    var avgSent = nW / Math.max(1, sents.length), syl = W.reduce(function (a, w) { return a + syll(w); }, 0);
     var grade = Math.max(1, Math.round(0.39 * avgSent + 11.8 * (syl / Math.max(1, nW)) - 15.59));
-    var you = (text.match(/\b(you|your|you're|you've)\b/gi) || []).length, me = (text.match(/\b(I|I'm|I've|we|our|us|my|me)\b/g) || []).length;
-    var qs = (text.match(/\?/g) || []).length, links = (text.match(/https?:\/\/|www\.|\.com\/|calendly|bit\.ly/gi) || []).length;
-    var excl = (text.match(/!/g) || []).length, caps = (text.match(/\b[A-Z]{4,}\b/g) || []).filter(function (w) { return !/^(CFP|CFA|CPA|ChFC|CIMA|CPWA|RICP|SEC|FINRA|IRA|ROTH|LLC|USA)$/.test(w); }).length;
+    var you = (text.match(/\b(?:you|your|you're|you've|you'll|yours)\b/gi) || []).length;
+    var me = (text.match(/\b(?:I|I'm|I've|I'd|I'll|we|we're|we've|our|ours|us|my|me|mine)\b/g) || []).length;
+    var body = text.replace(/^\s*(?:hi|hello|hey|dear)\b[^\n]*\n+/i, ''), firstLine = sentences(body)[0];
+    var cliche = firstLine && CLICHE.exec(firstLine.text) || CLICHE.exec(body.slice(0, 120));
+    var qList = sentences(text).filter(function (s) { return /\?["”')]*$/.test(s.text); }), qs = qList.length;
+    var hard = HARD_ASK.test(text) || /calendly\.com|cal\.com|hubspot\.com\/meetings|chili ?piper/i.test(text);
+    var soft = qList.some(function (s) { return SOFT_ASK.test(s.text) || /\b(call|chat|conversation|talk|minutes?|meet|coffee|zoom|connect|time|worth|useful|helpful|send|share)\b/i.test(s.text); });
+    var links = (text.match(/https?:\/\/\S+|www\.\S+|\b[\w-]+\.(?:com|net|org|io|co)\/\S*/gi) || []).length;
+    var excl = (text.match(/!/g) || []).length, caps = (text.match(/\b[A-Z]{4,}\b/g) || []).filter(function (w) { return !/^(CFP|CFA|CPA|CHFC|CIMA|CPWA|RICP|CLU|CRPC|AIF|SEC|FINRA|ERISA|IRA|ROTH|LLC|PLLC|USA|NYSE|NASDAQ|HSA|ESOP|RSUS?)$/.test(w); }).length;
     var buzz = (text.match(BUZZ) || []).map(function (b) { return b.toLowerCase(); }).filter(function (c, i, a) { return a.indexOf(c) === i; });
-    var cliche = CLICHE.exec(text.replace(/^\s*(?:hi|hello|hey|dear)\b[^\n]*\n+/i, '').slice(0, 160)), token = TOKEN.test(text), soft = SOFT_ASK.test(text), hard = HARD_ASK.test(text), optout = OPTOUT.test(text);
-    var aud = AUD.filter(function (a) { return a.re.test(text + ' ' + x.subject); })[0] || null;
+    var named = NAMED.test(text), reason = REASON.test(text);
+    var paras = text.split(/\n\s*\n/).map(function (p) { return words(p).length; }), longPara = Math.max.apply(null, paras.concat([0]));
+    var aud = AUD.filter(function (a) { return a.re.test(text + ' ' + (x.subject || '')); })[0] || null;
 
     var checks = [];
-    function add(ok, pts, good, bad) { checks.push({ ok: ok, pts: ok ? pts : 0, max: pts, text: ok ? good : bad }); }
-    var lenOk = x.ch === 'note' ? text.length <= 300 && text.length >= 80 : x.ch === 'dm' ? nW >= 30 && nW <= 120 : nW >= 40 && nW <= 150;
-    add(lenOk, 15, 'Length fits the channel (' + (x.ch === 'note' ? text.length + ' characters' : nW + ' words') + ').',
-      x.ch === 'note' ? 'Aim for 150 to 300 characters: enough to say why you want to connect.' : 'Aim for ' + (x.ch === 'dm' ? '30 to 120' : '50 to 150') + ' words; it is ' + nW + ' now. Short messages get read on a phone.');
-    add(!cliche, 12, 'Opens without a stock phrase.', 'Opens with a stock phrase ("' + (cliche ? cliche[1].trim() : '') + '"). Start with why you are writing to this person.');
-    add(you >= me, 12, 'Talks about the reader more than about you (' + you + ' "you" vs ' + me + ' "I/we").', 'Talks about you more than the reader (' + me + ' "I/we" vs ' + you + ' "you"). Turn one sentence about you into one about them.');
-    add(token, 10, 'Has a personal detail or placeholder to fill in.', 'Nothing personal. Add one specific detail: their firm, role, city or a recent change.');
-    add(qs === 1, 12, 'Ends with one clear question.', qs === 0 ? 'No question. End with one easy-to-answer question.' : qs + ' questions. Keep one, so the reply is easy.');
-    add(soft && !hard, 10, 'The ask is low-pressure.', hard ? 'The ask is a hard sell ("book a call", "click here"). Ask if they are open to a short conversation.' : 'No clear ask. Try "Would you be open to a short conversation?"');
-    add(links === 0 || x.ch === 'email' && links === 1, 8, links ? 'One link at most.' : 'No links in a first message, which helps it get delivered and read.', 'Has ' + links + ' links. Leave links out of a first message: they look like marketing and hurt delivery.');
-    add(grade <= 8, 8, 'Easy to read (about grade ' + grade + ').', 'Reads at about grade ' + grade + '. Shorter sentences and plainer words will help.');
-    add(!buzz.length, 7, 'No general marketing words.', 'Uses general words most advisors use (' + buzz.slice(0, 3).join(', ') + '). Swap one for a concrete detail.');
-    add(!excl && !caps, 6, 'Calm tone: no exclamation points or capitals.', 'Has exclamation points or ALL-CAPS words. Advisors’ prospects trust a calm tone.');
-    if (x.ch === 'email') {
-      var sw = words(x.subject).length;
-      add(!!x.subject && sw >= 2 && sw <= 7 && !/[!$]|free|guarantee|act now/i.test(x.subject), 6, 'Subject line is short and plain.', x.subject ? 'Subject line: aim for 2 to 7 plain words, no "free", "$" or "!".' : 'No subject line given. Aim for 2 to 7 plain words.');
+    function add(group, max, credit, good, bad, title) { checks.push({ group: group, max: max, pts: Math.round(max * credit), ok: credit >= 0.99, part: credit > 0 && credit < 0.99, text: credit >= 0.99 ? good : bad, title: title }); }
+    var L = x.ch === 'note' ? { n: text.length, unit: 'characters', ideal: [120, 300], ok: [60, 300], tip: '120 to 300 characters' }
+      : x.ch === 'dm' ? { n: nW, unit: 'words', ideal: [30, 100], ok: [20, 150], tip: '30 to 100 words' } : { n: nW, unit: 'words', ideal: [50, 125], ok: [35, 175], tip: '50 to 125 words' };
+    var lc = L.n >= L.ideal[0] && L.n <= L.ideal[1] ? 1 : L.n >= L.ok[0] && L.n <= L.ok[1] ? 0.6 : 0.2;
+    add('Gets read', 14, lc, 'Length fits the channel: ' + L.n + ' ' + L.unit + '.', 'It is ' + L.n + ' ' + L.unit + '. Aim for ' + L.tip + (L.n > L.ideal[1] ? ': most of these are read on a phone, and long ones get skimmed or skipped.' : ': give one clear reason you are writing.'), L.n > L.ideal[1] ? 'Cut it to ' + L.tip : 'Add one clear reason for writing');
+    add('Gets read', 12, cliche ? 0 : 1, 'Opens without a stock phrase.', 'Opens with a stock phrase ("' + (cliche ? cliche[1].trim() : '') + '"). The first line shows in the inbox preview: start with why you are writing to this person.', 'Rewrite the first line');
+    add('Gets read', 8, grade <= 7 ? 1 : grade <= 9 ? 0.6 : grade <= 11 ? 0.3 : 0, 'Easy to read (about grade ' + grade + ').', 'Reads at about grade ' + grade + '. Shorter sentences and plainer words make it faster to read on a phone.', 'Use shorter sentences');
+    if (x.ch === 'email') add('Gets read', 5, longPara <= 60 ? 1 : longPara <= 90 ? 0.5 : 0, 'Short paragraphs that are easy to scan.', 'One paragraph runs ' + longPara + ' words. Break it into two or three short ones.', 'Break up the long paragraph');
+    if (x.ch === 'email' && x.subject) {
+      var sw = words(x.subject).length, spam = /[!$]|\bfree\b|guarantee|act now|urgent|limited time|\bre:|\bfwd?:/i.test(x.subject);
+      add('Gets read', 8, sw >= 2 && sw <= 7 && !spam ? 1 : !spam ? 0.5 : 0, 'Subject line is short and plain (' + sw + ' words).', spam ? 'The subject line has words that trip spam filters or look like a trick ("free", "$", "!", a fake "Re:"). Use 2 to 7 plain words.' : 'The subject line is ' + sw + ' word' + (sw === 1 ? '' : 's') + '. Aim for 2 to 7 plain words.', 'Fix the subject line');
     }
+    var ratio = you + me ? you / (you + me) : 0.5;
+    add('Feels personal', 12, ratio >= 0.5 ? 1 : ratio >= 0.35 ? 0.6 : 0.2, 'Talks about the reader at least as much as about you (' + you + ' "you" vs ' + me + ' "I/we").', 'Talks about you more than the reader (' + me + ' "I/we" vs ' + you + ' "you"). Turn one sentence about you into one about them.', 'Make it more about them');
+    add('Feels personal', 14, (named ? 0.4 : 0) + (reason ? 0.6 : 0), 'Uses their name and gives a specific reason for writing to them.', !named && !reason ? 'Nothing in it is about this person. Use their name and one specific detail: their firm, a recent post, a change in their business.' : !reason ? 'Uses their name, but gives no specific reason for writing to them. Add one detail only they would recognize.' : 'Has a specific reason for writing, but no name in the greeting. Open with their first name.', !reason ? 'Give a reason only they would recognize' : 'Open with their first name');
+    add('Feels personal', 7, buzz.length ? (buzz.length === 1 ? 0.5 : 0) : 1, 'No general marketing words.', 'Uses words most advisors use (' + buzz.slice(0, 3).join(', ') + '). Swap them for a concrete detail.', 'Swap the marketing words for a detail');
+    add('Feels personal', 5, !excl && !caps ? 1 : 0, 'Calm tone: no exclamation points or ALL-CAPS words.', 'Has exclamation points or ALL-CAPS words. The people you want to meet trust a calm tone.', 'Take out the exclamation points');
+    var warmClose = x.ch === 'note' && /\b(?:glad|happy|love|like|good) to connect|open to connecting|let'?s connect|connect here\b/i.test(text);
+    add('Easy to reply to', 14, hard ? 0.3 : warmClose && qs <= 1 ? 1 : qs === 0 ? 0 : !soft ? 0.5 : qs === 1 ? 1 : qs === 2 ? 0.7 : 0.4,
+      warmClose ? 'Ends with a simple, low-pressure reason to connect.' : 'Ends with one clear, low-pressure question.',
+      hard ? 'The ask is a hard sell ("book a call", a calendar link). Ask one easy question instead, such as "Would a short conversation be useful?"'
+        : qs === 0 ? 'There is no question, so there is nothing easy to reply to. End with one, such as "Would a short conversation be useful?"'
+        : !soft ? 'There is a question, but no clear next step. Ask about a short conversation or offer to send something useful.'
+        : qs + ' questions. Keep the one that matters, so the reply takes five seconds.', hard ? 'Replace the hard sell with one easy question' : 'End with one easy question');
+    add('Easy to reply to', 8, links === 0 ? 1 : x.ch === 'email' && links === 1 ? 0.5 : 0, 'No links, which helps it get delivered and read.', 'Has ' + links + ' link' + (links === 1 ? '' : 's') + '. Leave links out of a first message: they look like marketing and hurt delivery.', 'Take out the link');
     var engage = clamp(checks.reduce(function (a, c) { return a + c.pts; }, 0) / checks.reduce(function (a, c) { return a + c.max; }, 0) * 100);
-    risk = clamp(risk);
-    var level = risk >= 60 ? 'High' : risk >= 25 ? 'Moderate' : 'Low';
-    var verdict = flags.some(function (f) { return f.r.sev === 'High'; }) ? 'Needs changes before your compliance team sees it'
-      : flags.length ? 'A few lines for your compliance team to look at' : engage >= 70 ? 'Ready for your compliance team’s review' : 'Low risk, but it could be more engaging';
 
-    /* CAN-SPAM note (a different law from the SEC rule): commercial email needs an opt-out and a physical address. */
-    var canspam = x.ch === 'email' && !optout;
-
-    /* The cleaned-up draft: mechanical edits only, every change listed. Sentences that carry a performance claim,
-       projection, guarantee, testimonial, rating, advice, SEC-approval or pressure line are taken out and marked (a reworded
-       claim is still a claim); superlatives are dropped; a hard sell becomes one low-pressure question. */
-    var changes = [], draft = text, CUT = { perf: 1, hypo: 1, guar: 1, test: 1, rate: 1, adv: 1, sec: 1, press: 1 };
-    function splitSent(t) { return t.split(/(?<=[.!?\]])[ \t]+/); }
-    function cutSentence(re, label) {
-      var paras = draft.split(/\n/), hit = false;
-      paras = paras.map(function (line) { if (hit) return line; return splitSent(line).map(function (snt) { if (!hit && re.test(snt)) { hit = true; return label; } return snt; }).join(' '); });
-      if (hit) draft = paras.join('\n'); return hit;
-    }
+    /* The cleaned-up draft: mechanical edits only, every change listed. */
+    var changes = [], draft = text;
     function esc2(t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
-    if (cliche) { if (cutSentence(new RegExp(esc2(cliche[1]), 'i'), '')) changes.push('Took out the stock opening line ("' + cliche[1].trim() + '").'); }
-    flags.forEach(function (f, i) {
-      if (f.where !== 'Message') return;
-      if (f.r.swap === 'drop') {
-        var re = new RegExp('\\b(the|a|an)?\\s*' + esc2(f.phrase) + '\\b[ \\t]?', 'i'), before = draft;
-        draft = draft.replace(re, function (all, art, off, str) { if (!art) return ''; var next = str.slice(off + all.length).match(/^\w/); return (next && /[aeiou]/i.test(next[0]) ? 'an ' : 'a '); });
-        if (draft !== before) changes.push('Dropped "' + f.phrase + '" (unsupported superlative).');
+    function cutSentence(phrase, label) {
+      var list = sentences(draft), idx = draft.indexOf(phrase); if (idx < 0) return false;
+      var s = sentAt(list, idx); if (!s) return false;
+      draft = draft.slice(0, s.a) + label + draft.slice(s.b); return true;
+    }
+    if (cliche && cutSentence(cliche[1], '')) changes.push('Took out the stock opening ("' + cliche[1].trim() + '").');
+    /* Whole sentences come out first, then single words are swapped in what is left. */
+    order.filter(function (f) { return f.r.fix === 'cut'; }).concat(order.filter(function (f) { return f.r.fix === 'drop'; })).forEach(function (f) {
+      if (f.where !== 'Message' || draft.indexOf(f.phrase) < 0) return;
+      if (f.r.fix === 'drop') {
+        var adj = /^(?:the )?(?:best|top[- ]rated|top[- ]performing|top[- ]ranked|top[- ]tier|top|leading|premier|elite|world[- ]class|industry[- ]leading)\s+(.+)$/i.exec(f.phrase);
+        if (adj && !/^in\b/i.test(adj[1])) {
+          /* "the best advisor" becomes "an advisor", "a top-rated firm" becomes "a firm", "top advisors" becomes "advisors". */
+          var at = draft.indexOf(f.phrase), pre = /\b(?:the|an?)\s+$/i.exec(draft.slice(0, at)), from = pre ? at - pre[0].length : at;
+          var had = pre || /^the\s/i.test(f.phrase), plural = /s$/i.test(adj[1].split(/\s+/).pop()), rep = adj[1];
+          if (had && !plural) rep = (/^[aeiou]/i.test(rep) ? 'an ' : 'a ') + rep;
+          if (pre && /^[A-Z]/.test(pre[0])) rep = rep.charAt(0).toUpperCase() + rep.slice(1);
+          draft = draft.slice(0, from) + rep + draft.slice(at + f.phrase.length);
+          changes.push('Changed "' + f.phrase + '" to "' + rep + '" (unsupported superlative).');
+          return;
+        }
+        if (cutSentence(f.phrase, '[REMOVED: unsupported superlative, see flag ' + f.n + ']')) changes.push('Took out the sentence with "' + f.phrase + '" (unsupported superlative).');
         return;
       }
-      if (CUT[f.r.id] && draft.indexOf(f.phrase) > -1) {
-        if (cutSentence(new RegExp(esc2(f.phrase)), '[REMOVED: ' + f.r.cat.toLowerCase() + ', see note ' + (i + 1) + ']')) changes.push('Took out the sentence with "' + f.phrase + '" (' + f.r.cat.toLowerCase() + ').');
-      }
+      if (f.r.fix === 'cut' && cutSentence(f.phrase, '[REMOVED: ' + f.r.cat.toLowerCase() + ', see flag ' + f.n + ']')) changes.push('Took out the sentence with "' + f.phrase + '" (' + f.r.cat.toLowerCase() + '). Write your own replacement or leave it out.');
     });
     if (hard || links) {
       var hadQ = /\?/.test(draft.replace(/\[REMOVED[^\]]*\]/g, ''));
-      if (cutSentence(/book (?:a|your) (?:call|meeting|time)|schedule (?:a|your)|click (?:here|the link)|sign up|call me (?:today|now)|https?:\/\/|www\./i, hadQ ? '' : 'Would you be open to a short conversation in the next few weeks?')) changes.push(hadQ ? 'Took out the hard-sell line and link.' : 'Swapped the hard-sell line and link for one low-pressure question.');
+      var hit = sentences(draft).filter(function (s) { return HARD_ASK.test(s.text) || /https?:\/\/|www\.|calendly/i.test(s.text); })[0];
+      if (hit) { draft = draft.slice(0, hit.a) + (hadQ ? '' : 'Would a short conversation in the next few weeks be useful?') + draft.slice(hit.b); changes.push(hadQ ? 'Took out the hard-sell line and link.' : 'Swapped the hard-sell line and link for one low-pressure question.'); }
     }
     var d2 = draft.replace(/!+/g, '.').replace(/\.{2,}/g, '.'); if (d2 !== draft) { draft = d2; changes.push('Changed exclamation points to periods.'); }
     draft = draft.replace(/[ \t]{2,}/g, ' ').replace(/ \./g, '.').replace(/^[ \t]+|[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n').trim();
-    if (canspam) { draft += '\n\nIf you would rather not hear from me, just reply and let me know.\n[Your name], [Firm name]\n[Physical mailing address]'; changes.push('Added an opt-out line and a placeholder for your mailing address.'); }
+    if (x.ch === 'email' && !optout) { draft += '\n\nIf you would rather not hear from me, just reply and let me know.'; changes.push('Added an opt-out line.'); }
+    if (x.ch === 'email' && !address) { draft += '\n[Your name], [Firm name]\n[Physical mailing address]'; changes.push('Added a placeholder for your mailing address.'); }
 
-    return { flags: flags, risk: risk, level: level, engage: engage, checks: checks, verdict: verdict, draft: draft, changes: changes, canspam: canspam, aud: aud, ch: x.ch };
+    var high = C1.high, rev = C1.rev;
+    return { flags: flags, order: order, score: score, risk: 100 - score, level: level, high: high, rev: rev, engage: engage, checks: checks, draft: draft, changes: changes,
+      canspam: canspam, optout: optout, address: address, aud: aud, ch: x.ch };
   }
 
   /* 4. Compliant example messages, by channel, adapted to the audience the message mentions. Placeholders in [brackets]. */
@@ -477,48 +443,85 @@ ul.checks li.ok>span:first-child{background:#e7f3ee;color:var(--g)}ul.checks li.
   /* 5. The report (all user text is put on the page as text, never as HTML). */
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ph(s) { return esc(s).replace(/\[[^\]]+\]/g, function (m) { return '<mark>' + m + '</mark>'; }); }
-  function marked(text, flags) {
-    var spans = [];
-    flags.forEach(function (f, i) { if (f.where !== 'Message') return; var at = text.indexOf(f.phrase); if (at > -1) spans.push({ a: at, b: at + f.phrase.length, i: i, sev: f.r.sev }); });
-    spans.sort(function (p, q) { return p.a - q.a; });
-    var out = '', pos = 0;
-    spans.forEach(function (s) { if (s.a < pos) return; out += esc(text.slice(pos, s.a)) + '<mark class="fl ' + (s.sev === 'High' ? 'bad' : 'mid') + '">' + esc(text.slice(s.a, s.b)) + '<sup>' + (s.i + 1) + '</sup></mark>'; pos = s.b; });
-    return out + esc(text.slice(pos));
-  }
-  function ring(score, label) {
-    var c = 2 * Math.PI * 52, off = c * (1 - score / 100);
-    return '<svg viewBox="0 0 120 120" role="img" aria-label="' + label + ': ' + score + ' out of 100"><circle cx="60" cy="60" r="52" fill="none" stroke="#e7f3ee" stroke-width="10"/>' +
-      '<circle cx="60" cy="60" r="52" fill="none" stroke="#0f7a62" stroke-width="10" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="' + c.toFixed(2) + '" stroke-dashoffset="' + off.toFixed(2) + '"/>' +
-      '<text x="60" y="64" text-anchor="middle" class="n">' + score + '</text><text x="60" y="82" text-anchor="middle" class="d">out of 100</text></svg>';
-  }
-  function band(v, lowerBetter) { var good = lowerBetter ? v < 25 : v >= 75, mid = lowerBetter ? v < 60 : v >= 50; return good ? ['ok', lowerBetter ? 'Low' : 'Strong'] : mid ? ['mid', lowerBetter ? 'Moderate' : 'Solid'] : ['bad', lowerBetter ? 'High' : 'Needs work']; }
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : (many || one + 's')); }
+  var marked = MR.marked;
   function cta(id) {
     return '<section class="cta fade" id="' + id + '"><h3>Want messages like these sent for you, with every reply handled?</h3>' +
-      '<p>Advisor Booking builds your ideal-client list, reactivates dormant CRM contacts, and runs LinkedIn and email outreach through your firm’s compliance-approval process. A real person handles every reply and books qualified meetings onto your calendar.</p>' +
+      '<p>Advisor Booking writes and sends LinkedIn and email outreach for independent RIAs, with every message approved by your compliance team before it goes out. A real person handles every reply and books qualified meetings onto your calendar.</p>' +
       '<a class="go" href="/fit-check" data-cta="' + id + '">Get Started</a>' +
       '<p class="commit">In your first 90 days from launch, we commit to at least 15 attended, qualified meetings that match your written criteria. If we’re short, we keep working free until you’ve taken 15 such meetings.</p>' +
-      '<p class="fine">Qualification criteria and terms are confirmed on your intro call.</p></section>';
+      '<p class="fine">That commitment is a service term, not part of this review. Qualification criteria and terms are confirmed on your intro call.</p></section>';
   }
   function render(x, r) {
-    var h = '', eb = band(r.engage, false), rb = band(r.risk, true);
-    h += '<div class="rhead fade"><div><h2 id="rh" tabindex="-1">Your Message Compliance and Engagement Review</h2><p>' + CH[x.ch].name + ' · checked against SEC Rule 206(4)-1, the Marketing Rule.</p></div><button class="ghost" type="button" id="edit">Check another message</button></div>';
-    h += '<div class="verdict fade ' + (r.flags.some(function (f) { return f.r.sev === 'High'; }) ? 'bad' : r.flags.length ? 'mid' : 'ok') + '"><b>' + esc(r.verdict) + '.</b> ' + r.flags.length + ' line' + (r.flags.length === 1 ? '' : 's') + ' flagged for review · engagement ' + r.engage + '/100</div>';
-    h += '<div class="row2 fade"><div class="box"><h3>Engagement score</h3><div class="ring">' + ring(r.engage, 'Engagement score') + '<div class="sub">How well it follows plain outreach rules that tend to earn replies. Not a reply rate.</div></div></div>' +
-      '<div class="box"><h3>Potential compliance risk</h3><span class="tag big-tag ' + rb[0] + '">' + r.level + '</span><div class="mrow" style="margin-top:12px"><div class="big v-' + rb[0] + '">' + r.risk + '</div><span class="sub">/ 100 · lower is better</span></div><div class="bar"><i class="' + rb[0] + '" style="width:' + r.risk + '%"></i></div><div class="sub">How much of the rule book the text matched. Not a legal finding.</div></div></div>';
-    h += '<section class="sec fade"><h3>Your message, with flagged words marked</h3><div class="box"><div class="msgview">' + marked(x.msg, r.flags) + '</div></div></section>';
-    h += '<section class="sec fade"><h3>Compliance flags</h3>';
-    if (!r.flags.length) h += '<div class="box okbox">Nothing in this message matched the rule book. This is not a compliance clearance: your compliance team decides what can be sent.</div>';
-    else h += '<div class="flags">' + r.flags.map(function (f, i) { return '<div class="flag"><div class="fh"><q><sup>' + (i + 1) + '</sup> ' + esc(f.phrase) + '</q><span class="tag ' + (f.r.sev === 'High' ? 'bad' : 'mid') + '">' + f.r.sev + '</span></div><div class="fm">' + esc(f.where) + ' · ' + f.r.cat + ' · Rule ' + f.r.cite + '</div><p>' + esc(f.r.why) + '</p><p class="try"><b>Try instead:</b> ' + esc(f.r.alt) + '</p></div>'; }).join('') + '</div>';
-    if (r.canspam) h += '<div class="flag canspam"><div class="fh"><q>No opt-out line</q><span class="tag mid">Email law</span></div><div class="fm">CAN-SPAM Act (a separate law from the SEC rule)</div><p>A commercial email needs a clear way to opt out and your physical mailing address. The cleaned-up draft below adds both.</p></div>';
-    h += '<p class="sub" style="margin-top:12px">A note on scope: the Marketing Rule covers "advertisements", which includes a message sent to more than one person. A message you reuse as a template usually counts. Your compliance team makes that call.</p></section>';
-    h += '<section class="sec fade"><h3>Engagement checklist</h3><div class="box"><ul class="checks">' + r.checks.map(function (c) { return '<li class="' + (c.ok ? 'ok' : 'no') + '"><span aria-hidden="true">' + (c.ok ? '✓' : '!') + '</span><span class="sr">' + (c.ok ? 'Pass: ' : 'Fix: ') + '</span>' + esc(c.text) + '</li>'; }).join('') + '</ul></div></section>';
+    var cname = CH[x.ch].name, lname = cname.charAt(0).toLowerCase() + cname.slice(1);
+    var ctone = r.level === 'High' ? 'bad' : r.level === 'Moderate' ? 'mid' : 'ok';
+    var etone = r.engage >= 75 ? 'ok' : r.engage >= 55 ? 'mid' : 'bad', etag = r.engage >= 75 ? 'Strong' : r.engage >= 55 ? 'Solid' : 'Needs work';
+    var line = r.level === 'High' ? 'Not ready to send. ' + plural(r.high, 'line') + ' would usually be stopped by a compliance team as written.'
+      : r.level === 'Moderate' ? 'Close, but ' + plural(r.rev, 'line') + ' will draw questions from your compliance team.'
+      : r.engage >= 75 ? 'Ready for your compliance team. Low risk, and written to earn replies.'
+      : 'Low compliance risk. The writing, not the rules, is what will cost you replies.';
+    var tone = r.level === 'Low' && r.engage < 75 ? 'mid' : ctone;
+    /* "Do these first": the most serious flags, the email-law gaps, then the checks that lost the most points. */
+    var fixes = [];
+    var bySent = {};
+    r.order.filter(function (f) { return f.r.sev !== 'Verify'; }).forEach(function (f) {
+      var k = f.where + f.sent.a; if (bySent[k]) { bySent[k].d += ' Also: ' + f.r.cat.toLowerCase() + ' (flag ' + f.n + ').'; return; }
+      bySent[k] = { t: (f.r.sev === 'High' ? 'Remove the ' : 'Rework the ') + f.r.short + ': "' + f.phrase + '"', d: SEV[f.r.sev].means + '. See flag ' + f.n + '.' }; fixes.push(bySent[k]);
+    });
+    fixes = fixes.slice(0, 3);
+    if (x.ch === 'email' && !r.optout) fixes.push({ t: 'Add an opt-out line', d: 'Commercial email needs one under the CAN-SPAM Act. The cleaned-up draft adds it.' });
+    else if (x.ch === 'email' && !r.address) fixes.push({ t: 'Add your mailing address', d: 'Commercial email needs a physical address under the CAN-SPAM Act.' });
+    r.checks.filter(function (c) { return !c.ok; }).sort(function (p, q) { return (q.max - q.pts) - (p.max - p.pts); }).forEach(function (c) { fixes.push({ t: c.title, d: c.text.replace(/^[^.]*\.\s*/, '') || c.text }); });
+    fixes = fixes.slice(0, 3);
+    var h = '<div class="rhead fade"><div><h2 id="rh" tabindex="-1">Your message review</h2><p>' + esc(cname) + ' · ' + plural(words(x.msg).length, 'word') + ' · checked against SEC Rule 206(4)-1, the Marketing Rule</p></div><button class="ghost" type="button" id="edit">Check another message</button></div>';
+    h += LM.summary({ tone: tone, line: line,
+      sub: 'We checked your ' + lname + ' against ' + RULES.length + ' rules drawn from the SEC Marketing Rule and ' + r.checks.length + ' habits of outreach that gets replies. Two scores sum it up. Everything below shows exactly what caused them and how to fix it.',
+      scores: [
+        { label: 'Compliance score', value: r.score, tone: ctone, tag: r.level + ' risk', what: r.flags.length ? plural(r.flags.length, 'line') + ' flagged: ' + [r.high ? r.high + ' high' : '', r.rev ? r.rev + ' to review' : '', r.flags.length - r.high - r.rev ? (r.flags.length - r.high - r.rev) + ' to verify' : ''].filter(Boolean).join(', ') + (r.canspam ? ', plus an email-law gap.' : '.') : (r.canspam ? 'No Marketing Rule flags. Points come off only for the email-law gap.' : 'Nothing matched the rule book.'), scale: 'Higher is safer. 75 to 100 low risk · 41 to 74 moderate · 0 to 40 high.' },
+        { label: 'Engagement score', value: r.engage, tone: etone, tag: etag, what: r.checks.filter(function (c) { return c.ok; }).length + ' of ' + r.checks.length + ' reply habits met in full.', scale: 'Higher is better. 75+ strong · 55 to 74 solid · under 55 needs work. Not a reply-rate forecast.' }],
+      fixes: fixes.length ? fixes : null, fixesTitle: r.level === 'Low' && r.engage >= 75 ? 'Small improvements' : 'Do these first',
+      toc: [
+        { id: 'm1', t: 'Your message, marked up', d: 'Every flagged word, highlighted where it sits.' },
+        { id: 'm2', t: 'Compliance flags' + (r.flags.length ? ' (' + r.flags.length + ')' : ''), d: 'Why each line was flagged and a safer way to say it.' },
+        { id: 'm3', t: 'Engagement checklist', d: 'The ' + r.checks.length + ' checks behind your engagement score, with points.' },
+        { id: 'm4', t: 'Cleaned-up draft', d: 'Your message with the risky lines taken out, ready to edit.' },
+        { id: 'm5', t: '3 example ' + (x.ch === 'email' ? 'emails' : 'messages'), d: 'Compliant ' + lname + 's you can adapt.' }] });
+
+    h += LM.sec('m1', 1, 'Your message, marked up', 'Highlighted words are what triggered a flag. The small number matches the flag in section 2.') +
+      MR.LEGEND +
+      '<div class="box">' + (x.subject ? '<p class="subj">Subject: ' + marked(x.subject, r.flags, 'Subject line') + '</p>' : '') + '<div class="msgview">' + marked(x.msg, r.flags, 'Message') + '</div></div></section>';
+
+    h += LM.sec('m2', 2, 'Compliance flags', 'Each flag names the part of the rule it relates to, why a compliance team would ask about it, and a safer way to say it. <b>A flag is a question to settle with your compliance team, not a finding that a rule was broken.</b>');
+    if (!r.flags.length) h += '<div class="box okbox">Nothing in this ' + esc(lname) + ' matched the rule book. That is a good sign, not a clearance: your compliance team decides what can be sent.</div>';
+    else h += MR.cards(r.order, !!x.subject);
+    if (r.canspam) h += '<div class="flag canspam mid"><div class="fh"><q>' + (!r.optout && !r.address ? 'No opt-out line or mailing address' : !r.optout ? 'No opt-out line' : 'No mailing address') + '</q><span class="tag mid">Email law</span></div><div class="fm">CAN-SPAM Act, a separate law from the SEC rule</div><p>A commercial email needs a clear way to opt out and your physical mailing address. The cleaned-up draft below adds ' + (!r.optout && !r.address ? 'both' : 'it') + '.</p></div>';
+    h += '<p class="sub" style="margin-top:12px">On scope: the Marketing Rule covers advertisements, which includes a message sent to more than one person. A message you reuse as a template usually counts. Your compliance team makes that call.</p></section>';
+
+    var groups = []; r.checks.forEach(function (c) { if (groups.indexOf(c.group) < 0) groups.push(c.group); });
+    h += LM.sec('m3', 3, 'Engagement checklist', 'Your engagement score of <b>' + r.engage + '</b> adds up these checks. Each line shows the points it earned, so you can see where the missing points are.') +
+      '<div class="box">' + groups.map(function (g) {
+        var cs = r.checks.filter(function (c) { return c.group === g; }), got = cs.reduce(function (a, c) { return a + c.pts; }, 0), max = cs.reduce(function (a, c) { return a + c.max; }, 0);
+        return '<div class="cgrp"><div class="cgh"><b>' + esc(g) + '</b><span>' + got + ' / ' + max + ' points</span></div><ul class="checks">' + cs.map(function (c) {
+          var k = c.ok ? 'ok' : c.part ? 'part' : 'no';
+          return '<li class="' + k + '"><span aria-hidden="true">' + (c.ok ? '✓' : c.part ? '~' : '!') + '</span><span class="sr">' + (c.ok ? 'Pass: ' : c.part ? 'Partly: ' : 'Fix: ') + '</span><span class="ct">' + esc(c.text) + '</span><span class="cp">' + c.pts + '/' + c.max + '</span></li>';
+        }).join('') + '</ul></div>';
+      }).join('') + '</div></section>';
     h += cta('cta1');
-    h += '<section class="sec fade"><h3>Cleaned-up draft</h3><p class="intro">Mechanical edits only, each one listed. Read it before you use it: a sentence that was taken out may need your own replacement.</p><div class="box ang"><blockquote id="dr0" class="plain pre">' + ph(r.draft) + '</blockquote>' +
-      (r.changes.length ? '<ul class="lst rec" style="margin-top:12px">' + r.changes.map(function (c) { return '<li>• ' + esc(c) + '</li>'; }).join('') + '</ul>' : '<p class="sub">No mechanical changes were needed.</p>') + '<button class="ghost" type="button" data-copy="dr0">Copy</button></div></section>';
+    h += LM.sec('m4', 4, 'Cleaned-up draft', 'Your own ' + esc(lname) + ' with mechanical edits only: risky sentences taken out and marked, the hard sell softened' + (x.ch === 'email' ? ', an opt-out added' : '') + '. <b>Read it before you use it.</b> Where a sentence was removed, write your own replacement or leave the gap.') +
+      '<div class="box ang"><blockquote id="dr0" class="plain pre">' + ph(r.draft) + '</blockquote>' +
+      (r.changes.length ? '<h4 class="chg">What changed</h4><ul class="lst rec">' + r.changes.map(function (c) { return '<li>• ' + esc(c) + '</li>'; }).join('') + '</ul>' : '<p class="sub">No mechanical changes were needed.</p>') + '<button class="ghost" type="button" data-copy="dr0">Copy draft</button></div></section>';
     var ex = examples(r.aud, x.ch);
-    h += '<section class="sec fade"><h3>Example messages that stay compliant and earn replies</h3><p class="intro">Written to the same rule book: no results, no promises, no testimonials, one easy question' + (x.ch === 'email' ? ', and an opt-out' : '') + '. Replace every <mark>[highlighted]</mark> part with your own facts.</p><div class="angles">' +
-      ex.map(function (e, k) { return '<div class="box ang"><div class="ch">' + CH[x.ch].name + ' ' + (k + 1) + '</div><h4>' + esc(e.t) + '</h4>' + (e.s ? '<div class="subj">Subject: ' + ph(e.s) + '</div>' : '') + '<blockquote id="ex' + k + '" class="plain pre">' + ph(e.m) + '</blockquote><div class="rv">' + e.m.length + ' characters</div><button class="ghost" type="button" data-copy="ex' + k + '">Copy</button></div>'; }).join('') + '</div></section>';
-    h += '<section class="sec fade"><details class="asm"><summary>How this check works</summary><ul><li>It runs a fixed rule book in your browser. Your message is not saved or sent anywhere.</li><li>Compliance flags follow SEC Rule 206(4)-1: the general prohibitions in (a), testimonials and endorsements in (b), third-party ratings in (c) and performance in (d), including projected returns as hypothetical performance.</li><li>A line that is not flagged is not cleared. The rule book cannot see context, disclosures elsewhere, or your firm’s policies.</li><li>The engagement score is a checklist of writing habits, not a prediction of replies.</li></ul></details></section>';
+    h += LM.sec('m5', 5, 'Example ' + (x.ch === 'email' ? 'emails' : 'messages') + ' that stay compliant and earn replies', 'Written to the same rule book: no results, no promises, no testimonials, one easy question' + (x.ch === 'email' ? ', and an opt-out' : '') + (r.aud ? '. Written for ' + esc(r.aud.label) + ', the audience your message mentions' : '') + '. Replace every <mark>[highlighted]</mark> part with your own facts.') + '<div class="angles">' +
+      ex.map(function (e, k) { return '<div class="box ang"><div class="ch">Example ' + (k + 1) + '</div><h4>' + esc(e.t) + '</h4>' + (e.s ? '<div class="subj">Subject: ' + ph(e.s) + '</div>' : '') + '<blockquote id="ex' + k + '" class="plain pre">' + ph(e.m) + '</blockquote><div class="rv">' + e.m.length + ' characters' + (x.ch === 'note' ? ' of 300' : '') + '</div><button class="ghost" type="button" data-copy="ex' + k + '">Copy</button></div>'; }).join('') + '</div></section>';
+    h += LM.next('What to do next', 'Three steps from this review to a message you can send.', [
+      { t: 'Make the fixes at the top of this review', d: 'Then paste the new version here and check it again. Aim for a compliance score of 75 or more and an engagement score of 75 or more.' },
+      { t: 'Send it to your compliance team', d: 'Share the cleaned-up draft and this review. They make the final call on wording and any disclosures.' },
+      { t: 'Start with a small batch', d: 'Send to 25 to 50 people, read every reply, then adjust before you send more.' }]);
+    h += '<section class="sec fade"><details class="asm"><summary>How the scores work</summary><ul>' +
+      '<li><b>Compliance score.</b> Starts at 100. The first High issue takes off 45 points and each other kind of High issue 25. The first Review issue takes off 18 and each other kind 10. Verify items take off 3. The same issue again takes off 4. For email, a missing opt-out takes off 6 and a missing address 3. Any High line caps the score at 40, any Review line at 74, so the number and the risk label always agree.</li>' +
+      '<li><b>What gets flagged.</b> The rule book follows SEC Rule 206(4)-1: the general prohibitions in (a), testimonials and endorsements in (b), third-party ratings in (c) and performance in (d), including projected returns as hypothetical performance. It reads whole sentences, so "we never promise returns" or "past performance is not a guarantee" is not flagged, and neither is "Best," at the end of a message.</li>' +
+      '<li><b>Engagement score.</b> The points earned on the checklist in section 3, out of the points available. Each check gives full, part or no credit.</li>' +
+      '<li><b>Limits.</b> It runs a fixed rule book in your browser, and your message is not saved or sent anywhere. A line that is not flagged is not cleared: the rule book cannot see context, disclosures elsewhere, or your firm’s policies.</li></ul></details></section>';
     h += cta('cta2');
     h += '<p class="disc">This isn’t legal advice. Share this with your compliance team before using any of it.</p>';
     return h;

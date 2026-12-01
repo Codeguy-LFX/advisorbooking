@@ -28,6 +28,7 @@
 <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/geist.css">
 <link rel="stylesheet" href="/assets/kit.css">
+<link rel="stylesheet" href="/assets/lm.css">
 <script>
 /* No font flicker, as on the paid pages: the first paint waits until Geist and Geist Mono are ready (300 ms at most). */
 (function (w, d) {
@@ -39,6 +40,7 @@
 })(window, document);
 </script>
 <script src="/assets/config.js"></script>
+<script src="/assets/lm.js"></script>
 <script src="/assets/gads.js" async></script>
 <script src="/assets/leadsy.js" async></script>
 <style>
@@ -441,12 +443,6 @@ pre.bool{background:#0d0f0e;color:#7ee2b8;border-radius:12px;padding:14px 16px;f
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ph(s) { return esc(s).replace(/\[[^\]]+\]/g, function (m) { return '<mark>' + m + '</mark>'; }); }
   function chips(arr) { return '<div class="chips">' + arr.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</div>'; }
-  function ring(v, label) {
-    var c = 2 * Math.PI * 50, off = c * (1 - v / 100), col = v >= 70 ? '#0f7a62' : v >= 40 ? '#d99a1e' : '#d24a3c';
-    return '<svg viewBox="0 0 120 120" role="img" aria-label="' + label + ': ' + v + ' out of 100"><circle cx="60" cy="60" r="50" fill="none" stroke="#e7f3ee" stroke-width="9"/>' +
-      '<circle cx="60" cy="60" r="50" fill="none" stroke="' + col + '" stroke-width="9" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="' + c.toFixed(2) + '" stroke-dashoffset="' + off.toFixed(2) + '"/>' +
-      '<text x="60" y="64" text-anchor="middle" class="n">' + v + '</text><text x="60" y="82" text-anchor="middle" class="d">out of 100</text></svg>';
-  }
   function cta(id) {
     return '<section class="cta fade" id="' + id + '"><h3>Turn your prospect map into qualified meetings.</h3>' +
       '<p>Advisor Booking builds your ideal-client list, reactivates dormant CRM contacts, and runs LinkedIn and email outreach through your firm’s compliance-approval process. A real person handles every reply and books qualified meetings onto your calendar.</p>' +
@@ -457,18 +453,30 @@ pre.bool{background:#0d0f0e;color:#7ee2b8;border-radius:12px;padding:14px 16px;f
   function render(x) {
     var L = LIB[x.aud], s = score(x), nb = bandN(s.niche), ab = bandN(s.angle), allTitles = L.titles, h = '';
     var svcName = function (k) { return (SVC.filter(function (z) { return z[0] === k; })[0] || ['', k])[1]; };
-    h += '<div class="rhead fade"><div><h2 id="rh" tabindex="-1">Your Ideal Client Map and Target Segments</h2><p>' + (x.site ? esc(x.site) + ' · ' : '') + new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + ' · Based on your answers. Segments are hypotheses to test, not verified prospect data.</p></div><button class="ghost" type="button" id="edit">Change my answers</button></div>';
-    h += '<div class="metrics fade">' +
-      '<div class="box"><h3>Niche clarity score</h3><div class="ring">' + ring(s.niche, 'Niche clarity') + '<div class="sub"><span class="tag ' + nb[0] + '">' + nb[1] + '</span><br>' + s.nicheWhy.map(esc).join(' ') + '</div></div></div>' +
-      '<div class="box"><h3>Estimated addressable prospects</h3><div class="big" style="font-size:22px">Not estimated</div><div class="sub">We do not have sourced regional data behind a number, so we won’t guess one. A list build for your segments gives a real count.</div></div>' +
-      '<div class="box"><h3>Top 5 target segments</h3><ol class="mini">' + L.segs.map(function (g) { return '<li>' + esc(g.n) + '</li>'; }).join('') + '</ol></div>' +
-      '<div class="box"><h3>Recommended titles</h3>' + chips(allTitles.slice(0, 4)) + '<div class="sub"><a href="#filters">See all filters</a></div></div>' +
-      '<div class="box"><h3>Geographic focus</h3><div class="big" style="font-size:22px">' + (x.metro ? esc(x.metro) : 'National') + '</div><div class="sub">' + (x.metro ? 'Use this as the LinkedIn location filter. Not checked against market data.' : 'No target area given. A defined area makes lists smaller and messages more specific.') + '</div></div>' +
-      '<div class="box"><h3>Messaging angle match</h3><div class="ring">' + ring(s.angle, 'Messaging angle match') + '<div class="sub"><span class="tag ' + ab[0] + '">' + ab[1] + '</span><br>' + (s.matched.length ? 'Your ' + s.matched.map(svcName).map(function (t) { return t.toLowerCase(); }).join(', ') + ' match what ' + L.who + ' usually ask about.' : 'None of the services you picked are the ones ' + L.who + ' usually ask about first.') + (s.missing.length ? ' Consider leading with ' + svcName(s.missing[0]).toLowerCase() + ' if you offer it.' : '') + '</div></div></div></div>';
+    h += '<div class="rhead fade"><div><h2 id="rh" tabindex="-1">Your ideal client prospect map</h2><p>' + (x.site ? esc(x.site) + ' · ' : '') + new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '</p></div><button class="ghost" type="button" id="edit">Change my answers</button></div>';
+    var seg1 = L.segs[0], fixes = [];
+    if (x.aud === 'mixed') fixes.push({ t: 'Pick one client type to start', d: 'Outreach that speaks to one group earns more replies than outreach that speaks to everyone.' });
+    if (!x.metro) fixes.push({ t: 'Name a target area', d: 'A city or region makes lists smaller and messages more specific. Change your answers to add one.' });
+    if (s.missing.length && s.angle < 100) fixes.push({ t: 'Lead with ' + svcName(s.missing[0]).toLowerCase() + ', if you offer it', d: 'It is one of the first things ' + L.who + ' usually ask about.' });
+    if (!x.min) fixes.push({ t: 'Set a minimum', d: 'A stated minimum tells whoever books your meetings who qualifies.' });
+    fixes.push({ t: 'Build a list for segment 1', d: 'Use the filters in section 3 to find ' + seg1.n.charAt(0).toLowerCase() + seg1.n.slice(1) + '.' });
+    fixes.push({ t: 'Send step 1 to 25 to 50 of them', d: 'Read every reply, then adjust the message before sending more.' });
+    h += LM.summary({ tone: nb[0] === 'ok' ? 'ok' : 'mid',
+      line: x.aud === 'mixed' ? 'Pick one client type first. Outreach that tries to speak to everyone earns fewer replies.'
+        : 'Start with ' + seg1.n.charAt(0).toLowerCase() + seg1.n.slice(1) + (x.metro ? ' in and around ' + x.metro : '') + '.',
+      sub: 'From your five answers: a profile of your ideal client, five groups of ' + L.who + ' to try in order, the LinkedIn filters to find them, and a 3-step outreach sequence for each. These are starting points to test, not verified prospect data.',
+      scores: [
+        { label: 'Niche clarity', value: s.niche, tone: nb[0], tag: nb[1], what: s.nicheWhy.join(' '), scale: 'Higher is clearer. 70+ clear · 40 to 69 developing · under 40 limited.' },
+        { label: 'Messaging match', value: s.angle, tone: ab[0], tag: ab[1], what: (s.matched.length ? 'Your ' + s.matched.map(svcName).map(function (t) { return t.toLowerCase(); }).join(', ') + ' match what ' + L.who + ' usually ask about first.' : 'None of the services you picked are the ones ' + L.who + ' usually ask about first.'), scale: 'How many of your services fit this client type’s first questions.' }],
+      fixesTitle: 'Where to start', fixes: fixes.slice(0, 3),
+      toc: [
+        { id: 'p1', t: 'Your ideal client', d: 'Who they are and what to ask on the first call.' },
+        { id: 'p2', t: 'Your 5 target segments', d: 'Why each fits, and a 3-step outreach sequence for each.' },
+        { id: 'p3', t: 'LinkedIn search filters', d: 'Titles, industries, sizes, keywords and a search string.' }] });
     h += cta('cta1');
-    h += '<section class="sec fade"><h3>Ideal client profile</h3><div class="box"><p style="margin:0 0 14px">' + esc((x.aud === 'mixed' ? 'You serve a mix today. Pick one group to start: a single focus makes outreach more specific.' : 'Your ideal client: ' + L.who + (x.metro ? ' in and around ' + x.metro : '') + (x.min ? ', with at least $' + x.min.toLocaleString('en-US') + ' to invest' : '') + '. Size and industry ranges below are recommendations, not facts from your answers.')) + '</p>' +
-      '<div class="two"><div><h4>Titles</h4>' + chips(L.titles) + '</div><div><h4>Industries</h4>' + chips(L.industries) + '</div><div><h4>Company sizes</h4>' + chips(L.sizes) + '</div><div><h4>Questions to qualify on the call</h4><ul class="lst ok">' + L.q.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul></div></div></div></section>';
-    h += '<section class="sec fade"><h3>Your 5 target segments</h3><p class="intro">Each is a hypothetical, role-based persona, not a real person. Drafts are for your compliance team’s review before use.</p><div class="segl">' + L.segs.map(function (g, i) {
+    h += LM.sec('p1', 1, 'Your ideal client', 'Built from your answers. Size and industry ranges are in section 3.') + '<div class="box"><p style="margin:0 0 14px;font-size:16px">' + esc((x.aud === 'mixed' ? 'You serve a mix today. Pick one group to start: a single focus makes outreach more specific.' : 'Your ideal client: ' + L.who + (x.metro ? ' in and around ' + x.metro : '') + (x.min ? ', with at least $' + x.min.toLocaleString('en-US') + ' to invest' : '') + '.')) + '</p>' +
+      '<h4>Questions to qualify them on the first call</h4><ul class="lst ok">' + L.q.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul></div></section>';
+    h += LM.sec('p2', 2, 'Your 5 target segments', 'Five groups of ' + esc(L.who) + ' to try, in order. Each is a role-based hypothesis, not a list of real people. Open any segment for a connection note, a follow-up and an email, written to stay compliant. Send them to your compliance team before use.') + '<div class="segl">' + L.segs.map(function (g, i) {
       var dr = drafts(g, L, x), id = 's' + i, fitd = x.svcs.indexOf(g.svc) > -1;
       return '<div class="box segc"><div class="sh"><span class="rank">' + (i + 1) + '</span><div><h4>' + esc(g.n) + '</h4><div class="fm"><span class="tag ' + (i < 2 ? 'ok' : 'mid') + '">' + (i < 2 ? 'High' : 'Medium') + ' priority</span> <span class="tag">Hypothesis</span>' + (fitd ? ' <span class="tag ok">Matches a service you offer</span>' : '') + '</div></div></div>' +
         '<p><b>Why it fits:</b> ' + esc(g.why) + '</p><p><b>Planning moment:</b> ' + esc(g.trig) + '.</p>' +
@@ -480,10 +488,14 @@ pre.bool{background:#0d0f0e;color:#7ee2b8;border-radius:12px;padding:14px 16px;f
         '<p class="sub">Hypothetical persona. Draft outreach for compliance review before use.</p></details></div>';
     }).join('') + '</div></section>';
     var allKw = []; L.segs.forEach(function (g) { g.kw.forEach(function (k) { if (allKw.indexOf(k) < 0) allKw.push(k); }); });
-    h += '<section class="sec fade" id="filters"><h3>Recommended titles and filters</h3><div class="box"><div class="two"><div><h4>Titles</h4>' + chips(L.titles) + '</div><div><h4>Industries</h4>' + chips(L.industries) + '</div><div><h4>Location</h4>' + chips([x.metro || 'United States']) + '</div><div><h4>Company size</h4>' + chips(L.sizes) + '</div><div><h4>Keywords</h4>' + chips(allKw.slice(0, 8)) + '</div></div>' +
+    h += LM.sec('p3', 3, 'LinkedIn search filters', 'Paste these into LinkedIn search or Sales Navigator to build a list for your segments.') + '<div class="box"><div class="two"><div><h4>Titles</h4>' + chips(L.titles) + '</div><div><h4>Industries</h4>' + chips(L.industries) + '</div><div><h4>Location</h4>' + chips([x.metro || 'United States']) + '</div><div><h4>Company size</h4>' + chips(L.sizes) + '</div><div><h4>Keywords</h4>' + chips(allKw.slice(0, 8)) + '</div></div>' +
       '<h4 style="margin-top:16px">Title search string</h4><pre class="bool" id="bool">' + esc(boolean(L.titles)) + '</pre><button class="ghost" type="button" data-copy="bool">Copy</button>' +
       '<ul class="lst" style="margin-top:14px"><li>Company size and some other filters need LinkedIn Sales Navigator.</li><li>Check industry names against LinkedIn’s current list; they change.</li><li>LinkedIn has no filter for age, wealth or plans to sell. Qualify those on the call.</li></ul></div></section>';
-    h += '<section class="sec fade"><details class="asm"><summary>How this map is built</summary><ul><li>Everything comes from your answers and a fixed library of segments for each client type. No website or database is read, and no data leaves your browser except your email and answers to us.</li><li>Niche clarity: one client type (up to 40), services that match that type (up to 30), a stated minimum and a target area (up to 30).</li><li>Messaging angle match: how many of your services are the ones this client type usually asks about first.</li><li>No prospect count is shown because we have no sourced regional data behind one.</li></ul></details></section>';
+    h += LM.next('What to do next', 'Three steps from this map to your first replies.', [
+      { t: 'Build a list of 100 people for segment 1', d: 'Use the filters in section 3. Check each profile against your minimum before adding it.' },
+      { t: 'Get the three drafts approved', d: 'Send the connection note, follow-up and email for segment 1 to your compliance team.' },
+      { t: 'Send to 25 a week and answer every reply within a day', d: 'After a month, keep the segment that replies most and test the next one.' }]);
+    h += '<section class="sec fade"><details class="asm"><summary>How this map is built</summary><ul><li>Everything comes from your answers and a fixed library of segments for each client type. No website or database is read, and no data leaves your browser except your email and answers to us.</li><li>Niche clarity: one client type (up to 40), services that match that type (up to 30), a stated minimum and a target area (up to 30).</li><li>Messaging angle match: how many of your services are the ones this client type usually asks about first.</li><li>No prospect count is shown because we have no sourced regional data behind one. A list build for your segments gives a real count.</li></ul></details></section>';
     h += cta('cta2');
     h += '<p class="disc">Based on your answers and general targeting patterns, not a purchased contact database. Segments are hypotheses, not real people. Outreach drafts are examples and must go through your compliance review before use.</p>';
     return h;

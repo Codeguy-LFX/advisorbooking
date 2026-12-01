@@ -29,6 +29,7 @@
 <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/geist.css">
 <link rel="stylesheet" href="/assets/kit.css">
+<link rel="stylesheet" href="/assets/lm.css">
 <script>
 /* No font flicker, as on the paid pages: the first paint waits until Geist and Geist Mono are ready (300 ms at most). */
 (function (w, d) {
@@ -40,6 +41,8 @@
 })(window, document);
 </script>
 <script src="/assets/config.js"></script>
+<script src="/assets/lm.js"></script>
+<script src="/assets/mr-rules.js"></script>
 <script src="/assets/gads.js" async></script>
 <script src="/assets/leadsy.js" async></script>
 <style>
@@ -296,94 +299,70 @@ blockquote.bubble{background:#e7f3ee;border:1px solid #bfe0d3;border-radius:16px
     return { email: em, headline: hl, about: ab, linkedin: li || '' };
   }
 
-  /* 3. The checklist. Fixed rules, not AI: every flag quotes the exact words found in the text. A flag is a
-        potential issue for the firm's compliance team to look at, not a finding that a rule was broken. */
-  var RULES = [
-    { cat: 'Performance claim', sev: 'High', w: 30,
-      re: /\b(?:beat(?:s|ing)? the market|outperform(?:s|ed|ing)?(?: the market)?|market[- ]beating|consistent(?:ly)? (?:high |strong )?returns?|above[- ]average returns?|double your (?:money|wealth|portfolio)|grow your (?:wealth|money|portfolio) by|\d+(?:\.\d+)?\s?%\s*(?:annual |average |yearly )?(?:returns?|growth|gains?|per year|a year|annually))\b/gi,
-      why: 'Mentions results or returns. Performance claims need specific context and disclosures under the SEC Marketing Rule.',
-      alt: 'Describe your planning process instead of results, for example: "We build a written plan and review it with you each year."' },
-    { cat: 'Guarantee or promise', sev: 'High', w: 30,
-      re: /\b(?:guarantee[ds]?|promise[ds]?|risk[- ]free|no[- ]risk|can'?t lose|never lose|protect (?:your |you from )?(?:money |assets )?(?:from )?(?:any )?loss(?:es)?|safe (?:investments?|returns?))\b/gi,
-      why: 'Sounds like a promise of an outcome. Promises about investment results are a common compliance concern.',
-      alt: 'Say what you do, not what will happen, for example: "I help you make decisions with a clear view of the trade-offs."' },
-    { cat: 'Testimonial or endorsement', sev: 'Review', w: 20,
-      re: /\b(?:(?:my |our )?clients (?:love|say|rave|tell (?:me|us))|5[- ]star|five[- ]star (?:reviews?|rated|service)|testimonials?|(?:rated|reviewed) (?:by|as)|recommended by)\b/gi,
-      why: 'Reads as a testimonial or endorsement. These are allowed, but only with specific disclosures and conditions.',
-      alt: 'Describe how you work with clients, for example: "I focus on clear communication and a steady planning process."' },
-    { cat: 'Award or ranking', sev: 'Review', w: 20,
-      re: /\b(?:award[- ]winning|awarded|ranked (?:#?\d+|among|one of|in)|named (?:to|one of|a top)|forbes|barron'?s|five star wealth manager|top \d+ (?:advisors?|wealth managers?|firms?))\b/gi,
-      why: 'Mentions an award or ranking. Third-party ratings need the date, who gave it and how, and whether anything was paid.',
-      alt: 'Remove it from the profile, or keep it only with the disclosures your compliance team requires.' },
-    { cat: 'Unsupported superlative', sev: 'Review', w: 12,
-      re: /(?:#1\b|\bnumber one\b|\bno\. ?1\b|\bbest\b(?!\s+interests?)|\btop[- ](?:rated|performing|ranked|tier|advisors?|wealth (?:managers?|advisors?)|financial (?:advisors?|planners?))\b|\bleading (?:wealth|financial|advisors?|firm|provider|expert)\b|\bpremier\b|\belite\b|\bworld[- ]class\b|\bunmatched\b|\bunparalleled\b|\bsecond to none\b)/gi,
-      why: 'A superlative like "best" or "top" needs proof. Without it, it can read as misleading.',
-      alt: 'Replace with a plain, checkable fact, for example "Independent financial advisor" or "CFP® professional since [year]".' }
-  ];
-  var BUZZ = /\b(passionate|holistic|synerg\w*|leverag\w*|solutions?|empower\w*|tailored|bespoke|comprehensive|cutting[- ]edge|innovative|dedicated|seamless|robust|best[- ]in[- ]class|one[- ]stop)\b/gi;
-  var CRED = /\b(CFP|CFA|ChFC|CPA|CIMA|CPWA|RICP|AIF|CLU|EA|CEPA|CEP)\b®?/g;
+  /* 3. Compliance: the shared rule book in assets/mr-rules.js (window.MR), the same one the Message Compliance Check
+        uses. Profile scores: fixed rules, not AI. Each score is a list of checks with points, so the report can show
+        exactly where every point came from. */
+  var BUZZ = /\b(passionate|holistic|synerg\w*|leverag\w*|solutions?|empower\w*|tailored|bespoke|comprehensive|cutting[- ]edge|innovative|dedicated|seamless|robust|best[- ]in[- ]class|one[- ]stop|white[- ]glove)\b/gi;
+  var CRED = /\b(CFP|CFA|ChFC|CPA|CIMA|CPWA|RICP|AIF|CLU|EA|CEPA|CEP|CRPC|CExP)\b®?/g;
   var AUD = /\b(business owners?|owners? of (?:a |closely held )?(?:business|compan)\w*|founders?|entrepreneurs?|small[- ]business|privately held|closely held)\b/i;
   var AUD_OTHER = /\b(physicians?|doctors?|dentists?|attorneys?|lawyers?|executives?|retirees?|pre[- ]retirees?|families|widows?|engineers?|tech employees|professionals?)\b/i;
   var TOPICS = /\b(exit|sale of (?:your|the|a) (?:business|company)|selling (?:your|the|a) (?:business|company)|succession|owner(?:'s)? compensation|cash flow|tax\w*|retirement plans?|401\(k\)s?|cash balance|key person|buy[- ]sell|valuation|liquidity event|estate)\b/gi;
   var ROLE = /\b(financial advisor|financial adviser|financial planner|wealth (?:manager|advisor|adviser)|investment (?:advisor|adviser)|RIA|planner|advisor|adviser)\b/i;
-  var INVITE = /\b(connect|reach out|message me|send me a (?:note|message)|happy to (?:talk|chat|help)|let'?s talk|get in touch|book a (?:call|time))\b/i;
+  var INVITE = /\b(connect|reach out|message me|send me a (?:note|message)|happy to (?:talk|chat|help)|let'?s talk|get in touch)\b/i;
 
   function clamp(v) { return Math.max(0, Math.min(100, Math.round(v))); }
+  function uniq(a) { return a.filter(function (c, i) { return a.indexOf(c) === i; }); }
+  /* A score from a starting value and checks: [ok, points, text when met, text when missed]. Negative points are
+     deductions that apply when "ok" is false. */
+  function scored(base, list) {
+    var checks = list.map(function (c) { var neg = c[1] < 0; return { ok: c[0], pts: neg ? (c[0] ? 0 : c[1]) : (c[0] ? c[1] : 0), max: neg ? 0 : c[1], text: c[0] ? c[2] : c[3], neg: neg, fix: c[4] || '' }; });
+    return { v: clamp(base + checks.reduce(function (a, c) { return a + c.pts; }, 0)), base: base, checks: checks };
+  }
   function analyze(x) {
-    var flags = [], seen = {}, risk = 0;
-    [['headline', x.headline], ['about', x.about]].forEach(function (pair) {
-      RULES.forEach(function (r) {
-        r.re.lastIndex = 0; var m;
-        while ((m = r.re.exec(pair[1])) && flags.length < 10) {
-          var k = pair[0] + '|' + m[0].toLowerCase(); if (seen[k]) continue; seen[k] = 1;
-          flags.push({ phrase: m[0], where: pair[0] === 'headline' ? 'Headline' : 'About', cat: r.cat, sev: r.sev, why: r.why, alt: r.alt });
-          risk += r.w;
-        }
-      });
-    });
-    var all = x.headline + '\n' + x.about, lowerAbout = x.about.toLowerCase();
-    var creds = (all.match(CRED) || []).map(function (c) { return c.replace('®', ''); }).filter(function (c, i, a) { return a.indexOf(c) === i; });
-    var buzz = (all.match(BUZZ) || []).map(function (b) { return b.toLowerCase(); }).filter(function (c, i, a) { return a.indexOf(c) === i; });
-    var topics = (all.match(TOPICS) || []).map(function (t) { return t.toLowerCase(); }).filter(function (c, i, a) { return a.indexOf(c) === i; });
+    var C1 = MR.check([{ text: x.headline, where: 'Headline' }, { text: x.about, where: 'About' }]), flags = C1.flags;
+    var all = x.headline + '\n' + x.about;
+    var creds = uniq((all.match(CRED) || []).map(function (c) { return c.replace('®', ''); }));
+    var buzz = uniq((all.match(BUZZ) || []).map(function (b) { return b.toLowerCase(); }));
+    var topics = uniq((all.match(TOPICS) || []).map(function (t) { return t.toLowerCase(); }));
     var years = /\b\d{1,2}\+?\s+years\b|\bsince (?:19|20)\d\d\b/i.test(all);
     var firstPerson = (x.about.match(/\b(I|I'm|I've|my|me)\b/g) || []).length;
     var youCount = (x.about.match(/\b(you|your|you're)\b/gi) || []).length, weCount = (x.about.match(/\b(we|our|us)\b/gi) || []).length;
-    var owners = AUD.test(all), ownersInHeadline = AUD.test(x.headline), otherAud = AUD_OTHER.test(all), audHeadline = ownersInHeadline || AUD_OTHER.test(x.headline);
+    var owners = AUD.test(all), otherAud = AUD_OTHER.test(all), audHeadline = AUD.test(x.headline) || AUD_OTHER.test(x.headline);
     var invite = INVITE.test(x.about), role = ROLE.test(x.headline), roleMatch = (x.headline.match(ROLE) || all.match(ROLE) || [''])[0];
-    var superInHeadline = flags.some(function (f) { return f.where === 'Headline'; });
+    var flagHead = flags.some(function (f) { return f.where === 'Headline' && f.r.sev !== 'Verify'; });
+    var credHead = new RegExp(CRED.source).test(x.headline), alen = x.about.length;
 
-    var s = {};
-    s.risk = clamp(risk);
-    s.cred = clamp(40 + (creds.length ? 15 : 0) + (years ? 10 : 0) + (firstPerson >= 2 ? 10 : 0) + (x.about.length >= 300 && x.about.length <= 2600 ? 10 : x.about.length < 200 ? -10 : 0) + (topics.length >= 2 ? 10 : 0) - Math.min(20, buzz.length * 5));
-    s.appeal = clamp(10 + (owners ? 35 : otherAud ? 15 : 0) + Math.min(40, topics.length * 8) + Math.min(15, youCount > weCount ? 15 : youCount * 2));
-    s.headline = clamp(10 + (audHeadline ? 35 : 0) + (role ? 20 : 0) + (x.headline.length >= 40 && x.headline.length <= 180 ? 15 : 0) + (CRED.test(x.headline) ? 10 : 0) + (/[|•·]|\b(?:helping|for|who|that)\b/i.test(x.headline) ? 10 : 0) - (superInHeadline ? 15 : 0));
-    CRED.lastIndex = 0;
-    s.ready = clamp(0.3 * s.cred + 0.3 * s.appeal + 0.25 * s.headline + (invite ? 15 : 0) - 0.2 * s.risk);
-    var overall = clamp((100 - s.risk) * 0.30 + s.cred * 0.20 + s.appeal * 0.20 + s.headline * 0.15 + s.ready * 0.15);
-    var level = s.risk >= 60 ? 'High' : s.risk >= 30 ? 'Moderate' : 'Low';
-
-    var strengths = [], weak = [], recs = [];
-    if (!flags.length) strengths.push('No phrases on our checklist were found, so the wording reads as measured.');
-    if (creds.length) strengths.push('Lists ' + creds.join(', ') + ', a fact a reader can check.');
-    if (owners) strengths.push('Names business owners, so the right reader knows the profile is for them.');
-    else if (otherAud) strengths.push('Names a specific type of client, which helps the right reader self-select.');
-    if (topics.length >= 2) strengths.push('Mentions topics owners care about (' + topics.slice(0, 3).join(', ') + ').');
-    if (firstPerson >= 2) strengths.push('Written in the first person, so it sounds like a person, not a brochure.');
-    if (invite) strengths.push('Ends with a plain invitation to connect.');
-    if (flags.length) weak.push(flags.length + ' phrase' + (flags.length > 1 ? 's' : '') + ' on the checklist need' + (flags.length > 1 ? '' : 's') + ' a look from your compliance team.');
-    if (!audHeadline) weak.push('The headline does not say who you serve.');
-    if (!owners) weak.push('Business owners are not named, so an owner may not see the profile is for them.');
-    if (buzz.length) weak.push('Uses general words (' + buzz.slice(0, 3).join(', ') + ') that most advisor profiles share.');
-    if (!creds.length && !years) weak.push('No checkable facts such as credentials or years in practice.');
-    if (!invite) weak.push('No invitation to connect or reach out.');
-    if (x.about.length < 300) weak.push('The About section is short, so a reader learns little about how you work.');
-    if (flags.length) recs.push({ p: 'High', a: 'Take the flagged phrases to your compliance team', r: 'Each one is quoted below with a plainer way to say it.' });
-    if (!audHeadline) recs.push({ p: 'High', a: 'Name who you serve in the headline', r: 'A reader decides in seconds whether a profile is for them.' });
-    if (!owners) recs.push({ p: 'Medium', a: 'Mention business owners and one or two of their decisions', r: 'For example an exit, succession, owner pay or cash flow, if you really work on these.' });
-    if (buzz.length) recs.push({ p: 'Medium', a: 'Swap general words for one concrete detail', r: 'Say what a first meeting with you looks like, or what you review each year.' });
-    if (!creds.length && !years) recs.push({ p: 'Medium', a: 'Add one checkable fact', r: 'A credential or the year you started in practice.' });
-    if (!invite) recs.push({ p: 'Low', a: 'End with a simple invitation', r: 'For example: "If that sounds useful, feel free to connect."' });
-    if (!recs.length) recs.push({ p: 'Low', a: 'Keep it current', r: 'Re-read the profile after any change in services, credentials or firm.' });
+    var S = {};
+    S.headline = scored(10, [
+      [audHeadline, 35, 'Says who you serve.', 'Does not say who you serve.', 'Name the client you serve in the headline'],
+      [role, 20, 'Says what you do (' + (roleMatch || 'your role') + ').', 'Does not say what you do, such as "financial planner".', 'Say your role in plain words'],
+      [x.headline.length >= 40 && x.headline.length <= 180, 15, 'A useful length (' + x.headline.length + ' characters).', 'It is ' + x.headline.length + ' characters. Aim for 40 to 180, enough to say who and what.', 'Use 40 to 180 characters'],
+      [credHead, 10, 'Shows a credential.', 'No credential in the headline.', 'Add your credential'],
+      [/[|•·]|\b(?:helping|for|who|that)\b/i.test(x.headline), 10, 'Reads as "what I do, for whom".', 'Reads as a title only. Add "for [who]" or a short list after a |.', 'Add "for [who you serve]"'],
+      [!flagHead, -15, 'No flagged words in the headline.', 'Has a flagged phrase in the headline, the first thing every prospect reads.', 'Take the flagged words out of the headline']]);
+    S.cred = scored(40, [
+      [creds.length > 0, 15, 'Lists ' + (creds.join(', ') || 'a credential') + ', a fact a reader can check.', 'No credential a reader can check.', 'Add a credential a reader can check'],
+      [years, 10, 'Says how long you have been in practice.', 'Does not say how long you have been in practice.', 'Add the year you started in practice'],
+      [firstPerson >= 2, 10, 'Written in the first person, so it sounds like a person.', 'Not written in the first person, so it reads like a brochure.', 'Write it as "I", not "the firm"'],
+      alen < 200 ? [false, -10, '', 'Very short (' + alen + ' characters): a reader learns almost nothing about how you work.', 'Say who you help and how a first meeting works']
+        : [alen >= 300 && alen <= 2600, 10, 'A useful length (' + alen.toLocaleString('en-US') + ' characters).', alen < 300 ? 'Short (' + alen + ' characters): a reader learns little about how you work.' : 'Long (' + alen.toLocaleString('en-US') + ' characters): most readers stop early.', alen < 300 ? 'Say who you help and how a first meeting works' : 'Cut the About section to the essentials'],
+      [topics.length >= 2, 10, 'Names specific topics (' + topics.slice(0, 3).join(', ') + ').', 'Names fewer than two specific planning topics.', 'Name two or three things you actually work on'],
+      [!buzz.length, -Math.min(20, buzz.length * 5), 'No general marketing words.', 'Uses general words most profiles share (' + buzz.slice(0, 3).join(', ') + ').', 'Swap general words for one concrete detail']]);
+    S.appeal = scored(10, [
+      [owners || otherAud, owners ? 35 : 15, owners ? 'Names business owners.' : 'Names a specific type of client.', 'Does not name a type of client.', 'Name business owners, if you serve them'],
+      [owners, owners ? 0 : 0, '', otherAud ? 'Business owners are not named, so an owner may not see the profile is for them.' : ''],
+      [topics.length >= 1, Math.min(40, topics.length * 8) || 8, topics.length + ' topic' + (topics.length === 1 ? '' : 's') + ' owners care about (' + (topics.slice(0, 4).join(', ') || 'none') + ').', 'No topics owners care about, such as an exit, succession, owner pay or cash flow.', 'Mention the decisions owners face'],
+      [youCount > weCount, youCount > weCount ? 15 : 0, 'Talks to the reader ("you") more than about the firm ("we").', 'Talks about the firm ("we") more than to the reader ("you").', 'Turn one "we" sentence into a "you" sentence']]);
+    S.appeal.checks = S.appeal.checks.filter(function (c) { return c.text; });
+    S.appeal.v = clamp(10 + (owners ? 35 : otherAud ? 15 : 0) + Math.min(40, topics.length * 8) + Math.min(15, youCount > weCount ? 15 : youCount * 2));
+    S.cred.checks = S.cred.checks.filter(function (c) { return c.text; });
+    var ready = clamp(0.3 * S.cred.v + 0.3 * S.appeal.v + 0.25 * S.headline.v + (invite ? 15 : 0) - 0.2 * (100 - C1.score));
+    S.ready = { v: ready, checks: [
+      { ok: invite, text: invite ? 'Ends with a plain invitation to connect.' : 'No invitation to connect or reach out.', fix: 'End with a simple invitation to connect' },
+      { ok: C1.score > 74, text: C1.score > 74 ? 'Low compliance risk, so it is safe to send prospects to.' : 'Flagged lines lower it: a prospect who opens the profile sees them.', fix: '' },
+      { ok: S.headline.v >= 75 && S.cred.v >= 75 && S.appeal.v >= 75, text: 'Built from the three scores above: 30% credibility, 30% owner appeal, 25% headline.', fix: '' }] };
+    var strength = clamp((S.headline.v + S.cred.v + S.appeal.v + S.ready.v) / 4);
+    var overall = clamp(C1.score * 0.30 + S.cred.v * 0.20 + S.appeal.v * 0.20 + S.headline.v * 0.15 + S.ready.v * 0.15);
 
     /* Rewrite ideas: fill-in-the-blank, built only from what the text already says; anything unknown is a [placeholder]. */
     var cred = creds.length ? ' | ' + creds[0] + (creds[0] === 'CFP' ? '®' : '') : '';
@@ -399,58 +378,85 @@ blockquote.bubble{background:#e7f3ee;border:1px solid #bfe0d3;border-radius:16px
       (creds.length ? 'I hold the ' + creds.join(', ') + (years ? ' and have been in practice since [year]' : '') + '. ' : 'I have been in practice since [year]. ') + 'I am an independent [RIA / investment adviser representative with Firm name].\n\n' +
       'If that sounds useful, feel free to connect or send me a message.';
     var conn = 'Hi [First name], I work with business owners in [city] on planning around their company and their own finances. I saw your work at [Company] and thought it would be good to connect.';
-    var limits = ['Only the headline and About text you pasted were checked, against a fixed list of phrases and rules.',
-      'Nothing was verified: credentials, disclosures elsewhere on your profile, or your firm’s policies.',
-      'A phrase that is not flagged is not cleared. Your compliance team decides what can be published.'];
-    return { flags: flags, s: s, overall: overall, level: level, strengths: strengths.slice(0, 4), weak: weak.slice(0, 4), recs: recs.slice(0, 4), heads: heads, about: about, conn: conn, limits: limits };
+    return { C: C1, flags: flags, S: S, strength: strength, overall: overall, level: C1.level, heads: heads, about: about, conn: conn,
+      /* kept for the CRM record */ s: { risk: 100 - C1.score, cred: S.cred.v, appeal: S.appeal.v, headline: S.headline.v, ready: S.ready.v } };
   }
 
   /* 4. The report. All text is put on the page as text, never as HTML. */
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ph(s) { return esc(s).replace(/\[[^\]]+\]/g, function (m) { return '<mark>' + m + '</mark>'; }); }
-  function ring(score, label) {
-    var c = 2 * Math.PI * 52, off = c * (1 - score / 100);
-    return '<svg viewBox="0 0 120 120" role="img" aria-label="' + label + ': ' + score + ' out of 100"><circle cx="60" cy="60" r="52" fill="none" stroke="#e7f3ee" stroke-width="10"/>' +
-      '<circle cx="60" cy="60" r="52" fill="none" stroke="#0f7a62" stroke-width="10" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="' + c.toFixed(2) + '" stroke-dashoffset="' + off.toFixed(2) + '"/>' +
-      '<text x="60" y="64" text-anchor="middle" class="n">' + score + '</text><text x="60" y="82" text-anchor="middle" class="d">out of 100</text></svg>';
-  }
-  function band(v, lowerBetter) { var good = lowerBetter ? v < 30 : v >= 75, mid = lowerBetter ? v < 60 : v >= 50; return good ? ['ok', lowerBetter ? 'Low' : 'Strong'] : mid ? ['mid', lowerBetter ? 'Moderate' : 'Solid'] : ['bad', lowerBetter ? 'High' : v >= 25 ? 'Limited' : 'Weak']; }
-  function metric(title, v, lowerBetter, help) {
-    var b = band(v, lowerBetter);
-    return '<div class="box"><h3>' + title + '</h3><div class="mrow"><div class="big v-' + b[0] + '">' + v + '</div><span class="tag ' + b[0] + '">' + b[1] + '</span></div><div class="bar"><i class="' + b[0] + '" style="width:' + v + '%"></i></div><div class="sub">' + (lowerBetter ? 'Lower is better. ' : 'Higher is better. ') + help + '</div></div>';
-  }
+  function plural(n, one) { return n + ' ' + one + (n === 1 ? '' : 's'); }
+  function tone(v) { return v >= 75 ? 'ok' : v >= 55 ? 'mid' : 'bad'; }
+  function tag(v) { return v >= 75 ? 'Strong' : v >= 55 ? 'Solid' : 'Needs work'; }
   function cta(id) {
     return '<section class="cta fade" id="' + id + '"><h3>Turn a stronger profile into more qualified conversations.</h3>' +
-      '<p>Advisor Booking builds your ideal-client list, reactivates dormant CRM contacts, and runs LinkedIn and email outreach through your firm’s compliance-approval process. A real person handles every reply and books qualified meetings onto your calendar.</p>' +
+      '<p>Advisor Booking runs LinkedIn and email outreach for independent RIAs, with every message approved by your compliance team before it goes out. A real person handles every reply and books qualified meetings onto your calendar.</p>' +
       '<a class="go" href="/fit-check" data-cta="' + id + '">Get Started</a>' +
       '<p class="commit">In your first 90 days from launch, we commit to at least 15 attended, qualified meetings that match your written criteria. If we’re short, we keep working free until you’ve taken 15 such meetings.</p>' +
-      '<p class="fine">Qualification criteria and terms are confirmed on your intro call.</p></section>';
+      '<p class="fine">That commitment is a service term, not part of this review. Qualification criteria and terms are confirmed on your intro call.</p></section>';
+  }
+  function scoreCard(name, what, sc, note) {
+    return '<div class="box pscore"><div class="psh"><h4>' + esc(name) + '</h4><span class="tag ' + tone(sc.v) + '">' + tag(sc.v) + '</span></div>' +
+      '<div class="mrow"><div class="big v-' + tone(sc.v) + '">' + sc.v + '</div><span class="sub">/ 100</span></div><div class="bar"><i class="' + tone(sc.v) + '" style="width:' + sc.v + '%"></i></div>' +
+      '<p class="sub" style="margin-top:10px">' + esc(what) + '</p><ul class="checks">' + sc.checks.map(function (c) {
+        var k = c.ok ? 'ok' : 'no';
+        return '<li class="' + k + '"><span aria-hidden="true">' + (c.ok ? '✓' : '!') + '</span><span class="sr">' + (c.ok ? 'Pass: ' : 'Fix: ') + '</span><span class="ct">' + esc(c.text) + '</span>' + (c.max || c.pts ? '<span class="cp">' + (c.pts > 0 ? '+' : '') + c.pts + '</span>' : '') + '</li>';
+      }).join('') + '</ul>' + (note ? '<p class="sub">' + esc(note) + '</p>' : '') + '</div>';
   }
   function render(x, r) {
-    var h = '', s = r.s;
-    h += '<div class="rhead fade"><div><h2 id="rh" tabindex="-1">Your LinkedIn Compliance and Credibility Scorecard</h2><p>Based only on the headline and About text you pasted.</p></div><button class="ghost" type="button" id="edit">Review another version</button></div>';
-    h += '<div class="row2 fade"><div class="box"><h3>Overall score</h3><div class="ring">' + ring(r.overall, 'Overall score') + '<div class="sub">A weighted mix of the five scores below. It is not a prediction of who will connect or reply.</div></div></div>' +
-      '<div class="box"><h3>Potential compliance risk</h3><span class="tag big-tag ' + band(s.risk, true)[0] + '">' + r.level + '</span><div class="sub" style="margin-top:10px">' + r.flags.length + ' phrase' + (r.flags.length === 1 ? '' : 's') + ' flagged for review. ' + (r.flags.length ? 'Each is quoted below.' : 'This is not a compliance clearance.') + '</div></div></div>';
-    h += '<div class="metrics fade">' +
-      metric('Compliance risk', s.risk, true, 'How much of our checklist the text matched. Not a legal finding.') +
-      metric('Profile credibility', s.cred, false, 'Checkable facts, plain words and a human voice.') +
-      metric('Business-owner appeal', s.appeal, false, 'Names owners and the decisions they care about.') +
-      metric('Headline strength', s.headline, false, 'Who you serve, what you do, in one line.') +
-      metric('Outreach readiness', s.ready, false, 'How well the profile backs up a connection request. Not a reply rate.') +
-      '<div class="box"><h3>Flagged phrases</h3><div class="mrow"><div class="big" style="color:' + (r.flags.length ? '#b42318' : '#0f7a62') + '">' + r.flags.length + '</div></div><div class="sub">Potential issues for your compliance team to look at.</div></div></div>';
-    h += '<section class="sec fade"><h3>Flagged phrases</h3>';
-    if (!r.flags.length) h += '<div class="box okbox">No phrases on our checklist were found in the text you pasted. This is not a compliance clearance: your compliance team decides what can be published.</div>';
-    else h += '<div class="flags">' + r.flags.map(function (f) { return '<div class="flag"><div class="fh"><q>' + esc(f.phrase) + '</q><span class="tag ' + (f.sev === 'High' ? 'bad' : 'mid') + '">' + f.sev + '</span></div><div class="fm">' + f.where + ' · ' + f.cat + '</div><p>' + esc(f.why) + '</p><p class="try"><b>Try instead:</b> ' + esc(f.alt) + '</p><p class="ask">Ask your compliance team whether this wording, and any disclosure it needs, is right for your firm.</p></div>'; }).join('') + '</div>';
-    h += '</section>';
-    h += '<section class="sec fade three"><div class="box col"><h4>Strengths</h4><ul class="lst ok">' + (r.strengths.length ? r.strengths : ['A complete headline and About section to work from.']).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>' +
-      '<div class="box col"><h4>Weaknesses</h4><ul class="lst bad">' + (r.weak.length ? r.weak : ['Nothing major on our checklist.']).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>' +
-      '<div class="box col"><h4>Recommendations</h4><ul class="lst rec">' + r.recs.map(function (t) { return '<li><span class="tag ' + (t.p === 'High' ? 'bad' : t.p === 'Medium' ? 'mid' : 'ok') + '">' + t.p + '</span> <b>' + esc(t.a) + '.</b> ' + esc(t.r) + '</li>'; }).join('') + '</ul></div></section>';
+    var C1 = r.C, S = r.S, ctone = C1.level === 'High' ? 'bad' : C1.level === 'Moderate' ? 'mid' : 'ok';
+    var line = C1.level === 'High' ? 'Your profile has ' + plural(C1.high, 'line') + ' a compliance team would usually ask you to take down.'
+      : C1.level === 'Moderate' ? 'Close. ' + plural(C1.rev, 'line') + ' in your profile need' + (C1.rev === 1 ? 's' : '') + ' a compliance look before you send prospects to it.'
+      : r.strength >= 75 ? 'Your profile is low risk and ready to back up your outreach.'
+      : 'Low compliance risk. The gap is clarity: an owner can’t yet tell in a few seconds why to connect with you.';
+    var fixes = [], bySent = {};
+    C1.order.filter(function (f) { return f.r.sev !== 'Verify'; }).forEach(function (f) {
+      var k = f.where + f.sent.a; if (bySent[k]) return;
+      bySent[k] = 1; fixes.push({ t: (f.r.sev === 'High' ? 'Remove the ' : 'Rework the ') + f.r.short + ': "' + f.phrase + '"', d: 'In your ' + f.where.toLowerCase() + '. ' + MR.SEV[f.r.sev].means + '. See flag ' + f.n + '.' });
+    });
+    var miss = [];
+    ['headline', 'appeal', 'cred'].forEach(function (k) { S[k].checks.forEach(function (c) { if (!c.ok && c.fix) miss.push({ c: c, w: Math.abs(c.max || c.pts) || 5, k: k }); }); });
+    miss.sort(function (p, q) { return q.w - p.w; });
+    miss.forEach(function (m) { fixes.push({ t: m.c.fix, d: m.c.text }); });
+    if (!S.ready.checks[0].ok) fixes.push({ t: 'End with a simple invitation to connect', d: 'For example: "If that sounds useful, feel free to connect."' });
+    fixes = fixes.slice(0, 3);
+    var h = '<div class="rhead fade"><div><h2 id="rh" tabindex="-1">Your LinkedIn profile review</h2><p>Headline and About section · checked against SEC Rule 206(4)-1 and what business owners look for</p></div><button class="ghost" type="button" id="edit">Review another version</button></div>';
+    h += LM.summary({ tone: C1.level === 'Low' && r.strength < 75 ? 'mid' : ctone, line: line,
+      sub: 'Your profile is the page a prospect opens after every connection request or email. It has to pass compliance and give a business owner a reason to say yes. We checked the text you pasted against ' + MR.RULES.length + ' compliance rules and four profile scores.',
+      scores: [
+        { label: 'Compliance score', value: C1.score, tone: ctone, tag: C1.level + ' risk', what: C1.flags.length ? plural(C1.flags.length, 'line') + ' flagged: ' + [C1.high ? C1.high + ' high' : '', C1.rev ? C1.rev + ' to review' : '', C1.flags.length - C1.high - C1.rev ? (C1.flags.length - C1.high - C1.rev) + ' to verify' : ''].filter(Boolean).join(', ') + '.' : 'Nothing matched the rule book.', scale: 'Higher is safer. 75 to 100 low risk · 41 to 74 moderate · 0 to 40 high.' },
+        { label: 'Profile strength', value: r.strength, tone: tone(r.strength), tag: tag(r.strength), what: 'The average of four scores: headline ' + S.headline.v + ', credibility ' + S.cred.v + ', business-owner appeal ' + S.appeal.v + ', outreach readiness ' + S.ready.v + '.', scale: 'Higher is better. 75+ strong · 55 to 74 solid · under 55 needs work.' }],
+      fixes: fixes.length ? fixes : null, fixesTitle: C1.level === 'Low' && r.strength >= 75 ? 'Small improvements' : 'Do these first',
+      toc: [
+        { id: 'l1', t: 'Your profile, marked up', d: 'Every flagged word, highlighted where it sits.' },
+        { id: 'l2', t: 'Compliance flags' + (C1.flags.length ? ' (' + C1.flags.length + ')' : ''), d: 'Why each line was flagged and a safer way to say it.' },
+        { id: 'l3', t: 'Your four profile scores', d: 'Each check behind each score, with the points it earned.' },
+        { id: 'l4', t: 'Rewrite ideas', d: '3 headlines, an About section and a connection note to adapt.' }] });
+    h += LM.sec('l1', 1, 'Your profile, marked up', 'Highlighted words are what triggered a flag. The small number matches the flag in section 2.') + MR.LEGEND +
+      '<div class="box"><p class="subj">Headline</p><div class="msgview">' + MR.marked(x.headline, r.flags, 'Headline') + '</div><p class="subj" style="margin-top:16px">About</p><div class="msgview">' + MR.marked(x.about, r.flags, 'About') + '</div></div></section>';
+    h += LM.sec('l2', 2, 'Compliance flags', 'A LinkedIn profile you use for business is usually treated as an advertisement under the Marketing Rule. Each flag says why a compliance team would ask about it and gives a safer way to say it. <b>A flag is a question to settle with your compliance team, not a finding that a rule was broken.</b>') +
+      (r.flags.length ? MR.cards(C1.order, true) : '<div class="box okbox">Nothing in the text you pasted matched the rule book. That is a good sign, not a clearance: your compliance team decides what can be published.</div>') + '</section>';
+    h += LM.sec('l3', 3, 'Your four profile scores', 'What a business owner sees in the few seconds they spend on your profile. Each score lists the checks behind it and the points each one added or took away.') +
+      '<div class="pgrid">' +
+      scoreCard('Headline', 'The line under your name: who you serve and what you do. Starts at 10 points.', S.headline) +
+      scoreCard('Credibility', 'Facts a reader can check, in a human voice. Starts at 40 points.', S.cred) +
+      scoreCard('Business-owner appeal', 'Whether an owner sees their own situation in it. Starts at 10 points.', S.appeal) +
+      scoreCard('Outreach readiness', 'How well the profile backs up a connection request: 30% credibility, 30% owner appeal, 25% headline, plus 15 points for an invitation to connect, minus a fifth of the compliance risk.', { v: S.ready.v, checks: S.ready.checks.slice(0, 2) }) +
+      '</div></section>';
     h += cta('cta1');
-    h += '<section class="sec fade"><h3>Rewrite ideas</h3><p class="intro">Fill-in-the-blank drafts. Replace every <mark>[highlighted]</mark> part with your own facts, keep only what is true for you, and have your compliance team review before you publish.</p>' +
+    h += LM.sec('l4', 4, 'Rewrite ideas', 'Fill-in-the-blank drafts that follow the rule book. Replace every <mark>[highlighted]</mark> part with your own facts, keep only what is true for you, and have your compliance team review before you publish.') +
       '<div class="angles">' + r.heads.map(function (t, k) { return '<div class="box ang"><div class="ch">Headline option ' + (k + 1) + '</div><blockquote id="hl' + k + '" class="plain">' + ph(t) + '</blockquote><div class="rv">' + t.length + ' / 220 characters</div><button class="ghost" type="button" data-copy="hl' + k + '">Copy</button></div>'; }).join('') + '</div>' +
       '<div class="box ang" style="margin-top:16px"><div class="ch">About section</div><blockquote id="ab0" class="plain pre">' + ph(r.about) + '</blockquote><button class="ghost" type="button" data-copy="ab0">Copy</button></div>' +
-      '<div class="box ang bubble-box" style="margin-top:16px"><div class="ch">Connection message</div><blockquote id="cm0" class="bubble">' + ph(r.conn) + '</blockquote><div class="rv">' + r.conn.length + ' / 280 characters</div><button class="ghost" type="button" data-copy="cm0">Copy</button></div></section>';
-    h += '<section class="sec fade"><details class="asm"><summary>What this review can and cannot tell you</summary><ul>' + r.limits.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '<li>Scores come from fixed rules (for example: is an audience named in the headline, are credentials listed), not from AI.</li></ul></details></section>';
+      '<div class="box ang bubble-box" style="margin-top:16px"><div class="ch">Connection note</div><blockquote id="cm0" class="bubble">' + ph(r.conn) + '</blockquote><div class="rv">' + r.conn.length + ' / 300 characters</div><button class="ghost" type="button" data-copy="cm0">Copy</button></div></section>';
+    h += LM.next('What to do next', 'Three steps from this review to a profile that backs up your outreach.', [
+      { t: 'Make the fixes at the top of this review', d: 'Start with any flagged lines, then the headline. Paste the new version here to check it again.' },
+      { t: 'Send the new wording to your compliance team', d: 'Most firms review LinkedIn profiles like any other advertisement. They make the final call.' },
+      { t: 'Then start reaching out', d: 'A clear, compliant profile is what a prospect checks before accepting a connection or replying to an email.' }]);
+    h += '<section class="sec fade"><details class="asm"><summary>How the scores work and what this review cannot tell you</summary><ul>' +
+      '<li><b>Compliance score.</b> The same rule book as our Message Compliance Check. Starts at 100: the first High issue takes off 45, each other kind of High issue 25; the first Review issue 18, each other kind 10; Verify items 3. Any High line caps it at 40, any Review line at 74.</li>' +
+      '<li><b>Profile strength.</b> The average of the four scores in section 3. Each is a fixed list of checks, shown with its points. No AI is used.</li>' +
+      '<li>Only the headline and About text you pasted were checked. Nothing was verified: credentials, disclosures elsewhere on your profile, or your firm’s policies.</li>' +
+      '<li>A phrase that is not flagged is not cleared. Your compliance team decides what can be published.</li></ul></details></section>';
     h += cta('cta2');
     h += '<p class="disc">Automated educational review, not legal advice or a compliance certification. Your compliance team should review wording, substantiation, disclosures and applicability before anything is published.</p>';
     return h;

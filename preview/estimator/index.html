@@ -27,6 +27,7 @@
 <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/geist.css">
 <link rel="stylesheet" href="/assets/kit.css">
+<link rel="stylesheet" href="/assets/lm.css">
 <script>
 /* No font flicker, as on the paid pages: the first paint waits until Geist and Geist Mono are ready (300 ms at most). */
 (function (w, d) {
@@ -38,6 +39,7 @@
 })(window, document);
 </script>
 <script src="/assets/config.js"></script>
+<script src="/assets/lm.js"></script>
 <script src="/assets/gads.js" async></script>
 <script src="/assets/leadsy.js" async></script>
 <style>
@@ -155,6 +157,16 @@ footer.ft{text-align:center;font-size:12.5px;color:var(--muted);padding:30px 0 4
 [hidden]{display:none!important}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ol.fun{list-style:none;margin:0;padding:0}
+ol.fun li{display:flex;gap:16px;align-items:center;padding:11px 12px;border-bottom:1px solid var(--line)}
+ol.fun li:last-child{border-bottom:0}
+ol.fun li.hl{background:var(--g-soft);border-radius:10px}
+ol.fun .fn{flex:none;min-width:96px;text-align:right;font-size:22px;font-weight:800;color:var(--g);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+ol.fun .ft b{display:block;font-size:15px}ol.fun .ft span{font-size:13.5px;color:var(--muted)}
+mark{background:#fef3c7;color:inherit;border-radius:4px;padding:0 2px}
+blockquote.plain{font-style:normal}blockquote.pre{white-space:pre-wrap}
+.ticks{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;padding:0;margin:20px 0 0;font-size:14.5px;color:var(--text)}
+.ticks li::before{content:"\2713";color:var(--g);font-weight:700;margin-right:7px}
 </style>
 </head>
 <body>
@@ -166,7 +178,8 @@ footer.ft{text-align:center;font-size:12.5px;color:var(--muted);padding:30px 0 4
 <section class="hero">
   <span class="chip">Free for independent RIAs · About 60 seconds</span>
   <h1>The Revenue Sitting <span>Dormant in Your CRM</span></h1>
-  <p class="lede">Enter four numbers from your CRM. See how many old contacts may be worth a second look, the meetings, assets and fee revenue they could represent, and a practical plan to reach out.</p>
+  <p class="lede">Enter four numbers from your CRM. See how many old contacts are worth a second look, what they could mean in meetings and fees, who to contact first and what to say.</p>
+  <ul class="ticks"><li>No CRM access or upload</li><li>The math, step by step</li><li>3 compliant messages to adapt</li></ul>
 </section>
 
 <form class="est card" id="f" novalidate method="dialog" onsubmit="return false">
@@ -285,6 +298,7 @@ footer.ft{text-align:center;font-size:12.5px;color:var(--muted);padding:30px 0 4
   function compact(v) { if (v >= 1e9) return '$' + (v / 1e9).toFixed(1) + 'B'; if (v >= 1e6) return '$' + (v / 1e6).toFixed(1) + 'M'; if (v >= 1e3) return '$' + Math.round(v / 1e3) + 'K'; return money(v); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function pct(v) { return Math.round(v * 100) + '%'; }
+  function ph(t) { return esc(t).replace(/\[[^\]]+\]/g, function (x) { return '<mark>' + x + '</mark>'; }); }
 
   /* 5. The written plan: fixed text (the spec's own fallback content), not AI. */
   var SEGMENTS = [
@@ -294,28 +308,11 @@ footer.ft{text-align:center;font-size:12.5px;color:var(--muted);padding:30px 0 4
     { label: 'Former clients', elig: 'Households that left. Renewed contact may not be appropriate for every one.', step: 'Ask your compliance team what kind of check-in is allowed before anyone reaches out.' }
   ];
   var ANGLES = [
-    { ch: 'Email', title: 'Past prospect check-in', msg: 'Hi [First name], we previously connected about financial planning. If reviewing your priorities would be useful, would you be open to a brief conversation? If not, no problem, and let me know if you prefer not to hear from us.' },
-    { ch: 'LinkedIn', title: 'Professional reconnection', msg: 'Hi [First name], I’m reconnecting with professionals in [area]. If it would be useful, I’d welcome a short conversation about the types of clients we each serve.' },
-    { ch: 'Phone', title: 'Planning-priority update', msg: 'Hi [First name], this is [Name] from [Firm]. Is now an appropriate time? I’m checking whether a conversation about your current planning priorities would be useful. There’s no obligation.' }
+    { ch: 'Email', who: 'Past prospects', title: 'Past prospect check-in', msg: 'Hi [First name],\n\nWe talked about [topic] back in [month or year]. A lot can change in that time, so I wanted to check in.\n\nIf reviewing your plans would be useful, would you be open to a short conversation in the next few weeks?\n\nIf not, no problem. Just reply and I won’t follow up again.\n\n[Your name], [Firm name]\n[Physical mailing address]' },
+    { ch: 'Email', who: 'Lost leads', title: 'Lost lead follow-up', msg: 'Hi [First name],\n\nYou reached out to us about [topic] in [month or year], and I don’t think we ever found a time to talk.\n\nIf it is still on your mind, would a short call be useful? If the timing is wrong, just reply and I’ll leave it there.\n\n[Your name], [Firm name]\n[Physical mailing address]' },
+    { ch: 'LinkedIn', who: 'Centers of influence', title: 'Professional reconnection', msg: 'Hi [First name], it has been a while since we last spoke. I’m reconnecting with CPAs and attorneys in [area] who work with [type of client]. Would you be open to a short catch-up to compare the clients we each serve?' }
   ];
-  var REVIEW = 'Use only when the relationship, channel permissions and your firm’s approval allow it. Replace the placeholders and honor opt-outs.';
-  function strengths(i, m) {
-    var s = [];
-    s.push(n(i.contacts) + ' contacts is a list you already own, so there is no new data to buy before you start.');
-    if (m.dormant > 0) s.push('About ' + n(m.dormant) + ' dormant contacts gives you room to start small and only reach out to the best fits.');
-    else s.push('No dormant contacts entered: your CRM looks active, so the focus is keeping it clean.');
-    s.push('At ' + compact(i.avgAum) + ' per household and a ' + i.feeRate.toFixed(2) + '% fee, each new household is worth about ' + money(i.avgAum * i.feeRate / 100) + ' a year in gross fees.');
-    return s;
-  }
-
-  /* 6. The report. */
-  function ring(score) {
-    var c = 2 * Math.PI * 52, off = c * (1 - score / 100);
-    return '<svg viewBox="0 0 120 120" role="img" aria-label="Dormant opportunity score: ' + score + ' out of 100">' +
-      '<circle cx="60" cy="60" r="52" fill="none" stroke="#e7f3ee" stroke-width="10"/>' +
-      '<circle cx="60" cy="60" r="52" fill="none" stroke="#0f7a62" stroke-width="10" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="' + c.toFixed(2) + '" stroke-dashoffset="' + off.toFixed(2) + '"/>' +
-      '<text x="60" y="64" text-anchor="middle" class="n">' + score + '</text><text x="60" y="82" text-anchor="middle" class="d">out of 100</text></svg>';
-  }
+  var REVIEW = 'Use only when the relationship, your contact permissions and your compliance team allow it. Honor every opt-out.';
   function cta(id) {
     return '<section class="cta fade" id="' + id + '"><h3>Turn dormant contacts into real conversations.</h3>' +
       '<p>Advisor Booking builds your ideal-client list, cleans and reactivates CRM contacts, and runs outreach through your firm’s compliance-approval process. A real person handles every reply and books qualified meetings.</p>' +
@@ -324,36 +321,55 @@ footer.ft{text-align:center;font-size:12.5px;color:var(--muted);padding:30px 0 4
       '<p class="fine">That commitment is separate from this estimate, and not every meeting will come from dormant CRM contacts. Qualification criteria and terms are confirmed on your intro call.</p></section>';
   }
   function render(i) {
-    var m = calculate(i), b = m.base, lo = m.sc[0], hi = m.sc[2], zero = m.dormant === 0;
-    var h = '';
-    h += '<div class="rhead fade"><div><h2 id="rh" tabindex="-1">The Revenue Sitting Dormant in Your CRM</h2><p>Your illustrative CRM reactivation opportunity.</p></div><button class="ghost" type="button" id="edit">Edit inputs</button></div>';
-    h += '<div class="row3 fade">' +
-      '<div class="box"><h3>Dormant opportunity score</h3><div class="ring">' + ring(m.score) + '<div class="sub">A relative measure of how much contact opportunity this models. Not a chance of success.</div></div></div>' +
-      '<div class="box"><h3>Growth potential</h3><div class="badge">' + m.growth + '</div><div class="sub">Based on modeled contact volume only. It does not judge your firm, your capacity or your outreach permissions.</div></div>' +
-      '<div class="box"><h3>Fee revenue per new household</h3><div class="big">' + money(i.avgAum * i.feeRate / 100) + '</div><div class="sub">' + compact(i.avgAum) + ' at ' + i.feeRate.toFixed(2) + '% a year, gross, before any costs.</div></div></div>';
-    h += '<div class="metrics fade">' +
-      '<div class="box"><h3>Dormant contacts worth reviewing</h3><div class="big">' + n(m.worth) + '</div><div class="sub">Of ' + n(m.dormant) + ' dormant. Assumes 10% merit a second look.</div></div>' +
-      '<div class="box"><h3>Modeled reactivation meetings</h3><div class="big">' + n(b.meetings) + '</div><div class="sub">Base case. Range ' + n(lo.meetings) + ' to ' + n(hi.meetings) + '.</div></div>' +
-      '<div class="box"><h3>Modeled new-client AUM</h3><div class="big">' + compact(b.aum) + '</div><div class="sub">Base case. Range ' + compact(lo.aum) + ' to ' + compact(hi.aum) + '.</div></div>' +
-      '<div class="box"><h3>Modeled annual fee revenue</h3><div class="big">' + money(b.revenue) + '</div><div class="sub">Annualized gross advisory fees, not profit.</div></div>' +
-      '<div class="box"><h3>Suggested starting segment</h3><div class="big" style="font-size:24px">Past prospects</div><div class="sub"><span class="badge sm">Suggested · check in your CRM</span><br>They already know you, so the context is most recent. Your CRM has to confirm it.</div></div>' +
-      '<div class="box"><h3>Quick-win batch to review first</h3><div class="big">' + n(m.quick) + '</div><div class="sub">A suggested first batch to review, not verified contacts. Start with people last contacted 12 to 24 months ago.</div></div></div>';
-    if (zero) h += '<p class="sub fade" style="margin-top:14px">With no inactive contacts, no dormant opportunity is modeled. Keeping your CRM clean and current is the better next step.</p>';
+    var m = calculate(i), b = m.base, lo = m.sc[0], hi = m.sc[2], zero = m.worth === 0, perHH = i.avgAum * i.feeRate / 100;
+    var h = '<div class="rhead fade"><div><h2 id="rh" tabindex="-1">Your dormant CRM report</h2><p>Your inputs: ' + n(i.contacts) + ' contacts · ' + i.pctInactive + '% inactive · ' + compact(i.avgAum) + ' per new household · ' + i.feeRate.toFixed(2) + '% fee</p></div><button class="ghost" type="button" id="edit">Edit inputs</button></div>';
+    h += LM.summary({ tone: zero ? 'mid' : 'ok',
+      line: zero ? 'Your CRM looks active: with these numbers there are no dormant contacts to reactivate.'
+        : 'About ' + n(m.worth) + ' of your ' + n(i.contacts) + ' contacts are worth a second look. In the base case, that is about ' + n(b.meetings) + ' meetings.',
+      sub: zero ? 'Keeping the list clean and current is the better next step. Try a higher inactive share if you think some contacts have gone quiet.'
+        : 'Your CRM has about ' + n(m.dormant) + ' contacts with no meaningful contact in 12 months. If 10% of them merit another look and a quarter of those agree to talk, you get ' + n(b.meetings) + ' meetings. Every number below is an illustration built from your four inputs, not a forecast.',
+      scores: zero ? null : [
+        { label: 'Worth a second look', value: m.worth, shown: n(m.worth), suffix: 'contacts', bar: false, what: 'Of ' + n(m.dormant) + ' dormant contacts. Assumes 10% merit another look.' },
+        { label: 'Modeled meetings', value: b.meetings, shown: n(b.meetings), suffix: 'base case', bar: false, what: 'Range ' + n(lo.meetings) + ' to ' + n(hi.meetings) + ' across the three scenarios in section 2.' },
+        { label: 'Modeled annual fees', value: b.revenue, shown: compact(b.revenue), suffix: 'gross', bar: false, what: 'From about ' + b.clients.toFixed(1) + ' new households at ' + money(perHH) + ' a year each. Range ' + compact(lo.revenue) + ' to ' + compact(hi.revenue) + '.' }],
+      fixesTitle: 'Where to start',
+      fixes: zero ? null : [
+        { t: 'Pull your first batch of about ' + n(m.quick) + ' contacts', d: 'Past prospects last contacted 12 to 24 months ago. Review each one for fit and contact permission.' },
+        { t: 'Get one message approved', d: 'Start from the past-prospect email in section 4 and send it to your compliance team first.' },
+        { t: 'Send to that batch, then answer every reply within a day', d: 'Fast, personal replies are what turn interest into booked meetings.' }],
+      toc: [
+        { id: 'e1', t: 'The math, step by step', d: 'From your contact count to modeled meetings and fees.' },
+        { id: 'e2', t: 'Three scenarios', d: 'The same list with lower and higher response rates.' },
+        { id: 'e3', t: 'Who to contact first', d: 'Four groups in your CRM, in the order to try them.' },
+        { id: 'e4', t: 'Three messages to adapt', d: 'Email and LinkedIn examples written to stay compliant.' }] });
+    var steps = [
+      ['Contacts in your CRM', n(i.contacts), 'Your input', 100],
+      ['Dormant: no contact in 12 months', n(m.dormant), i.pctInactive + '% of contacts (your input)', i.pctInactive],
+      ['Worth a second look', n(m.worth), '10% of dormant (assumption)', null],
+      ['Meetings, base case', n(b.meetings), '25% of the contacts worth a second look agree to meet (assumption)', null],
+      ['New households, base case', b.clients.toFixed(1), '20% of meetings become clients (assumption)', null],
+      ['New assets, base case', compact(b.aum), 'Households × ' + compact(i.avgAum) + ' (your input)', null],
+      ['Annual gross fees, base case', money(b.revenue), 'Assets × ' + i.feeRate.toFixed(2) + '% (your input)', null]];
+    h += LM.sec('e1', 1, 'The math, step by step', 'Each line comes from the one above it. Rates marked <b>assumption</b> are this tool’s, not industry benchmarks or Advisor Booking results. Change your inputs to see how the numbers move.') +
+      '<div class="box"><ol class="fun">' + steps.map(function (s, k) { return '<li' + (k === 3 ? ' class="hl"' : '') + '><span class="fn">' + s[1] + '</span><span class="ft"><b>' + s[0] + '</b><span>' + esc(s[2]) + '</span></span></li>'; }).join('') + '</ol></div></section>';
     h += cta('cta1');
-    h += '<section class="sec fade"><h3>Three scenarios</h3><p class="intro">The same list under three sets of assumptions. Expected households are averages, so they can be fractions.</p><div class="scwrap"><table class="sc"><thead><tr><th>Scenario</th><th>Meeting rate</th><th>Meetings</th><th>New households</th><th>AUM</th><th>Annual gross fees</th></tr></thead><tbody>' +
-      m.sc.map(function (s) { return '<tr' + (s.key === 'Base' ? ' class="base"' : '') + '><td>' + s.key + '</td><td>' + pct(s.meetingRate) + '</td><td>' + n(s.meetings) + '</td><td>' + s.clients.toFixed(1) + '</td><td>' + compact(s.aum) + '</td><td>' + money(s.revenue) + '</td></tr>'; }).join('') +
+    h += LM.sec('e2', 2, 'Three scenarios', 'The same ' + n(m.worth) + ' contacts with lower and higher response rates. Expected households are averages, so they can be fractions. The base case is the one used above.') +
+      '<div class="scwrap"><table class="sc"><thead><tr><th>Scenario</th><th>Agree to meet</th><th>Meetings</th><th>Become clients</th><th>New households</th><th>New assets</th><th>Annual gross fees</th></tr></thead><tbody>' +
+      m.sc.map(function (s) { return '<tr' + (s.key === 'Base' ? ' class="base"' : '') + '><td>' + s.key + '</td><td>' + pct(s.meetingRate) + '</td><td>' + n(s.meetings) + '</td><td>' + pct(s.clientRate) + '</td><td>' + s.clients.toFixed(1) + '</td><td>' + compact(s.aum) + '</td><td>' + money(s.revenue) + '</td></tr>'; }).join('') +
       '</tbody></table></div></section>';
-    h += '<section class="sec fade"><h3>Segmentation plan</h3><p class="intro">A starting order to test, not a verified ranking: your CRM decides. No counts are shown because only your CRM knows them.</p><div class="segs">' +
-      SEGMENTS.map(function (s, k) { return '<div class="box seg' + (k === 0 ? ' top' : '') + '"><div class="pr"><h4>' + s.label + '</h4><span class="badge sm">' + (k === 0 ? 'Start here' : 'Priority ' + (k + 1)) + '</span></div><p><b>Who:</b> ' + s.elig + '</p><p><b>First step:</b> ' + s.step + '</p></div>'; }).join('') + '</div></section>';
-    h += '<section class="sec fade"><h3>Three message angles</h3><p class="intro">Examples to adapt, not approved copy. Your compliance team reviews them before anything is sent.</p><div class="angles">' +
-      ANGLES.map(function (a, k) { return '<div class="box ang"><div class="ch">' + a.ch + '</div><h4>' + a.title + '</h4><blockquote id="ang' + k + '">' + esc(a.msg) + '</blockquote><div class="rv">' + REVIEW + '</div><button class="ghost" type="button" data-copy="ang' + k + '">Copy</button></div>'; }).join('') + '</div></section>';
-    h += '<section class="sec fade"><h3>What you have going for you</h3><ul class="str">' + strengths(i, m).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></section>';
+    h += LM.sec('e3', 3, 'Who to contact first', 'Four groups most CRMs hold, in the order to try them. No counts are shown because only your CRM knows them.') + '<div class="segs">' +
+      SEGMENTS.map(function (s, k) { return '<div class="box seg' + (k === 0 ? ' top' : '') + '"><div class="pr"><h4>' + s.label + '</h4><span class="badge sm">' + (k === 0 ? 'Start here' : 'Then ' + (k + 1)) + '</span></div><p><b>Who:</b> ' + s.elig + '</p><p><b>First step:</b> ' + s.step + '</p></div>'; }).join('') + '</div></section>';
+    h += LM.sec('e4', 4, 'Three messages to adapt', 'Short, plain and low-pressure: no results, no promises, one easy question, and a way to opt out. Replace every <mark>[highlighted]</mark> part, then send them to your compliance team before use.') + '<div class="angles">' +
+      ANGLES.map(function (a, k) { return '<div class="box ang"><div class="ch">' + a.ch + ' · ' + a.who + '</div><h4>' + a.title + '</h4><blockquote id="ang' + k + '" class="plain pre">' + ph(a.msg) + '</blockquote><div class="rv">' + REVIEW + '</div><button class="ghost" type="button" data-copy="ang' + k + '">Copy</button></div>'; }).join('') + '</div></section>';
+    h += LM.next('What to do next', 'Three steps to find out what your own list holds.', [
+      { t: 'Export contacts with no activity in 12 months', d: 'Most CRMs can filter by last activity date. That is your dormant list.' },
+      { t: 'Mark the past prospects and lost leads', d: 'They know your name already, so they are the most likely to reply.' },
+      { t: 'Send one approved message to a first batch of ' + (m.quick ? 'about ' + n(m.quick) : '25 to 50'), d: 'Read every reply, then decide whether to work through the rest.' }]);
     h += '<section class="sec fade"><details class="asm"><summary>How these numbers are worked out</summary><ul>' +
       '<li>Dormant contacts = total contacts × % inactive = ' + n(i.contacts) + ' × ' + i.pctInactive + '% = ' + n(m.dormant) + '.</li>' +
-      '<li>Worth reviewing = 10% of dormant = ' + n(m.worth) + '. Quick-win batch = 25% of those = ' + n(m.quick) + '.</li>' +
-      '<li>Meetings = worth reviewing × meeting rate (15%, 25%, 35%). New households = meetings × close rate (15%, 20%, 25%).</li>' +
-      '<li>AUM = new households × ' + money(i.avgAum) + '. Annual fees = AUM × ' + i.feeRate.toFixed(2) + '%.</li>' +
-      '<li>Score = how close the reviewable list is to 500 contacts, on a log scale. Growth potential: High at 75+, Moderate at 40+, else Limited.</li>' +
+      '<li>Worth a second look = 10% of dormant = ' + n(m.worth) + '. First batch = 25% of those = ' + n(m.quick) + '.</li>' +
+      '<li>Meetings = worth a second look × meeting rate (15%, 25%, 35%). New households = meetings × close rate (15%, 20%, 25%).</li>' +
+      '<li>New assets = new households × ' + money(i.avgAum) + '. Annual fees = new assets × ' + i.feeRate.toFixed(2) + '%, gross, before any costs.</li>' +
       '<li>These rates are this tool’s assumptions, not industry benchmarks or Advisor Booking results.</li></ul></details></section>';
     h += cta('cta2');
     h += '<p class="disc">These are illustrative scenarios based on your inputs and the stated assumptions, not forecasts or guarantees. Actual results depend on contact quality, permissions, fit, implementation, conversion and the assets that transfer. Annual revenue is gross advisory-fee revenue, not profit. Example messages need your firm’s compliance review before use.</p>';
