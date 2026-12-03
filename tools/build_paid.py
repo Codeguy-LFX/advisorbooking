@@ -23,7 +23,7 @@ BRAND = ('<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x=
 ARROW = '<span class="k-btn__chip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>'
 
 COMMON = {
-    'brand_svg': BRAND, 'arrow': ARROW,
+    'brand_svg': BRAND, 'arrow': ARROW, 'tel_top': '', 'tel_bar': '',
     'sub': 'We work your dormant CRM first, then reach new people by email and LinkedIn. At least 15 attended, qualified meetings in your first <span class="p-nb">90 days</span> from launch, or we keep working at our cost.',
     # what V5 leaves out (the owner's call); every other page keeps them
     'facts_note': '    <p class="p-facts__note">The first two are our team’s past work, not RIA work. The third is our commitment to you.</p>',
@@ -160,6 +160,9 @@ PAGES = {
         'map': {'hero_action': 'action-email', 'hero_stage': 'stage-demo', 'pd': 'pd-home', 'pd-note': 'pd-note-home'},
         'vars': {
             'commit_label': 'Our guarantee', 'who_home': 'For independent RIAs with $50M+ AUM', 'h1_who': 'independent RIAs’',
+            # the phone number in the header: beside the brand on the first screen, and in the floating bar on wider screens
+            'tel_top': '<a class="p-tel" href="tel:+19542314847" aria-label="Call 954-231-4847"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 3.5h2.5l1.4 4-1.9 1.5a11.5 11.5 0 0 0 6.4 6.4l1.5-1.9 4 1.4v2.5a2.6 2.6 0 0 1-2.8 2.6C10.6 19.4 4.6 13.4 4 6.3A2.6 2.6 0 0 1 6.6 3.5z"/></svg><span>954-231-4847</span></a>',
+            'tel_bar': '<a class="p-tel p-tel--bar" href="tel:+19542314847" aria-label="Call 954-231-4847"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 3.5h2.5l1.4 4-1.9 1.5a11.5 11.5 0 0 0 6.4 6.4l1.5-1.9 4 1.4v2.5a2.6 2.6 0 0 1-2.8 2.6C10.6 19.4 4.6 13.4 4 6.3A2.6 2.6 0 0 1 6.6 3.5z"/></svg><span>954-231-4847</span></a>',
             'how_meet': 'attended, qualified meetings', 'how_pill': 'Attended, qualified meetings booked',
             'hero_mode': 'demo', 'facts_note': '', 'founder_new': '', 'founder_receipt': '',
             'cond1': 'Agree on your ideal client and the messages before we start',
