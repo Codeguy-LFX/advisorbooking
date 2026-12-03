@@ -24,7 +24,7 @@ ARROW = '<span class="k-btn__chip"><svg viewBox="0 0 24 24" aria-hidden="true" f
 
 COMMON = {
     'brand_svg': BRAND, 'arrow': ARROW, 'tel_top': '', 'tel_bar': '',
-    'sub': 'We work your dormant CRM first, then reach new people by email and LinkedIn. At least 15 attended, qualified meetings in your first <span class="p-nb">90 days</span> from launch, or we keep working at our cost.',
+    'sub': 'We run outbound email from our own infrastructure to prospects who match your ideal client. At least 15 attended, qualified meetings in your first <span class="p-nb">90 days</span> from launch, or we keep working at our cost.',
     # what V5 leaves out (the owner's call); every other page keeps them
     'facts_note': '    <p class="p-facts__note">The first two are our team’s past work, not RIA work. The third is our commitment to you.</p>',
     'founder_new': '        <p>Advisor Booking is new to RIAs. We have no RIA clients or case studies yet. That is why the commitment is written into your agreement.</p>',
@@ -46,7 +46,7 @@ COMMON = {
     'lt4': 'What to say when they reply',
     'lt6': 'A tracker and a compliance checklist',
     'close_f': 'At least 15 attended, qualified meetings in your first 90 days from launch, or we keep working at our cost.',
-    'description': 'For independent RIAs with $50M to $250M+ AUM. At least 15 attended, qualified meetings in your first 90 days from launch, or we keep working at our cost. We start with the past prospects already in your CRM.',
+    'description': 'For independent RIAs with $50M to $250M+ AUM. At least 15 attended, qualified meetings in your first 90 days from launch, or we keep working at our cost. Outbound email to high-net-worth and business-owner prospects who match your ideal client.',
 }
 
 LONG = ['sec-callout', 'sec-look', 'sec-week', 'sec-stuck', 'sec-mechanism', 'sec-different', 'sec-included', 'sec-extras',
@@ -175,7 +175,7 @@ PAGES = {
             'close_h': 'See if your firm qualifies.',
         },
     },
-    # LinkedIn: V6's look and order with the lead magnet first. The free Playbook is the first screen and the action.
+    # /vl, the lead-magnet page (made for LinkedIn ads): V6's look and order with the lead magnet first. The free Playbook is the first screen and the action.
     'vl.html': {
         'title': 'Free guide for independent RIAs: book a second meeting with prospects who never signed | Advisor Booking',
         'css': ['kit', 'paid', 'pd', 'home-sec'], 'body_class': 'p p--email p--home p--v6 p--li',
@@ -210,15 +210,19 @@ def _faq(q, a):
 
 for _name, _title, _q, _a in [
     ('vg-how.html', 'How we book qualified meetings for independent RIAs | Advisor Booking', 'How does it work?',
-     'Three steps. We build your list of ideal clients, clean up your CRM and write the messages, and you approve every one. We contact the people already in your CRM first, then new prospects, by email and LinkedIn. A real person answers every reply and books the meetings onto your calendar.'),
+     'Three steps. We agree on your ideal client, build the list and write the emails. We send them from our own infrastructure to prospects who match, and can also re-engage your past prospects if your compliance team approves. A real person answers every reply and books the meetings onto your calendar.'),
     ('vg-guarantee.html', 'Our guarantee to independent RIAs | Advisor Booking', 'What is the guarantee?',
      'In your first <span class="p-nb">90 days</span> from launch, we commit to at least 15 attended, qualified meetings that match your written criteria. If we’re short, we keep working at our cost until you’ve taken 15 such meetings.'),
     ('vg-who.html', 'Built for independent RIAs with $50M+ AUM | Advisor Booking', 'Who is this for?',
-     'Independent RIAs with $50M+ in assets under management, a CRM of past prospects, and a compliance team open to outreach by email and LinkedIn. It is not for firms that want to buy leads.'),
+     'Independent RIAs with $50M+ in assets under management and room for more meetings with high-net-worth individuals and business owners. It is not for firms that want to buy leads.'),
     ('vg-qualify.html', 'See if your independent RIA qualifies | Advisor Booking', 'How do I find out if my firm qualifies?',
      'Enter your work email, then answer five questions. It takes about 60 seconds. Then you can pick a time for a <span class="p-nb">20-minute</span> call.'),
 ]:
     PAGES[_name] = dict(PAGES['vg.html'], title=_title, vars=dict(PAGES['vg.html']['vars'], faq_top=_faq(_q, _a), faq_open=''))
+
+
+# every page shows the same example card: the four-step one (find, email, human reply, booked meeting)
+DEFAULT_MAP = {'pd': 'pd-home', 'pd-note': 'pd-note-home'}
 
 
 def part(name):
@@ -231,7 +235,7 @@ def render(text, page, depth=0):
         raise SystemExit('parts include each other in a loop')
 
     def include(m):
-        name = page.get('map', {}).get(m.group(2), m.group(2))
+        name = page.get('map', {}).get(m.group(2), DEFAULT_MAP.get(m.group(2), m.group(2)))
         if name == 'none':
             return ''
         body = render(part(name), page, depth + 1)
@@ -254,7 +258,7 @@ def build(name, page):
     page = dict(page, vars=dict(page['vars']))
     page['vars']['title'] = page['title']
     page['vars']['body_class'] = page['body_class']
-    page['vars']['css'] = '\n'.join('<link rel="stylesheet" href="/assets/%s.css%s">' % (c, '?v=5' if c == 'pd' else '') for c in page['css'])   # ?v: a saved older copy of the card's styles must never meet newer markup
+    page['vars']['css'] = '\n'.join('<link rel="stylesheet" href="/assets/%s.css%s">' % (c, '?v=6' if c == 'pd' else '') for c in page['css'])   # ?v: a saved older copy of the card's styles must never meet newer markup
     page['vars']['gads'] = '<script src="/assets/gads.js" async></script>' + ('\n<script src="/assets/li.js" async></script>' if page.get('li') else '')   # not in the part: /tools/paid/page.html must never start the tag
     # scripts the first screen cannot work without are asked for from the head, not when the end of the page arrives
     page['vars']['preconnect'] = (''.join('\n<link rel="preload" as="script" href="/assets/%s.js">' % j for j in page.get('preload', []))

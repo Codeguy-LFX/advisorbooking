@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>How we book qualified meetings for independent RIAs | Advisor Booking</title>
-<meta name="description" content="For independent RIAs with $50M to $250M+ AUM. At least 15 attended, qualified meetings in your first 90 days from launch, or we keep working at our cost. We start with the past prospects already in your CRM.">
+<meta name="description" content="For independent RIAs with $50M to $250M+ AUM. At least 15 attended, qualified meetings in your first 90 days from launch, or we keep working at our cost. Outbound email to high-net-worth and business-owner prospects who match your ideal client.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/assets/fonts/geist.css">
 <link rel="stylesheet" href="/assets/kit.css">
 <link rel="stylesheet" href="/assets/paid.css">
-<link rel="stylesheet" href="/assets/pd.css?v=5">
+<link rel="stylesheet" href="/assets/pd.css?v=6">
 <link rel="stylesheet" href="/assets/home-sec.css">
 <script>
 /* 1. The headline variant, from ?v= (appt, leads, mktg, alt or playbook; anything else is appt). It is kept in
@@ -46,7 +46,7 @@
     <h1 class="p-h1--home" id="rmH">We fill independent RIAs’ calendars with
       <span class="p-rot" data-words='["HNW individuals.","executives.","your past prospects."]'><span class="p-rot__w">business owners.</span></span>
     </h1>
-    <p class="p-sub p-sub--home" id="rmS">We work your dormant CRM first, then reach new people by email and LinkedIn. <b>Your Compliance Team approves every message. A real person books every meeting.</b></p>
+    <p class="p-sub p-sub--home" id="rmS">We run outbound email from our own infrastructure to high-net-worth and business-owner prospects who match your ideal client. <b>A real person books every meeting.</b></p>
     <form class="p-ec" id="get" method="dialog" onsubmit="return false" novalidate data-ec="hero" data-magnet="" data-cta="qualify" data-bar-from>
       <div class="k-ec">
         <label class="k-sr-only" for="getEmail">Your work email</label>
@@ -63,7 +63,7 @@
   </div>
   <div class="p-wrap p-stage">
     <div class="p-glass">
-      <!-- The five-step card of the home page (the same markup as in index.html: change both together). -->
+      <!-- The four-step card of the home page (the same markup as in index.html: change both together). -->
       <div class="pd pd--home" data-pd data-pd-on="0.1" dir="ltr">
         <div class="pd-top">
           <p class="pd-brand"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="5" width="26" height="24" rx="6" fill="#0d0f0e"/><rect x="6" y="12" width="20" height="14" rx="3" fill="#fff"/><rect x="9.5" y="2" width="3" height="7" rx="1.5" fill="#fff"/><rect x="19.5" y="2" width="3" height="7" rx="1.5" fill="#fff"/><rect x="15" y="15" width="8" height="8" rx="2" fill="#0F7A62"/><path d="M16.9 19.1l1.5 1.5 2.8-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Advisor Pipeline</span></p>
@@ -72,10 +72,9 @@
         </div>
         <div class="pd-tabs" role="group" aria-label="Steps of the example">
           <button class="pd-tab" type="button" aria-current="step" disabled><span class="pd-tab__n">1</span><span class="pd-tab__l">Find prospects</span><span class="pd-tab__s" aria-hidden="true">Find</span><span class="pd-tab__bar"><i></i></span></button>
-          <button class="pd-tab" type="button" disabled><span class="pd-tab__n">2</span><span class="pd-tab__l">LinkedIn message</span><span class="pd-tab__s" aria-hidden="true">LinkedIn</span><span class="pd-tab__bar"><i></i></span></button>
-          <button class="pd-tab" type="button" disabled><span class="pd-tab__n">3</span><span class="pd-tab__l">Approved email</span><span class="pd-tab__s" aria-hidden="true">Email</span><span class="pd-tab__bar"><i></i></span></button>
-          <button class="pd-tab" type="button" disabled><span class="pd-tab__n">4</span><span class="pd-tab__l">Human reply</span><span class="pd-tab__s" aria-hidden="true">Reply</span><span class="pd-tab__bar"><i></i></span></button>
-          <button class="pd-tab" type="button" disabled><span class="pd-tab__n">5</span><span class="pd-tab__l">Booked meeting</span><span class="pd-tab__s" aria-hidden="true">Meeting</span><span class="pd-tab__bar"><i></i></span></button>
+          <button class="pd-tab" type="button" disabled><span class="pd-tab__n">2</span><span class="pd-tab__l">Email sent</span><span class="pd-tab__s" aria-hidden="true">Email</span><span class="pd-tab__bar"><i></i></span></button>
+          <button class="pd-tab" type="button" disabled><span class="pd-tab__n">3</span><span class="pd-tab__l">Human reply</span><span class="pd-tab__s" aria-hidden="true">Reply</span><span class="pd-tab__bar"><i></i></span></button>
+          <button class="pd-tab" type="button" disabled><span class="pd-tab__n">4</span><span class="pd-tab__l">Booked meeting</span><span class="pd-tab__s" aria-hidden="true">Meeting</span><span class="pd-tab__bar"><i></i></span></button>
         </div>
         <div class="pd-stage" aria-hidden="true">
           <!-- 1. List creation and enrichment: a new list of ideal clients, and the firm's own CRM cleaned up -->
@@ -92,41 +91,30 @@
               <p class="pd-row pd-row--out" data-a style="--d:.24s;--s:2s"><span class="pd-box"></span><span class="pd-av">MT</span><span class="pd-name">Marcus T.</span><span class="pd-memo">Same contact, entered twice</span><span class="pd-tag">Duplicate removed</span></p>
             </div>
           </div>
-          <!-- 2. LinkedIn: a short, personal note, and the prospect connects -->
-          <div class="pd-scene pd-s3 pd-li">
-            <div class="pd-lic" data-a style="--d:0s">
-              <p class="pd-lic__top" data-a="fade" style="--d:.1s"><span class="pd-av">DA</span><span class="pd-lic__who"><b>Dana A.</b><span>Founder, Apex Logistics</span></span></p>
-              <div class="pd-thread">
-              <p class="pd-msg pd-msg--us" data-a style="--d:.55s"><i>Your firm, on LinkedIn</i><span>Hi Dana, congrats on selling your company. Open to a quick 20-minute call?</span></p>
-              <p class="pd-conn" data-a="pop" style="--d:2.1s"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3 5 8.6 9.4 3.7"/></svg>Dana connected</p>
-              </div>
-            </div>
-          </div>
-          <!-- 3. Email: the draft writes itself in, then waits, is approved, is sent -->
+          <!-- 2. Email: the draft writes itself in, then is sent from our own domain -->
           <div class="pd-scene pd-s2">
             <div class="pd-mail" data-a style="--d:0s">
-              <p class="pd-mail__meta" data-a="fade" style="--d:.05s"><span><i>From</i>Your firm</span><span><i>To</i>Dana A.</span></p>
-              <p class="pd-mail__subj" data-a="fade" style="--d:.12s"><i>Subject</i>Following up on my LinkedIn note</p>
-              <p class="pd-mail__body">Hi Dana, following up on my LinkedIn note. Many owners have planning questions in the year after a sale. Worth a short call?</p>
+              <p class="pd-mail__meta" data-a="fade" style="--d:.05s"><span><i>From</i>Our outreach team</span><span><i>To</i>Dana A.</span></p>
+              <p class="pd-mail__subj" data-a="fade" style="--d:.12s"><i>Subject</i>After the sale</p>
+              <p class="pd-mail__body">Hi Dana, congrats on selling your company. Many owners have planning questions in the year after a sale. Worth a short call?</p>
               <p class="pd-status">
-                <span class="pd-st pd-st--wait"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.6"/><path d="M8 4.9V8l2 1.3"/></svg>Waiting for approval</span>
-                <span class="pd-st pd-st--ok" data-a="pop" style="--d:2.65s"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.6"/><path d="M5.6 8.2 7.3 9.9l3.2-3.6"/></svg>Approved by your compliance team</span>
-                <span class="pd-st pd-st--sent" data-a="pop" style="--d:3.75s"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.6 2.4 7 9M13.6 2.4 9.4 13.4 7 9 2.6 6.6z"/></svg>Sent</span>
+                <span class="pd-st pd-st--ok" data-a="pop" style="--d:2.2s"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.6"/><path d="M5.6 8.2 7.3 9.9l3.2-3.6"/></svg>From our own domain</span>
+                <span class="pd-st pd-st--sent" data-a="pop" style="--d:3.2s"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.6 2.4 7 9M13.6 2.4 9.4 13.4 7 9 2.6 6.6z"/></svg>Sent</span>
               </p>
             </div>
           </div>
-          <!-- 4. Human reply: a short thread, answered by a person -->
+          <!-- 3. Human reply: a short thread, answered by a person -->
           <div class="pd-scene pd-s3">
             <div class="pd-thread">
               <p class="pd-msg" data-a style="--d:0s"><i>Dana</i><span>Maybe. What would we talk about?</span></p>
               <div class="pd-turn">
                 <p class="pd-typing"><i></i><i></i><i></i></p>
-                <p class="pd-msg pd-msg--us" data-a style="--d:1.4s"><i>Your firm</i><span>The tax and planning questions most owners have after a sale. Does Thursday at 2 work?</span><b class="pd-human" data-a="fade" style="--d:1.85s"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="5.3" r="2.6"/><path d="M3 13.3c.6-2.4 2.6-3.8 5-3.8s4.4 1.4 5 3.8"/></svg>Answered by a person, not a bot</b></p>
+                <p class="pd-msg pd-msg--us" data-a style="--d:1.4s"><i>Our team</i><span>The tax and planning questions most owners have after a sale. Does Thursday at 2 work?</span><b class="pd-human" data-a="fade" style="--d:1.85s"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="5.3" r="2.6"/><path d="M3 13.3c.6-2.4 2.6-3.8 5-3.8s4.4 1.4 5 3.8"/></svg>Answered by a person, not a bot</b></p>
               </div>
               <p class="pd-msg" data-a style="--d:2.7s"><i>Dana</i><span>Thursday at 2 works.</span></p>
             </div>
           </div>
-          <!-- 5. Booked meeting: the event settles into Thursday at 2 -->
+          <!-- 4. Booked meeting: the event settles into Thursday at 2 -->
           <div class="pd-scene pd-s4">
             <div class="pd-cal" data-a style="--d:0s">
               <p class="pd-cal__head"><span></span><span>Mon</span><span>Tue</span><span>Wed</span><span class="pd-cal__day">Thu</span><span>Fri</span></p>
@@ -147,16 +135,14 @@
         </div>
         <div class="pd-caps" aria-hidden="true">
           <p class="pd-cap is-on">We find new prospects who fit your ideal client, and clean up the contacts already in your CRM.</p>
-          <p class="pd-cap">We message them on LinkedIn. A short, personal note.</p>
-          <p class="pd-cap">Your Compliance Team approves every message, on LinkedIn and email.</p>
+          <p class="pd-cap">We email them from our own infrastructure. A short, personal note.</p>
           <p class="pd-cap">A real person handles every reply.</p>
           <p class="pd-cap">The meeting goes on your calendar.</p>
         </div>
         <p class="pd-sr pd-say" aria-live="polite"></p>
         <ol class="pd-sr">
           <li>List creation and enrichment: we find new prospects who fit your ideal client, and clean up the contacts already in your CRM.</li>
-          <li>We message them on LinkedIn: a short, personal note, no sales pitch.</li>
-          <li>We email new prospects and past contacts. Your Compliance Team approves every message before it is sent, on LinkedIn and email.</li>
+          <li>We email them from our own infrastructure: a short, personal note, no sales pitch.</li>
           <li>A real person handles every reply.</li>
           <li>The meeting goes on your calendar, only when they fit your rules.</li>
         </ol>
@@ -235,14 +221,14 @@
         <article class="step" data-step="0">
           <p class="mono step__k">Step 1 · Weeks 1 to 2</p>
           <h3 class="h3">Build</h3>
-          <p>We build your list of ideal clients and clean up your CRM. We write the messages, and you approve every one before anything is sent. We set up your LinkedIn and email so every message sounds like you, not a robot.</p>
-          <div class="step__vis" aria-hidden="true"><span class="pill">List built</span><span class="pill">CRM cleaned</span><span class="pill">Messages approved by you</span></div>
+          <p>We agree on your ideal client and build the list of prospects who match it. We write the emails and set up the sending on our own domains and inboxes, so there is nothing for your team to install or manage.</p>
+          <div class="step__vis" aria-hidden="true"><span class="pill">Ideal client agreed</span><span class="pill">List built</span><span class="pill">Sending set up</span></div>
         </article>
         <article class="step" data-step="1">
           <p class="mono step__k">Step 2 · Weeks 3 to 4</p>
           <h3 class="h3">Launch</h3>
-          <p>We contact the people already in your CRM first, because they answer fastest. New prospects start getting messages the same week. A real person answers every reply, every day, and books the attended, qualified meetings onto your calendar.</p>
-          <div class="step__vis" aria-hidden="true"><span class="pill">CRM contacts first</span><span class="pill">New prospects</span><span class="pill">Every reply answered</span><span class="pill">Attended, qualified meetings booked</span></div>
+          <p>Emails go out to new prospects every day. If your compliance team approves, we also re-engage the past prospects in your CRM. A real person answers every reply, every day, and books the attended, qualified meetings onto your calendar.</p>
+          <div class="step__vis" aria-hidden="true"><span class="pill">New prospects daily</span><span class="pill">Past prospects, if approved</span><span class="pill">Every reply answered</span><span class="pill">Attended, qualified meetings booked</span></div>
         </article>
         <article class="step" data-step="2">
           <p class="mono step__k">Step 3 · Every week after</p>
@@ -297,25 +283,22 @@
         <ol class="gi" start="1">
           <li><span class="gi__n" aria-hidden="true">01</span><h4>Strategy and targets</h4><p>A 90-minute kickoff to agree on your ideal client, your area, and what counts as a qualified meeting. Then a monthly meeting target for each advisor, reported every Monday.</p></li>
           <li><span class="gi__n" aria-hidden="true">02</span><h4>New outreach lists, plus CRM cleanup and enrichment</h4><p>New lists of HNWIs and business owners who fit your ideal client. Your CRM de-duped and cleaned, with better emails and phone numbers added where available.</p></li>
-          <li><span class="gi__n" aria-hidden="true">03</span><h4>A message pack you own</h4><p>Every email, LinkedIn message, follow-up, and reminder we send, written for your firm and kept in one doc your team owns.</p></li>
-          <li><span class="gi__n" aria-hidden="true">04</span><h4>LinkedIn profile tune-up</h4><p>We rewrite one or two advisor profiles with a clear headline, a focused About section, and a book-a-call button.</p></li>
-          <li><span class="gi__n" aria-hidden="true">05</span><h4>Email and tracking setup</h4><p>Separate sending domains and inboxes, warmed up before the first email goes out. Connected to your CRM and calendar so every reply and booking is tracked.</p></li>
+          <li><span class="gi__n" aria-hidden="true">03</span><h4>Email and tracking setup</h4><p>Our own sending domains and inboxes, warmed up before the first email goes out. Connected to your calendar so every reply and booking is tracked.</p></li>
         </ol>
       </section>
       <section class="grp">
         <div class="grp__h"><p class="mono">From week 3, every day</p><h3 class="h3">We run it</h3></div>
-        <ol class="gi" start="6">
-          <li><span class="gi__n" aria-hidden="true">06</span><h4>Daily outreach</h4><p>Emails and LinkedIn messages go out every day to your new list and your past contacts, using only messages you approved.</p></li>
-          <li><span class="gi__n" aria-hidden="true">07</span><h4>Referral campaigns to CPAs and law firms</h4><p>We contact CPAs and attorneys near you to set up intro calls about shared clients. A second source of HNWI clients beyond cold outreach.</p></li>
-          <li><span class="gi__n" aria-hidden="true">08</span><h4>Reply handling and qualification</h4><p>A real person reads every reply, answers basic questions, and checks each person against your rules before booking.</p></li>
-          <li><span class="gi__n" aria-hidden="true">09</span><h4>Booking, reminders, and no-show follow-up</h4><p>Qualified people go straight onto your advisors’ calendars with a short note on why you are meeting. Reminders go out before each call, and no-shows get a follow-up.</p></li>
+        <ol class="gi" start="4">
+          <li><span class="gi__n" aria-hidden="true">04</span><h4>Daily outreach</h4><p>Emails go out every day to your new list, from our own domains and inboxes. Your past contacts are added if your compliance team approves.</p></li>
+          <li><span class="gi__n" aria-hidden="true">05</span><h4>Referral campaigns to CPAs and law firms</h4><p>We contact CPAs and attorneys near you to set up intro calls about shared clients. A second source of HNWI clients beyond cold outreach.</p></li>
+          <li><span class="gi__n" aria-hidden="true">06</span><h4>Reply handling and qualification</h4><p>A real person reads every reply, answers basic questions, and checks each person against your rules before booking.</p></li>
+          <li><span class="gi__n" aria-hidden="true">07</span><h4>Booking, reminders, and no-show follow-up</h4><p>Qualified people go straight onto your advisors’ calendars with a short note on why you are meeting. Reminders go out before each call, and no-shows get a follow-up.</p></li>
         </ol>
       </section>
       <section class="grp">
         <div class="grp__h"><p class="mono">Every week</p><h3 class="h3">We report on it</h3></div>
-        <ol class="gi" start="10">
-          <li><span class="gi__n" aria-hidden="true">10</span><h4>Monday report and weekly call</h4><p>Messages sent, replies, meetings booked, and meetings held, plus a 20-to-30-minute call to decide what to do more of and what to cut.</p></li>
-          <li><span class="gi__n" aria-hidden="true">11</span><h4>You own everything</h4><p>Domains, inboxes, lists, and messages live in your accounts. If you bring it in-house, your team keeps running it.</p></li>
+        <ol class="gi" start="8">
+          <li><span class="gi__n" aria-hidden="true">08</span><h4>Monday report and weekly call</h4><p>Emails sent, replies, meetings booked, and meetings held, plus a 20-to-30-minute call to decide what to do more of and what to cut.</p></li>
         </ol>
       </section>
     </div>
@@ -330,10 +313,10 @@
       <h2 class="k-h2 k-h2--md" id="faqH">Questions</h2>
     </div>
     <div class="p-faq" data-rv>
-      <details name="faq" open><summary>How does it work?</summary><div><p>Three steps. We build your list of ideal clients, clean up your CRM and write the messages, and you approve every one. We contact the people already in your CRM first, then new prospects, by email and LinkedIn. A real person answers every reply and books the meetings onto your calendar.</p></div></details>
+      <details name="faq" open><summary>How does it work?</summary><div><p>Three steps. We agree on your ideal client, build the list and write the emails. We send them from our own infrastructure to prospects who match, and can also re-engage your past prospects if your compliance team approves. A real person answers every reply and books the meetings onto your calendar.</p></div></details>
       <details name="faq"><summary>What happens after I enter my email?</summary><div><p>A <span class="p-nb">60-second</span> fit check: five questions and your contact details. Then you can pick a time for a <span class="p-nb">20-minute</span> call on Google Meet. It ends with a yes or a no.</p></div></details>
       <details name="faq"><summary>Do you sell leads?</summary><div><p>No. We book attended, qualified meetings for your firm only. Nothing is shared with another advisor.</p></div></details>
-      <details name="faq"><summary>How does compliance work?</summary><div><p>Your compliance team approves every outreach message before it is sent. Outreach is by email and LinkedIn only, from domains and inboxes in your firm’s name that your firm owns. We keep a reply log your compliance team can access. Questions about investments, performance, or fees go to your advisor. The compliance decision stays with your firm.</p></div></details>
+      <details name="faq"><summary>How does compliance work?</summary><div><p>We send the outreach on our own behalf, from our own domains and inboxes. The emails do not name your firm or your advisors. A prospect learns who they are meeting when the meeting is booked. Re-engaging your past prospects is optional and starts only if your compliance team approves it. Questions about investments, performance, or fees go to your advisor. The compliance decision stays with your firm.</p></div></details>
       <details name="faq"><summary>What counts as a qualified meeting?</summary><div><p>A prospect who fits your written asset minimum, niche and geography, is a decision maker or <span class="p-nb">co-decision</span> maker, and attends live.</p></div></details>
       <details name="faq"><summary>What does it cost?</summary><div><p>A flat fee with no <span class="p-nb">per-meeting</span> fees. We go through it on the fit call.</p></div></details>
       <details name="faq"><summary>How fast does it start?</summary><div><p>We plan to launch within 30 days of kickoff, starting with your past prospects. The 90 days start at launch.</p></div></details>
