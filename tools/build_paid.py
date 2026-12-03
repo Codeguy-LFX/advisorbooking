@@ -24,7 +24,7 @@ ARROW = '<span class="k-btn__chip"><svg viewBox="0 0 24 24" aria-hidden="true" f
 
 COMMON = {
     'brand_svg': BRAND, 'arrow': ARROW, 'tel_top': '', 'tel_bar': '',
-    'sub': 'We run outbound email from our own infrastructure to prospects who match your ideal client. At least 15 attended, qualified meetings in your first <span class="p-nb">90 days</span> from launch, or we keep working at our cost.',
+    'sub': 'We run outbound email from our own infrastructure to prospects who match your ideal client. At least 15 attended, qualified meetings in your first <span class="p-nb">90 days</span> from launch, or we keep working free.',
     # what V5 leaves out (the owner's call); every other page keeps them
     'facts_note': '    <p class="p-facts__note">The first two are our team’s past work, not RIA work. The third is our commitment to you.</p>',
     'founder_new': '        <p>Advisor Booking is new to RIAs. We have no RIA clients or case studies yet. That is why the commitment is written into your agreement.</p>',
@@ -45,8 +45,8 @@ COMMON = {
     'lt3': 'Messages you can copy',
     'lt4': 'What to say when they reply',
     'lt6': 'A tracker and a compliance checklist',
-    'close_f': 'At least 15 attended, qualified meetings in your first 90 days from launch, or we keep working at our cost.',
-    'description': 'For independent RIAs with $50M to $250M+ AUM. At least 15 attended, qualified meetings in your first 90 days from launch, or we keep working at our cost. Outbound email to high-net-worth and business-owner prospects who match your ideal client.',
+    'close_f': 'At least 15 attended, qualified meetings in your first 90 days from launch, or we keep working free.',
+    'description': 'For independent RIAs with $50M to $250M+ AUM. At least 15 attended, qualified meetings in your first 90 days from launch, or we keep working free. Outbound email to high-net-worth and business-owner prospects who match your ideal client.',
 }
 
 LONG = ['sec-callout', 'sec-look', 'sec-week', 'sec-stuck', 'sec-mechanism', 'sec-different', 'sec-included', 'sec-extras',
@@ -171,7 +171,7 @@ PAGES = {
             'cta_href': '#get', 'cta_attrs': '', 'bar_label': 'See If You Qualify',
             'cta1_label': 'See If You Qualify', 'cta1_fine': '',
             'ec_attrs': ' data-magnet="" data-cta="qualify"', 'ec_label': 'See If You Qualify', 'ec_ns': 'set up your call',
-            'ec_fine': 'At least 15 attended, qualified meetings in your first <span class="p-nb">90 days</span> from launch, or we keep working at our cost.',
+            'ec_fine': 'At least 15 attended, qualified meetings in your first <span class="p-nb">90 days</span> from launch, or we keep working free.',
             'close_h': 'See if your firm qualifies.',
         },
     },
@@ -212,7 +212,7 @@ for _name, _title, _q, _a in [
     ('vg-how.html', 'How we book qualified meetings for independent RIAs | Advisor Booking', 'How does it work?',
      'Three steps. We agree on your ideal client, build the list and write the emails. We send them from our own infrastructure to prospects who match, and can also re-engage your past prospects if your compliance team approves. A real person answers every reply and books the meetings onto your calendar.'),
     ('vg-guarantee.html', 'Our guarantee to independent RIAs | Advisor Booking', 'What is the guarantee?',
-     'In your first <span class="p-nb">90 days</span> from launch, we commit to at least 15 attended, qualified meetings that match your written criteria. If we’re short, we keep working at our cost until you’ve taken 15 such meetings.'),
+     'In your first <span class="p-nb">90 days</span> from launch, we commit to at least 15 attended, qualified meetings that match your written criteria. If we’re short, we keep working free until you’ve taken 15 such meetings.'),
     ('vg-who.html', 'Built for independent RIAs with $50M+ AUM | Advisor Booking', 'Who is this for?',
      'Independent RIAs with $50M+ in assets under management and room for more meetings with high-net-worth individuals and business owners. It is not for firms that want to buy leads.'),
     ('vg-qualify.html', 'See if your independent RIA qualifies | Advisor Booking', 'How do I find out if my firm qualifies?',
@@ -259,7 +259,7 @@ def build(name, page):
     page['vars']['title'] = page['title']
     page['vars']['body_class'] = page['body_class']
     page['vars']['css'] = '\n'.join('<link rel="stylesheet" href="/assets/%s.css%s">' % (c, '?v=6' if c == 'pd' else '') for c in page['css'])   # ?v: a saved older copy of the card's styles must never meet newer markup
-    page['vars']['gads'] = '<script src="/assets/gads.js" async></script>' + ('\n<script src="/assets/li.js" async></script>' if page.get('li') else '')   # not in the part: /tools/paid/page.html must never start the tag
+    page['vars']['gads'] = '<script src="/assets/gads.js" async></script>\n<script src="/assets/leadsy.js" async></script>' + ('\n<script src="/assets/li.js" async></script>' if page.get('li') else '')   # not in the part: /tools/paid/page.html must never start the tag
     # scripts the first screen cannot work without are asked for from the head, not when the end of the page arrives
     page['vars']['preconnect'] = (''.join('\n<link rel="preload" as="script" href="/assets/%s.js">' % j for j in page.get('preload', []))
                                   + ('\n<link rel="preconnect" href="https://app.iclosed.io">' if page.get('preconnect') else ''))

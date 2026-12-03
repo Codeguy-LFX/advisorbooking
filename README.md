@@ -28,6 +28,7 @@ Static marketing site for Advisor Booking (De Jesus Ventures LLC). No build step
 | `v2/blog/` | `/v2/blog/` + 3 posts | Value-only posts from Nick's emails (no CTA in the text, no pricing, no claims), indexable, with BlogPosting, FAQPage and BreadcrumbList data and sitemap entries. Generated. |
 | `v2/methodology.html` | `/v2/methodology` | Retired Nov 8, 2026: forwards to `/v2/`. The three original post URLs forward to `/v2/blog/`. |
 | `privacy.html`, `terms.html` | `/privacy`, `/terms` | Privacy Policy and Terms of Use |
+| `services-agreement.html` | `/services-agreement` | The client services agreement for every plan (click-to-accept at Stripe checkout; Stripe's Terms of service URL points here). `noindex`, not in the nav or sitemap. Text is owner-approved: do not edit without the owner. |
 | `404.html` | | Not-found page |
 
 GitHub Pages serves `page.html` at `/page`, so the clean URLs above work without redirects.
@@ -156,6 +157,7 @@ Numbers, IDs, and contact details live in **`assets/config.js`**. It is the only
 - the GoHighLevel inbound webhook URL (empty = bookings and form submissions are not posted anywhere)
 - Meta Pixel and LinkedIn tag IDs (empty = the tags are not loaded; they are also never loaded when a browser sends a Global Privacy Control signal)
 - LinkedIn: `linkedinPartnerId` loads the Insight Tag through `assets/li.js`, only on `/vg` and its sitelink copies (`/vg-how`, `/vg-qualify`, `/vg-guarantee`, `/vg-who`), `/fit-check` and `/qualified`. No other page loads it, and `/not-a-fit` never does. `linkedinQualifiedConversionId` is the one LinkedIn conversion (a qualified lead), sent by `assets/li.js` on `/qualified` on the same condition as the Google Ads conversion. `linkedinConversionId` (the old booking-based one) is no longer read
+- Leadsy (website visitor identification, leadsy.ai): `leadsyPid` loads its tag through `assets/leadsy.js` on every page of the site (owner's decision, Nov 30, 2026), `/booked`, `/not-a-fit`, `/L1/DQ/`, `/contact`, `/about`, `/privacy` and `/terms` included; not on the four forwarding stubs (`/fit/`, `/fit5/`, `/v2/methodology`, `/v3/`) or `/preview/`. On `/booked` the address carries the booker's name, email and booking details and Leadsy can read them (disclosed in `privacy.html`, "Visitor identification"). The one rule: never with Global Privacy Control. The paid pages get it from `tools/build_paid.py`. New pages: add `<script src="/assets/leadsy.js" async></script>` to the head. Empty ID = off.
 - the contact email (`info@advisorbooking.com`), entity, city
 
 The home page (`index.html`) carries its own styles and script inline. Scrolling is the browser's own (the Lenis smooth-scroll library was removed on Nov 8, 2026: it made the wheel lag; `assets/vendor/lenis.min.js` is no longer loaded). It keeps the same attribution rules as `assets/site.js`: campaign tags are stored for the visit and added, with a `src` label, to every link to `book.html`, and ad tags load only when their IDs are set. The other pages still use `assets/styles.css` and `assets/site.js`.
