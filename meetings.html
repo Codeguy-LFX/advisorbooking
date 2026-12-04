@@ -55,7 +55,7 @@ if (/claudeusercontent\.com$|\.claude\.ai$/.test(location.hostname)) window.__AB
            LP.VSL_OPENER_URL or LP.VSL_OPENER_EMBED_HTML in assets/lp.js. -->
       <div class="lp-hero__desc">
         <!-- NEW COPY: built from the home page lead. .emk = a fact (black bold), .em = the one payoff (green). -->
-        <p>Advisor Booking is built for <b class="emk">independent RIAs with 2 to 10 advisors.</b> We find HNW individuals and business owners who fit your firm and reach out by email and LinkedIn with messages your compliance officer approves. When someone says yes, <b class="em">we put the first meeting on the financial advisor&rsquo;s calendar. You just take the meeting.</b></p>
+        <p>Advisor Booking is built for <b class="emk">independent RIAs with 2 to 10 advisors.</b> We run outbound email from our own infrastructure to high-net-worth and business-owner prospects who match your ideal client. When someone says yes, <b class="em">we put the first meeting on the financial advisor&rsquo;s calendar. You just take the meeting.</b></p>
       </div>
       <div class="lp-cta-row"><a href="#book" class="pill pill--lg pill--accent">Get More Booked Meetings <span class="arr" aria-hidden="true">&rarr;</span></a></div>
     </div>
@@ -190,7 +190,7 @@ if (/claudeusercontent\.com$|\.claude\.ai$/.test(location.hostname)) window.__AB
           </div>
           <p class="lp-sched__meta"><span data-config="eventLength">20 min</span> &middot; Google Meet &middot; <span class="lp-ok" data-config="eventName">Pipeline Audit</span> &middot; <button type="button" class="lp-linkbtn" id="startOver2">Not you? Start over</button></p>
           <div class="lp-scheduler" id="scheduler"></div>
-          <p class="lp-expect">A 20-minute Google Meet. We look at your ideal client, your list, your advisors&rsquo; time and how your compliance officer handles outreach. Then we tell you if this will work for your firm or not.</p>
+          <p class="lp-expect">A 20-minute Google Meet. We look at your ideal client, your list, your advisors&rsquo; time and how your compliance team handles outreach. Then we tell you if this will work for your firm or not.</p>
         </div>
 
         <!-- booked state -->
@@ -232,15 +232,15 @@ if (/claudeusercontent\.com$|\.claude\.ai$/.test(location.hostname)) window.__AB
     <div class="lp-steps3">
       <div class="lp-step">
         <p class="lp-step__when">Days 1 to 14</p>
-        <h3>#1: We build your list and your messages</h3>
+        <h3>#1: We build your list and write the emails</h3>
         <figure class="lp-step__img" data-how="0"></figure>
-        <p>We build your list or clean up your CRM, then write 3 to 5 short messages. <b class="em">Your compliance officer signs off on every one.</b></p>
+        <p>We agree on your ideal client and build the list of prospects who match it. We write the emails and set up the sending on our own domains and inboxes, <b class="em">so there is nothing for your team to install or manage.</b></p>
       </div>
       <div class="lp-step">
         <p class="lp-step__when">Days 14 to 30</p>
         <h3>#2: We launch and answer every reply</h3>
         <figure class="lp-step__img" data-how="1"></figure>
-        <p>We start with the names already in your CRM, because they answer fastest. Then we reach new people. <b class="em">A real person handles every reply.</b></p>
+        <p>Emails go out to new prospects every day. If your compliance team approves, we also re-engage the past prospects in your CRM. <b class="em">A real person handles every reply.</b></p>
       </div>
       <div class="lp-step">
         <p class="lp-step__when">Every week after</p>
@@ -261,7 +261,7 @@ if (/claudeusercontent\.com$|\.claude\.ai$/.test(location.hostname)) window.__AB
     <div class="faq left">
       <details open>
         <summary>What do you actually do?<span class="chev" aria-hidden="true"></span></summary>
-        <div class="a"><div><p>Three things, every week. We build a list of the right people. We send them a short, plain message your compliance officer has approved. We follow up until a real person answers. Then a real person on our team checks the reply and books the meeting on your calendar. We measure one thing: what each meeting cost.</p></div></div>
+        <div class="a"><div><p>Three things, every week. We build a list of the right people. We send them a short, plain email from our own domains and inboxes. We follow up until a real person answers. Then a real person on our team checks the reply and books the meeting on your calendar. We measure one thing: what each meeting cost.</p></div></div>
       </details>
       <details>
         <summary>Who is this NOT for?<span class="chev" aria-hidden="true"></span></summary>
@@ -269,7 +269,7 @@ if (/claudeusercontent\.com$|\.claude\.ai$/.test(location.hostname)) window.__AB
       </details>
       <details>
         <summary>How do you handle compliance?<span class="chev" aria-hidden="true"></span></summary>
-        <div class="a"><div><p>Every message goes to your compliance officer before it is sent. We never make claims about investment results. We never contact anyone for your firm without approved copy. Your compliance team keeps a copy of every message we send. If they say no to all outreach, we are not a fit, and we will tell you that on the call.</p></div></div>
+        <div class="a"><div><p>We send the outreach on our own behalf, from our own domains and inboxes. The emails do not name your firm or your advisors. A prospect learns who they are meeting when the meeting is booked. Re-engaging your past prospects is optional and starts only if your compliance team approves it. Questions about investments, performance, or fees go to your advisor. The compliance decision stays with your firm.</p></div></div>
       </details>
       <details>
         <summary>What does it cost?<span class="chev" aria-hidden="true"></span></summary>
@@ -289,7 +289,7 @@ if (/claudeusercontent\.com$|\.claude\.ai$/.test(location.hostname)) window.__AB
       </details>
       <details>
         <summary>What do you need from us?<span class="chev" aria-hidden="true"></span></summary>
-        <div class="a"><div><p>One kickoff call. Access to your CRM or your list. Your compliance officer reviewing messages within 5 business days. And advisors who show up to the meetings we book.</p></div></div>
+        <div class="a"><div><p>One kickoff call. Your past prospects from your CRM, if your compliance team approves re-engaging them. And advisors who show up to the meetings we book.</p></div></div>
       </details>
     </div>
   </div>
@@ -311,12 +311,12 @@ if (/claudeusercontent\.com$|\.claude\.ai$/.test(location.hostname)) window.__AB
         <h3>Setup</h3>
         <p class="lp-ratio">One time</p>
         <div class="lp-price"><span class="big">$5K&ndash;$10K</span></div>
-        <p class="lp-plede">Covers the list, the messages, the email setup, and the message pack for your compliance officer to review.</p>
+        <p class="lp-plede">Covers the list, the emails, and the email setup.</p>
         <ul class="lp-plist">
           <li><span class="lp-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2L4.6 9 10 3" stroke="#0F7A62" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>A list of the exact people you want, or your current list cleaned up</li>
           <li><span class="lp-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2L4.6 9 10 3" stroke="#0F7A62" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Your ideal client, written down and agreed</li>
-          <li><span class="lp-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2L4.6 9 10 3" stroke="#0F7A62" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>3 to 5 short email and LinkedIn messages, approved by your compliance officer</li>
-          <li><span class="lp-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2L4.6 9 10 3" stroke="#0F7A62" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Email setup so messages land in the inbox, not spam</li>
+          <li><span class="lp-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2L4.6 9 10 3" stroke="#0F7A62" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>3 to 5 short emails, written for your ideal client</li>
+          <li><span class="lp-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2L4.6 9 10 3" stroke="#0F7A62" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Email setup on our own domains and inboxes, so messages land in the inbox, not spam</li>
         </ul>
         <a href="#book" class="pill pill--accent lp-btn-block">Book my call</a>
       </div>
@@ -330,7 +330,7 @@ if (/claudeusercontent\.com$|\.claude\.ai$/.test(location.hostname)) window.__AB
           <li><span class="lp-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2L4.6 9 10 3" stroke="#0F7A62" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>A real person reads and answers every reply</li>
           <li><span class="lp-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2L4.6 9 10 3" stroke="#0F7A62" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Booking, confirmation, and reminders on the financial advisor&rsquo;s calendar</li>
           <li><span class="lp-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2L4.6 9 10 3" stroke="#0F7A62" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>A one-page report every Monday</li>
-          <li><span class="lp-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2L4.6 9 10 3" stroke="#0F7A62" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Your compliance officer approves every message before it is sent</li>
+          <li><span class="lp-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2L4.6 9 10 3" stroke="#0F7A62" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Emails go out every day to your new list, from our own domains and inboxes. Your past contacts are added if your compliance team approves.</li>
         </ul>
         <a href="#book" class="pill pill--outline lp-btn-block">Book my call</a>
       </div>

@@ -368,7 +368,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 24px)}
 
 /* Journey strip under the hero: one example prospect, start to booked */
 .journey{width:min(1320px,calc(100vw - 48px));margin-top:clamp(36px,6vw,72px);text-align:left}
-.journey__row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.journey__row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .jstep{display:grid;grid-template-rows:auto 1fr;gap:12px;animation:jIn .9s var(--ease) both;animation-delay:calc(var(--i) * .14s + .35s)}
 .jstep__h{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.25;font-weight:500;color:var(--ink-2);min-width:0;min-height:2.6em}
 .jstep__h::after{content:"";flex:1 1 16px;min-width:16px;height:1px;background:linear-gradient(90deg,var(--accent) 0 50%,var(--line) 50% 100%) 100% 0/200% 100% no-repeat;animation:jLine 1s var(--ease) both;animation-delay:calc(var(--i) * .14s + .7s)}
@@ -471,36 +471,27 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 24px)}
             </div>
           </li>
           <li class="jstep" style="--i:1">
-            <p class="jstep__h"><span class="jic" aria-hidden="true">2</span>We message them on LinkedIn</p>
+            <p class="jstep__h"><span class="jic" aria-hidden="true">2</span>We email new prospects</p>
             <div class="jcard">
-              <p class="jcap">A short, personal note. No sales pitch.</p>
-              <p class="jby">Your firm</p>
-              <p class="jmsg jmsg--out">Hi Dana, congrats on selling your company. Open to a quick 20-minute call?</p>
-              <span class="jtag">Dana connected</span>
-            </div>
-          </li>
-          <li class="jstep" style="--i:2">
-            <p class="jstep__h"><span class="jic" aria-hidden="true">3</span>We email new prospects and past contacts</p>
-            <div class="jcard">
-              <p class="jcap">Personal emails to new people on your list and to contacts already in your CRM.</p>
-              <p class="jby">Your firm</p>
-              <p class="jmsg jmsg--out">Hi Dana, following up on my LinkedIn note. Many owners have planning questions in the year after a sale. Worth a short call?</p>
+              <p class="jcap">Personal emails to new prospects on your list, sent from our own infrastructure.</p>
+              <p class="jby">Our team</p>
+              <p class="jmsg jmsg--out">Hi Dana, congrats on selling your company. Many owners have planning questions in the year after a sale. Worth a short call?</p>
               <p class="jby">Dana</p>
               <p class="jmsg jmsg--in">Maybe. What would we talk about?</p>
             </div>
           </li>
-          <li class="jstep" style="--i:3">
-            <p class="jstep__h"><span class="jic" aria-hidden="true">4</span>A real person handles every reply</p>
+          <li class="jstep" style="--i:2">
+            <p class="jstep__h"><span class="jic" aria-hidden="true">3</span>A real person handles every reply</p>
             <div class="jcard">
               <p class="jcap">Not a bot. A real person answers their questions and books the time.</p>
-              <p class="jby">Your firm</p>
+              <p class="jby">Our team</p>
               <p class="jmsg jmsg--out">The tax and planning questions most owners have after a sale. Does Thursday at 2 work?</p>
               <p class="jby">Dana</p>
               <p class="jmsg jmsg--in">Thursday at 2 works.</p>
             </div>
           </li>
-          <li class="jstep" style="--i:4">
-            <p class="jstep__h"><span class="jic" aria-hidden="true">5</span>The meeting goes on your calendar</p>
+          <li class="jstep" style="--i:3">
+            <p class="jstep__h"><span class="jic" aria-hidden="true">4</span>The meeting goes on your calendar</p>
             <div class="jcard">
               <p class="jcap">Only when they fit your rules.</p>
               <div class="jcal">
@@ -535,14 +526,14 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 24px)}
           <article class="step" data-step="0">
             <p class="mono step__k">Step 1 · Weeks 1 to 2</p>
             <h3 class="h3">Build</h3>
-            <p>We build your list of ideal clients and clean up your CRM. We write the messages, and you approve every one before anything is sent. We set up your LinkedIn and email so every message sounds like you, not a robot.</p>
-            <div class="step__vis" aria-hidden="true"><span class="pill">List built</span><span class="pill">CRM cleaned</span><span class="pill">Messages approved by you</span></div>
+            <p>We agree on your ideal client and build the list of prospects who match it. We write the emails and set up the sending on our own domains and inboxes, so there is nothing for your team to install or manage.</p>
+            <div class="step__vis" aria-hidden="true"><span class="pill">Ideal client agreed</span><span class="pill">List built</span><span class="pill">Sending set up</span></div>
           </article>
           <article class="step" data-step="1">
             <p class="mono step__k">Step 2 · Weeks 3 to 4</p>
             <h3 class="h3">Launch</h3>
-            <p>We contact the people already in your CRM first, because they answer fastest. New prospects start getting messages the same week. A real person answers every reply, every day, and books the first meetings onto your calendar.</p>
-            <div class="step__vis" aria-hidden="true"><span class="pill">CRM contacts first</span><span class="pill">New prospects</span><span class="pill">Every reply answered</span><span class="pill">First meetings booked</span></div>
+            <p>Emails go out to new prospects every day. If your compliance team approves, we also re-engage the past prospects in your CRM. A real person answers every reply, every day, and books the first meetings onto your calendar.</p>
+            <div class="step__vis" aria-hidden="true"><span class="pill">New prospects daily</span><span class="pill">Past prospects, if approved</span><span class="pill">Every reply answered</span><span class="pill">First meetings booked</span></div>
           </article>
           <article class="step" data-step="2">
             <p class="mono step__k">Step 3 · Every week after</p>
@@ -593,25 +584,22 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 24px)}
           <ol class="gi" start="1">
             <li><span class="gi__n" aria-hidden="true">01</span><h4>Strategy and targets</h4><p>A 90-minute kickoff to agree on your ideal client, your area, and what counts as a qualified meeting. Then a monthly meeting target for each advisor, reported every Monday.</p></li>
             <li><span class="gi__n" aria-hidden="true">02</span><h4>New outreach lists, plus CRM cleanup and enrichment</h4><p>New lists of HNWIs and business owners who fit your ideal client. Your CRM de-duped and cleaned, with better emails and phone numbers added where available.</p></li>
-            <li><span class="gi__n" aria-hidden="true">03</span><h4>A message pack you own</h4><p>Every email, LinkedIn message, follow-up, and reminder we send, written for your firm and kept in one doc your team owns.</p></li>
-            <li><span class="gi__n" aria-hidden="true">04</span><h4>LinkedIn profile tune-up</h4><p>We rewrite one or two advisor profiles with a clear headline, a focused About section, and a book-a-call button.</p></li>
-            <li><span class="gi__n" aria-hidden="true">05</span><h4>Email and tracking setup</h4><p>Separate sending domains and inboxes, warmed up before the first email goes out. Connected to your CRM and calendar so every reply and booking is tracked.</p></li>
+            <li><span class="gi__n" aria-hidden="true">03</span><h4>Email and tracking setup</h4><p>Our own sending domains and inboxes, warmed up before the first email goes out. Connected to your calendar so every reply and booking is tracked.</p></li>
           </ol>
         </section>
         <section class="grp" data-rv>
           <div class="grp__h"><p class="mono">From week 3, every day</p><h3 class="h3">We run it</h3></div>
-          <ol class="gi" start="6">
-            <li><span class="gi__n" aria-hidden="true">06</span><h4>Daily outreach</h4><p>Emails and LinkedIn messages go out every day to your new list and your past contacts, using only messages you approved.</p></li>
-            <li><span class="gi__n" aria-hidden="true">07</span><h4>Referral campaigns to CPAs and law firms</h4><p>We contact CPAs and attorneys near you to set up intro calls about shared clients. A second source of HNWI clients beyond cold outreach.</p></li>
-            <li><span class="gi__n" aria-hidden="true">08</span><h4>Reply handling and qualification</h4><p>A real person reads every reply, answers basic questions, and checks each person against your rules before booking.</p></li>
-            <li><span class="gi__n" aria-hidden="true">09</span><h4>Booking, reminders, and no-show follow-up</h4><p>Qualified people go straight onto your advisors’ calendars with a short note on why you are meeting. Reminders go out before each call, and no-shows get a follow-up.</p></li>
+          <ol class="gi" start="4">
+            <li><span class="gi__n" aria-hidden="true">04</span><h4>Daily outreach</h4><p>Emails go out every day to your new list, from our own domains and inboxes. Your past contacts are added if your compliance team approves.</p></li>
+            <li><span class="gi__n" aria-hidden="true">05</span><h4>Referral campaigns to CPAs and law firms</h4><p>We contact CPAs and attorneys near you to set up intro calls about shared clients. A second source of HNWI clients beyond cold outreach.</p></li>
+            <li><span class="gi__n" aria-hidden="true">06</span><h4>Reply handling and qualification</h4><p>A real person reads every reply, answers basic questions, and checks each person against your rules before booking.</p></li>
+            <li><span class="gi__n" aria-hidden="true">07</span><h4>Booking, reminders, and no-show follow-up</h4><p>Qualified people go straight onto your advisors’ calendars with a short note on why you are meeting. Reminders go out before each call, and no-shows get a follow-up.</p></li>
           </ol>
         </section>
         <section class="grp" data-rv>
           <div class="grp__h"><p class="mono">Every week</p><h3 class="h3">We report on it</h3></div>
-          <ol class="gi" start="10">
-            <li><span class="gi__n" aria-hidden="true">10</span><h4>Monday report and weekly call</h4><p>Messages sent, replies, meetings booked, and meetings held, plus a 20-to-30-minute call to decide what to do more of and what to cut.</p></li>
-            <li><span class="gi__n" aria-hidden="true">11</span><h4>You own everything</h4><p>Domains, inboxes, lists, and messages live in your accounts. If you bring it in-house, your team keeps running it.</p></li>
+          <ol class="gi" start="8">
+            <li><span class="gi__n" aria-hidden="true">08</span><h4>Monday report and weekly call</h4><p>Messages sent, replies, meetings booked, and meetings held, plus a 20-to-30-minute call to decide what to do more of and what to cut.</p></li>
           </ol>
         </section>
       </div>
@@ -625,7 +613,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 24px)}
           <div class="price" data-rv>
             <p class="mono">Setup</p>
             <p class="price__big">$10,000 <span>one time.</span></p>
-            <p>This covers list build and enrichment, CRM cleanup, LinkedIn profile tune-up, domains and inboxes, message packs, and the full system setup before a single campaign goes live.</p>
+            <p>This covers list build and enrichment, CRM cleanup, our sending domains and inboxes, the emails, and the full system setup before a single campaign goes live.</p>
           </div>
           <div class="price price--feat" data-rv style="--d:.06s">
             <p class="mono">Ongoing</p>
@@ -669,12 +657,12 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 24px)}
           <a class="btn btn--light" href="../book.html" data-src="faq">Get More Booked Meetings<span class="btn__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
         </div>
         <div class="qa">
-          <details open><summary>What do you actually do?<span class="qa__x" aria-hidden="true"></span></summary><div class="qa__a"><div><p>The same work, every week. We build a list of the right people. We send them marketing on your behalf that you have approved. We follow up until a real person answers. Then a real person on our team checks the reply, qualifies the prospect, and books the meeting on your calendar. We nurture them so they show up. We build automations and a system that lets you track and convert meetings at the highest rate. We measure one thing: what each meeting cost.</p></div></div></details>
+          <details open><summary>What do you actually do?<span class="qa__x" aria-hidden="true"></span></summary><div class="qa__a"><div><p>The same work, every week. We build a list of the right people. We email them from our own domains and inboxes. We follow up until a real person answers. Then a real person on our team checks the reply, qualifies the prospect, and books the meeting on your calendar. We nurture them so they show up. We build automations and a system that lets you track and convert meetings at the highest rate. We measure one thing: what each meeting cost.</p></div></div></details>
           <details><summary>Who is this NOT for?<span class="qa__x" aria-hidden="true"></span></summary><div class="qa__a"><div><ul><li>Firms under $25M in assets, or firms that only charge by the hour</li><li>Firms with no CRM data and no budget to build a list of their ideal clients</li><li>Firms whose compliance team says no to all outreach</li><li>Firms that want one campaign, not a system</li><li>Firms with no advisor who has time for 8 or more new meetings a month</li></ul><p>These are not judgments. They are the conditions the system needs to produce meetings.</p></div></div></details>
-          <details><summary>What does it cost?<span class="qa__x" aria-hidden="true"></span></summary><div class="qa__a"><div><p>Setup is $10,000, one time. It covers list build and enrichment, CRM cleanup, a LinkedIn profile tune-up, domains and inboxes, message packs, and the full system setup before a single campaign goes live.</p><p>After setup, you pay a $5,000 monthly retainer plus $750 for each qualified, attended meeting. A qualified meeting is with a business owner or HNWI who fits your agreed AUM minimum, niche, and geography, and attends the call live.</p><p>In your first 90 days, our target is at least 24 qualified, attended meetings. If we fall short, we keep running the system at no additional management fee until we hit 24.</p></div></div></details>
+          <details><summary>What does it cost?<span class="qa__x" aria-hidden="true"></span></summary><div class="qa__a"><div><p>Setup is $10,000, one time. It covers list build and enrichment, CRM cleanup, our sending domains and inboxes, the emails, and the full system setup before a single campaign goes live.</p><p>After setup, you pay a $5,000 monthly retainer plus $750 for each qualified, attended meeting. A qualified meeting is with a business owner or HNWI who fits your agreed AUM minimum, niche, and geography, and attends the call live.</p><p>In your first 90 days, our target is at least 24 qualified, attended meetings. If we fall short, we keep running the system at no additional management fee until we hit 24.</p></div></div></details>
           <details><summary>Will we get a lot of bad meetings?<span class="qa__x" aria-hidden="true"></span></summary><div class="qa__a"><div><p>No. Before we start, we ask you questions so you can tell us what a good fit looks like: how much they have, what job or situation they are in, where they are located, and what is going on in their life. A real person reads every reply. People who do not fit get a polite no. You only pay the meeting fee when the person fits your rules and shows up.</p></div></div></details>
           <details><summary>We have tried marketing agencies before.<span class="qa__x" aria-hidden="true"></span></summary><div class="qa__a"><div><p>So have most of the firms we talk to. Agencies sell things like a campaign, a website, or ad views. We sell what actually drives revenue: qualified meetings that happen, and the clients that come with them. We report one number every week. If the number is bad, there is no hiding. Our incentives are aligned with yours.</p></div></div></details>
-          <details><summary>What do you need from us?<span class="qa__x" aria-hidden="true"></span></summary><div class="qa__a"><div><p>One demo call where we determine if we are a good fit. We work out who your ideal client is and how we will get them booked with you. We build you a list and/or you give us access to your CRM data so we can enrich your list. We transform your marketing and social pages with our proven systems and copywriting. Meetings get booked with your qualified dream clients. And your advisors show up with the biggest smile to the meetings we book.</p></div></div></details>
+          <details><summary>What do you need from us?<span class="qa__x" aria-hidden="true"></span></summary><div class="qa__a"><div><p>One demo call where we determine if we are a good fit. We work out who your ideal client is and how we will get them booked with you. We build you a list and/or you give us access to your CRM data so we can enrich your list. We write the emails and set up the sending on our own domains and inboxes. Meetings get booked with your qualified dream clients. And your advisors show up with the biggest smile to the meetings we book.</p></div></div></details>
         </div>
       </div>
       <div class="close">
