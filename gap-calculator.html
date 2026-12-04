@@ -211,7 +211,6 @@ ul.checks li.ok>span:first-child{background:#e7f3ee;color:var(--g)}ul.checks li.
 .subj{font-size:13.5px;font-weight:600;margin:0 0 8px;color:var(--text)}
 
 .rbtn{display:flex;gap:8px}
-.unknown{width:112px;height:112px;flex:none;border-radius:50%;border:10px solid #eef1ef;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:600;color:var(--muted);padding:6px;line-height:1.3}
 details.ed{margin-top:22px}
 .edgrid{display:grid;gap:12px 18px;grid-template-columns:1fr;margin:4px 0 14px}
 @media(min-width:640px){.edgrid{grid-template-columns:1fr 1fr}}@media(min-width:1000px){.edgrid{grid-template-columns:1fr 1fr 1fr}}
@@ -223,20 +222,10 @@ details.ed{margin-top:22px}
 .edi input{border:0;outline:0;font:inherit;font-weight:500;font-size:15px;padding:9px 0;width:100%;min-width:0;background:transparent}
 .edi input[aria-invalid=true]{color:#b42318}
 #ed-err{color:#b42318}
-.calh{font-size:14px;margin:18px 0 10px;color:var(--text)}
-.cal{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-@media(min-width:860px){.cal{grid-template-columns:repeat(12,1fr)}}
-.wk{border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center;background:#fff}
-.wk span{display:block;font-size:11px;color:var(--muted)}.wk b{display:block;font-size:22px;margin-top:2px;color:#9aa3a0}
-.wk.on{background:#e7f3ee;border-color:#bfe0d3}.wk.on b{color:var(--g)}
-.rq{display:grid;gap:14px}
-.rq fieldset{border:0;padding:0;margin:0}
-.rq legend{font-weight:600;font-size:14.5px;margin-bottom:8px}
-.rq label{display:inline-flex;align-items:center;gap:6px;margin:0 14px 6px 0;font-size:14px;cursor:pointer;min-height:32px}
-.rq input{accent-color:var(--g);width:17px;height:17px}
-.flag.act{background:#fff;border-color:var(--line);border-left-color:var(--g)}
+@media(min-width:860px){.flag.act{background:#fff;border-color:var(--line);border-left-color:var(--g)}
 @media print{.pv,.sticky,.k-legal,.rbtn,.cta,#ed-err,.top small{display:none!important}details.ed .edi{border:0}.report{padding:0}.box,.flag{box-shadow:none;break-inside:avoid}body{background:#fff}}
 details.asm.ed{margin-top:16px}
+.qa{margin:0;padding-left:22px;display:grid;gap:12px;font-size:14.5px}.qa li b{display:block}.qa li>span{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
 </style>
 </head>
 <body>
@@ -354,9 +343,8 @@ details.asm.ed{margin-top:16px}
     var gap = Math.max(0, meetings - a.cur);
     var months = a.cur === 0 ? null : Math.ceil(target / (a.cur * a.close * a.avg));
     var cost = a.budget === null || !(a.budget > 0) ? null : (a.budget * 3) / a.scen;
-    var monthly = split(a.scen, [3, 5, 7]), weekly = [];
-    monthly.forEach(function (m) { var base = Math.floor(m / 4), rem = m - base * 4; for (var w = 0; w < 4; w++) weekly.push(base + (w >= 4 - rem ? 1 : 0)); });
-    return { target: target, clients: clients, meetings: meetings, booked: booked, replies: replies, prospects: prospects, touches: touches, gap: gap, gap90: gap * 3, months: months, cost: cost, monthly: monthly, weekly: weekly };
+    var monthly = split(a.scen, [3, 5, 7]);
+    return { target: target, clients: clients, meetings: meetings, booked: booked, replies: replies, prospects: prospects, touches: touches, gap: gap, gap90: gap * 3, months: months, cost: cost, monthly: monthly };
   }
   /* The 90-day scenario: 15 meetings as 3, 5, 7 (ramping); other totals keep the same 3:5:7 shape, remainders go to later months. */
   function split(total, shape) {
@@ -365,20 +353,13 @@ details.asm.ed{margin-top:16px}
     return out;
   }
 
-  /* 4. Calendar-fill readiness: five yes / no / not sure questions instead of reading the website. Unknown stays unknown. */
-  var READY = [
-    { k: 'positioning', q: 'Does your website say plainly who you serve and what you do, above the fold?' },
-    { k: 'niche', q: 'Do you focus on one or two client types (for example business owners or physicians)?' },
-    { k: 'trust', q: 'Does your website show checkable facts: team, credentials, years in practice, your Form ADV link?' },
-    { k: 'contactPath', q: 'Can a prospect book a call or reach you in one click from your website?' },
-    { k: 'educationalContent', q: 'Do you publish articles, guides or a newsletter for the clients you want?' }
-  ];
-  var ready = {};
-  function readiness() {
-    var known = READY.filter(function (r) { return ready[r.k] !== undefined && ready[r.k] !== null; });
-    if (!known.length) return { score: null, n: 0 };
-    return { score: Math.round(known.reduce(function (s, r) { return s + ready[r.k]; }, 0) / known.length), n: known.length };
-  }
+  /* 4. Website checklist: prospects look you up before they book. Plain advice, no score. */
+  var SITE = [
+    ['Say who you serve and what you do at the top of the home page', 'A prospect who clicks through from your message should know in five seconds that you work with people like them.'],
+    ['Show checkable facts', 'Team photos, credentials, years in practice and a link to your Form ADV. Prospects check before they book.'],
+    ['Make booking one click', 'A "Book a call" button that opens your calendar, on every page. Each extra step loses people.'],
+    ['Have one page for the client type you are targeting', 'A page about business owners, physicians or whoever you are contacting, so the message and the website match.'],
+    ['Publish something useful for them', 'An article, guide or newsletter for that client type gives a hesitant prospect a reason to stay in touch.']];
 
   /* 5. Formatting. */
   function n(v) { return Math.round(v).toLocaleString('en-US'); }
@@ -416,7 +397,7 @@ details.asm.ed{margin-top:16px}
       { t: 'Have a real person answer every reply', d: 'Fast, personal replies turn interest into booked meetings. Slow or automated replies lose them.' }];
   }
   function body(a) {
-    var m = model(a), r = readiness();
+    var m = model(a);
     var h = '';
     h += cta('cta1');
     h += LM.sec('g1', 1, 'Your monthly funnel', 'Worked backward from the <b>' + n(m.meetings) + ' attended, qualified meetings</b> a month your goal needs. Top to bottom, it shows how many prospects it takes to get there. Each step is rounded up.') + '<div class="scwrap"><table class="sc"><thead><tr><th>Step</th><th>Per month</th><th>Rate used</th></tr></thead><tbody>' +
@@ -427,11 +408,8 @@ details.asm.ed{margin-top:16px}
       '<tr><td>New clients (yearly)</td><td>' + (Math.round(m.clients * 10) / 10) + ' a year</td><td>at ' + compact(a.avg) + ' each</td></tr></tbody></table></div>' + (m.cost === null ? '<p class="sub" style="margin-top:10px">Add a monthly outreach budget in the assumptions to see a cost per attended meeting.</p>' : '<p class="sub" style="margin-top:10px"><b>Cost per attended meeting: ' + money(m.cost) + '</b>, your budget over 90 days divided by ' + a.scen + ' scenario meetings.</p>') + '</section>';
     h += LM.sec('g2', 2, 'The next 90 days', 'Three paces side by side: what your goal needs, what you get now, and a ramping scenario of ' + a.scen + ' meetings (change it in the assumptions). They are alternatives, not added together.') + '<div class="scwrap"><table class="sc"><thead><tr><th>Month</th><th>Pace you need</th><th>Your current pace</th><th>Scenario (' + a.scen + ' in 90 days)</th></tr></thead><tbody>' +
       [0, 1, 2].map(function (i) { return '<tr><td>Month ' + (i + 1) + '</td><td>' + n(m.meetings) + '</td><td>' + n(a.cur) + '</td><td>' + m.monthly[i] + '</td></tr>'; }).join('') +
-      '<tr class="base"><td>90 days</td><td>' + n(m.meetings * 3) + '</td><td>' + n(a.cur * 3) + '</td><td>' + a.scen + '</td></tr></tbody></table></div>' +
-      '<h4 class="calh">Scenario, week by week (12 illustrative weeks, not calendar dates)</h4><div class="cal">' + m.weekly.map(function (w, i) { return '<div class="wk' + (w ? ' on' : '') + '"><span>Week ' + (i + 1) + '</span><b>' + w + '</b></div>'; }).join('') + '</div></section>';
-    h += LM.sec('g3', 3, 'Calendar-fill readiness', 'Optional. Five things that make a prospect more likely to book once they look you up. ' + (r.score === null ? 'Answer them to get a readiness score. "Not sure" counts as unknown, not as a no.' : '<b>Your readiness: ' + r.score + ' / 100</b>, from ' + r.n + ' of 5 answers. "Not sure" counts as unknown, not as a no.')) + '<div class="box"><div class="rq">' + READY.map(function (q) {
-      var v = ready[q.k]; return '<fieldset><legend>' + esc(q.q) + '</legend>' + [['Yes', 100], ['Partly', 50], ['No', 0], ['Not sure', null]].map(function (o) { return '<label><input type="radio" name="rq-' + q.k + '" data-k="' + q.k + '" value="' + (o[1] === null ? '' : o[1]) + '"' + ((v === undefined ? null : v) === o[1] ? ' checked' : '') + '> ' + o[0] + '</label>'; }).join('') + '</fieldset>';
-    }).join('') + '</div></div></section>';
+      '<tr class="base"><td>90 days</td><td>' + n(m.meetings * 3) + '</td><td>' + n(a.cur * 3) + '</td><td>' + a.scen + '</td></tr></tbody></table></div>' + '</section>';
+    h += LM.sec('g3', 3, 'Check your website before outreach starts', 'Most prospects look you up before they agree to a meeting. Five things that help them say yes.') + '<div class="box"><ol class="qa">' + SITE.map(function (q) { return '<li><b>' + esc(q[0]) + '</b><span>' + esc(q[1]) + '</span></li>'; }).join('') + '</ol></div></section>';
     var acts = actions(a, m);
     h += LM.sec('g4', 4, 'Five actions for the next 90 days', 'In the order we would do them, based on your numbers.') + '<div class="flags">' + acts.map(function (x, i) { return '<div class="flag act"><div class="fh"><strong>' + (i + 1) + '. ' + x.t + '</strong></div><p>' + x.d + '</p></div>'; }).join('') + '</div><p class="sub" style="margin-top:10px">General recommendations based on your numbers, not on a review of your website.</p></section>';
     h += LM.next('What to do next', 'Three steps to test this model against your own numbers.', [
@@ -462,7 +440,7 @@ details.asm.ed{margin-top:16px}
       toc: [
         { id: 'g1', t: 'Your monthly funnel', d: 'Prospects, replies and bookings behind each meeting.' },
         { id: 'g2', t: 'The next 90 days', d: 'Month by month and week by week.' },
-        { id: 'g3', t: 'Calendar-fill readiness', d: 'Five optional questions about your website.' },
+        { id: 'g3', t: 'Check your website', d: 'Five things prospects look for before they book.' },
         { id: 'g4', t: 'Five actions', d: 'What to do first, in order.' }] });
   }
   function render() {
@@ -470,11 +448,8 @@ details.asm.ed{margin-top:16px}
       '<div id="top">' + top(X.a) + '</div>' + editor(X.a) + '<div id="body">' + body(X.a) + '</div>' + cta('cta2');
   }
   function refresh() { $('top').innerHTML = top(X.a); $('body').innerHTML = body(X.a); wireBody(); }
-  function wireBody() {
-    Array.prototype.forEach.call($('body').querySelectorAll('input[type=radio]'), function (r) {
-      r.addEventListener('change', function () { ready[r.getAttribute('data-k')] = r.value === '' ? null : Number(r.value); var y = window.scrollY; refresh(); window.scrollTo(0, y); });
-    });
-  }
+  function wireBody() {}
+
 
   /* 7. The lead goes to GHL (stage email_capture), with the inputs and the headline numbers. */
   var C = window.AB_CONFIG || {}, T0 = Date.now(), utm = {};
