@@ -377,6 +377,12 @@ mark.fl sup,.flag q sup{font-size:10px;font-weight:700;margin-left:2px;color:#8f
         : qs + ' questions. Keep the one that matters, so the reply takes five seconds.', hard ? 'Replace the hard sell with one easy question' : 'End with one easy question');
     add('Easy to reply to', 8, links === 0 ? 1 : x.ch === 'email' && links === 1 ? 0.5 : 0, 'No links, which helps it get delivered and read.', 'Has ' + links + ' link' + (links === 1 ? '' : 's') + '. Leave links out of a first message: they look like marketing and hurt delivery.', 'Take out the link');
     var engage = clamp(checks.reduce(function (a, c) { return a + c.pts; }, 0) / checks.reduce(function (a, c) { return a + c.max; }, 0) * 100);
+    /* Caps, so the number cannot flatter a message that will not work: most checks pass when a message simply lacks
+       mistakes, so a short pitch with nothing in it would otherwise score well. */
+    var capWhy = '';
+    if (C1.high && engage > 40) { engage = 40; capWhy = 'Held at 40 while high-risk lines are in it. Replies earned with a promise are not replies you can use.'; }
+    else if (lc <= 0.2 && engage > 45) { engage = 45; capWhy = 'Held at 45 because the length is far from what gets read.'; }
+    else if (!named && !reason && engage > 60) { engage = 60; capWhy = 'Held at 60 because nothing in it is about this person.'; }
 
     /* The cleaned-up draft: mechanical edits only, every change listed. */
     var changes = [], draft = text;
@@ -414,11 +420,12 @@ mark.fl sup,.flag q sup{font-size:10px;font-weight:700;margin-left:2px;color:#8f
     }
     var d2 = draft.replace(/!+/g, '.').replace(/\.{2,}/g, '.'); if (d2 !== draft) { draft = d2; changes.push('Changed exclamation points to periods.'); }
     draft = draft.replace(/[ \t]{2,}/g, ' ').replace(/ \./g, '.').replace(/^[ \t]+|[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n').trim();
+    var gutted = changes.length > 0 && words(draft.replace(/\[REMOVED[^\]]*\]/g, '')).length < 12;
     if (x.ch === 'email' && !optout) { draft += '\n\nIf you would rather not hear from me, just reply and let me know.'; changes.push('Added an opt-out line.'); }
     if (x.ch === 'email' && !address) { draft += '\n[Your name], [Firm name]\n[Physical mailing address]'; changes.push('Added a placeholder for your mailing address.'); }
 
     var high = C1.high, rev = C1.rev;
-    return { flags: flags, order: order, score: score, risk: 100 - score, level: level, high: high, rev: rev, engage: engage, checks: checks, draft: draft, changes: changes,
+    return { flags: flags, order: order, score: score, risk: 100 - score, level: level, high: high, rev: rev, engage: engage, capWhy: capWhy, gutted: gutted, checks: checks, draft: draft, changes: changes,
       canspam: canspam, optout: optout, address: address, aud: aud, ch: x.ch };
   }
 
@@ -458,8 +465,8 @@ mark.fl sup,.flag q sup{font-size:10px;font-weight:700;margin-left:2px;color:#8f
     var etone = r.engage >= 75 ? 'ok' : r.engage >= 55 ? 'mid' : 'bad', etag = r.engage >= 75 ? 'Strong' : r.engage >= 55 ? 'Solid' : 'Needs work';
     var line = r.level === 'High' ? 'Not ready to send. ' + plural(r.high, 'line') + ' would usually be stopped by a compliance team as written.'
       : r.level === 'Moderate' ? 'Close, but ' + plural(r.rev, 'line') + ' will draw questions from your compliance team.'
-      : r.engage >= 75 ? 'Ready for your compliance team. Low risk, and written to earn replies.'
-      : 'Low compliance risk. The writing, not the rules, is what will cost you replies.';
+      : r.engage >= 75 ? 'No red flags found, and written to earn replies. Send it to your compliance team for sign-off.'
+      : 'No red flags found. The writing, not the rules, is what will cost you replies.';
     var tone = r.level === 'Low' && r.engage < 75 ? 'mid' : ctone;
     /* "Do these first": the most serious flags, the email-law gaps, then the checks that lost the most points. */
     var fixes = [];
@@ -477,8 +484,8 @@ mark.fl sup,.flag q sup{font-size:10px;font-weight:700;margin-left:2px;color:#8f
     h += LM.summary({ tone: tone, line: line,
       sub: 'We checked your ' + lname + ' against ' + RULES.length + ' rules drawn from the SEC Marketing Rule and ' + r.checks.length + ' habits of outreach that gets replies. Two scores sum it up. Everything below shows exactly what caused them and how to fix it.',
       scores: [
-        { label: 'Compliance score', value: r.score, tone: ctone, tag: r.level + ' risk', what: r.flags.length ? plural(r.flags.length, 'line') + ' flagged: ' + [r.high ? r.high + ' high' : '', r.rev ? r.rev + ' to review' : '', r.flags.length - r.high - r.rev ? (r.flags.length - r.high - r.rev) + ' to verify' : ''].filter(Boolean).join(', ') + (r.canspam ? ', plus an email-law gap.' : '.') : (r.canspam ? 'No Marketing Rule flags. Points come off only for the email-law gap.' : 'Nothing matched the rule book.'), scale: 'Higher is safer. 75 to 100 low risk · 41 to 74 moderate · 0 to 40 high.' },
-        { label: 'Engagement score', value: r.engage, tone: etone, tag: etag, what: r.checks.filter(function (c) { return c.ok; }).length + ' of ' + r.checks.length + ' reply habits met in full.', scale: 'Higher is better. 75+ strong · 55 to 74 solid · under 55 needs work. Not a reply-rate forecast.' }],
+        { label: 'Compliance score', value: r.score, tone: ctone, tag: r.level === 'Low' ? 'No red flags' : r.level + ' risk', what: r.flags.length ? plural(r.flags.length, 'line') + ' flagged: ' + [r.high ? r.high + ' high' : '', r.rev ? r.rev + ' to review' : '', r.flags.length - r.high - r.rev ? (r.flags.length - r.high - r.rev) + ' to verify' : ''].filter(Boolean).join(', ') + (r.canspam ? ', plus an email-law gap.' : '.') : (r.canspam ? 'No Marketing Rule flags. Points come off only for the email-law gap.' : 'No red flags found. This is a check for common problems, not approval: only your compliance team can sign off.'), scale: 'Higher is safer. 75 to 100 no red flags · 41 to 74 moderate risk · 0 to 40 high risk.' },
+        { label: 'Engagement score', value: r.engage, tone: etone, tag: etag, what: r.capWhy || r.checks.filter(function (c) { return c.ok; }).length + ' of ' + r.checks.length + ' reply habits met in full.', scale: 'Higher is better. 75+ strong · 55 to 74 solid · under 55 needs work. Not a reply-rate forecast.' }],
       fixes: fixes.length ? fixes : null, fixesTitle: r.level === 'Low' && r.engage >= 75 ? 'Small improvements' : 'Do these first',
       toc: [
         { id: 'm1', t: 'Your message, marked up', d: 'Every flagged word, highlighted where it sits.' },
@@ -507,7 +514,8 @@ mark.fl sup,.flag q sup{font-size:10px;font-weight:700;margin-left:2px;color:#8f
         }).join('') + '</ul></div>';
       }).join('') + '</div></section>';
     h += cta('cta1');
-    h += LM.sec('m4', 4, 'Cleaned-up draft', 'Your own ' + esc(lname) + ' with mechanical edits only: risky sentences taken out and marked, the hard sell softened' + (x.ch === 'email' ? ', an opt-out added' : '') + '. <b>Read it before you use it.</b> Where a sentence was removed, write your own replacement or leave the gap.') +
+    if (r.gutted) h += LM.sec('m4', 4, 'Cleaned-up draft', 'There is nothing left to clean up.') + '<div class="box ang"><p style="margin:0"><b>Almost every sentence in this ' + esc(lname) + ' was flagged, so taking them out leaves nothing to send.</b> Do not try to reword the same pitch. Start from one of the examples in section 5 and add one true, specific detail about the person you are writing to.</p></div></section>';
+    else h += LM.sec('m4', 4, 'Cleaned-up draft', 'Your own ' + esc(lname) + ' with mechanical edits only: risky sentences taken out and marked, the hard sell softened' + (x.ch === 'email' ? ', an opt-out added' : '') + '. <b>Read it before you use it.</b> Where a sentence was removed, write your own replacement or leave the gap.') +
       '<div class="box ang"><blockquote id="dr0" class="plain pre">' + ph(r.draft) + '</blockquote>' +
       (r.changes.length ? '<h4 class="chg">What changed</h4><ul class="lst rec">' + r.changes.map(function (c) { return '<li>• ' + esc(c) + '</li>'; }).join('') + '</ul>' : '<p class="sub">No mechanical changes were needed.</p>') + '<button class="ghost" type="button" data-copy="dr0">Copy draft</button></div></section>';
     var ex = examples(r.aud, x.ch);

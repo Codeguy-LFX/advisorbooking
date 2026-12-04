@@ -15,7 +15,7 @@
         does with it: cut the sentence, drop the word, or leave it for the firm to check. */
   var OUTCOME = /\b(?:returns?|income|grow\w*|results?|retire\w*|money|portfolios?|savings|assets|profits?|gains?|tax\w*|outcomes?|secure|double|save|nest egg|future|invest\w*|performance|loss\w*)\b/i;
   var RULES = [
-    { id: 'perf', short: 'performance claim', cat: 'Performance or returns', sev: 'High', cite: '206(4)-1(d) and (a)(6)', fix: 'cut', res: [
+    { id: 'perf', short: 'performance claim', cat: 'Performance or returns', sev: 'High', cite: '206(4)-1(d) and (a)(6)', fix: 'cut', not: /\b(?:our|my|the|annual|advisory|management|a) fees? (?:is|are|of)\b|\b(?:we|i) charge\b/i, res: [
       /\b(?:returned|gained|earned|grew|averaged|delivered|generated|produced|achieved|posted)\s+(?:(?:an?|our clients|clients|investors)\s+)?(?:(?:average|annual|annualized|net|gross)\s+)?(?:(?:of|over|nearly|almost|about|roughly|more than|up to)\s+)?\d+(?:\.\d+)?\s?%/gi,
       /\b\d+(?:\.\d+)?\s?%\s*(?:(?:average|annual(?:ized)?|net|gross|yearly|total|cumulative)\s+)?(?:returns?|growth|gains?|yield|per year|a year|annually|last year|this year|in \d{4}|ytd|year[- ]to[- ]date|since inception|over (?:the )?(?:last|past) \d+ years)\b/gi,
       /\bup \d+(?:\.\d+)?\s?% (?:this|last|in|since)\b/gi,
@@ -74,7 +74,8 @@
     { id: 'res', short: 'client results claim', cat: 'Client results claim', sev: 'Review', cite: '206(4)-1(a)(2) and (a)(6)', fix: 'cut', res: [
       /\b(?:saved|helped) (?:my |our )?clients? (?:save )?(?:over |more than |nearly )?\$\d[\d,.]*\s?(?:k|m|million)?/gi,
       /\bclients (?:have )?(?:seen|achieved|earned|saved|gained|grown)\b/gi,
-      /\bhelped (?:over |more than )?\d[\d,]* (?:clients|families|people|business owners|doctors|executives) (?:retire|save|grow|double)\w*/gi],
+      /\bhelped (?:over |more than )?\d[\d,]* (?:clients|families|people|business owners|doctors|executives) (?:retire|save|grow|double)\w*/gi,
+      /\bhelped (?:hundreds|thousands|dozens|many|countless|so many)(?: of)? (?:clients|families|people|business owners|doctors|executives|retirees|investors)\b/gi],
       why: 'Points to results clients got. That is a factual claim the firm must be able to prove, and a few picked results can read as typical when they are not.',
       alt: 'Name the kind of work instead of the result: "I help business owners plan around a sale with their CPA."' },
     { id: 'rate', short: 'award or ranking', cat: 'Award, rating or ranking', sev: 'Review', cite: '206(4)-1(c)', fix: 'cut', neg: 1, res: [
@@ -119,6 +120,79 @@
       /\bbefore the (?:next )?(?:crash|recession|market drops?)\b/gi],
       why: 'Pressure or fear language can be misleading, and it lowers trust with the people you most want to meet.',
       alt: 'Give a calm, specific reason to talk now, such as a real date or decision they face.' },
+    /* CONCEPT RULES. The rules above match known phrases; these match ideas, so new wording is still caught:
+       a size word next to a results word ("high return", "steady income"), a small-amount word next to a risk word
+       ("low risk", "no downside"), a certainty word about money, a product pitch, a comparison. */
+    { id: 'hiret', short: 'claim about returns', cat: 'Claim of high or steady returns', sev: 'High', cite: '206(4)-1(a)(1), (a)(4) and (d)', fix: 'cut', neg: 2, res: [
+      /\b(?:high|higher|highest|big|bigger|huge|strong|stronger|great|greater|excellent|superior|exceptional|outstanding|impressive|amazing|incredible|massive|solid|steady|stable|reliable|consistent|predictable|dependable|attractive|healthy|double[- ]digit|triple[- ]digit|above[- ]average|better|best|maximum|max|top|generous|substantial|significant|handsome|sizable|outsized|enhanced|superb|fantastic|awesome|good|nice|real|serious|safe|secure|guaranteed|fixed|easy|quick|fast)[- ](?:(?:and|annual|annualized|investment|monthly|yearly|passive|tax[- ]free|net|market|portfolio|long[- ]term|short[- ]term)[- ])*(?:returns?|yields?|gains|profits?|roi|payouts?|upside|performance|dividends?)\b/gi,
+      /\b(?:returns?|yields?|gains|profits?|payouts?|interest) (?:of|up to|as high as|above|over|exceeding|around|near) \d/gi,
+      /\b(?:steady|stable|reliable|consistent|predictable|dependable|secure|safe|lifetime|worry[- ]free|guaranteed|passive) (?:(?:monthly|retirement|annual|passive|lifetime|tax[- ]free|stream of|streams of) )*(?:income|cash ?flow|paychecks?|growth)\b/gi,
+      /\b\d+(?:\.\d+)?x (?:your |the |their )?(?:money|returns?|investments?|portfolios?|growth|savings)\b/gi,
+      /\b(?:make|making|makes|made|earn|earning|earns) (?:you |your clients |my clients |our clients |clients |investors |our investors |people |them )?(?:more |serious |real |big |extra |easy |fast |quick |good |a lot of |lots of |tons of )?(?:money|profits?|a fortune|a killing)\b/gi,
+      /\b(?:get(?:ting)? rich|become a millionaire|easy money|build wealth fast|grow your (?:money|wealth|savings|portfolio|nest egg) (?:fast|quickly|faster))\b/gi,
+      /\b(?:always|consistently) (?:make|makes|earn|earns|beat|beats|grow|grows|deliver|delivers|profit|profits|win|wins|go(?:es)? up)\b/gi,
+      /\b(?:only|always|just|keeps?) (?:goes?|going) up\b/gi,
+      /\bnever (?:had|have|has) a (?:down|losing|negative|bad) (?:year|quarter|month)\b/gi,
+      /\b(?:wins?|works?|profits?|makes? money|performs?|grows?) in (?:any|every|all|up and down|good and bad) markets?\b/gi,
+      /\b(?:twice|double|triple|\d+ times) as much\b/gi, /\b(?:double|triple|quadruple|multiply) (?:your|their|the|my clients'?)\b/gi,
+      /\bup (?:five|six|seven) figures\b/gi, /\b(?:crushing|killing) it\b/gi, /\bfree money\b/gi, /\bretire in \d+ (?:years|months)\b/gi,
+      /\bget you (?:way |far |much |a lot |so much )?(?:more|better|higher)\b/gi],
+      why: 'Talks up investment returns. A size word next to "return", "yield" or "income" reads as a promise of results. Performance has to be shown net of fees with set time periods and its risks, which a cold message cannot do.',
+      alt: 'Describe the work, not the outcome: "I help business owners decide how much to keep in the company and how much to invest outside it."' },
+    { id: 'pct', short: 'performance figure', cat: 'Performance or returns', sev: 'High', cite: '206(4)-1(d) and (a)(6)', fix: 'cut', neg: 1,
+      ctx: /\b(?:returns?|yields?|gains?|profits?|interest|grow\w*|earn\w*|income|performance|invest\w*|portfolios?|annually|per year|a year|a month|monthly|payouts?|dividends?)\b/i,
+      not: /\b(?:fees?|charges?|costs?|tax rate|tax bracket|discount|commission)\b/i, res: [
+      /\b\d+(?:\.\d+)?\s?(?:%|percent\b)/gi],
+      why: 'A percentage in a sentence about investing reads as a performance figure. Performance in an advertisement has to show net-of-fee results with 1, 5 and 10-year periods, presented in a fair and balanced way.',
+      alt: 'Leave numbers about results out of outreach. Describe your process instead.' },
+    { id: 'lowrisk', short: 'claim that plays down risk', cat: 'Plays down risk', sev: 'High', cite: '206(4)-1(a)(1) and (a)(4)', fix: 'cut', neg: 2, res: [
+      /\b(?:low|lowest|little|minimal|minimum|negligible|small|tiny|zero|no|virtually no|almost no|hardly any|next to no|very little)[- ](?:to[- ]no[- ]|or[- ]no[- ])?(?:risks?|downside|volatility|loss(?:es)?)\b/gi,
+      /\b(?:without|with no|free of|free from) (?:any |the |all |much )?(?:risks?|downside|volatility|loss(?:es)?|worry|stress)\b/gi,
+      /\b(?:eliminat\w+|remov\w+|tak\w+ away|tak\w+ out|get\w* rid of) (?:all |any |the |your |market |investment )*(?:risks?|downside|volatility|guesswork)\b/gi,
+      /\b(?:safe|safest|safer|secure|protected|insured|stable) (?:and \w+ )?(?:investments?|returns?|options?|bets?|havens?|place for your (?:money|savings)|way to (?:invest|grow|earn)|money|strateg(?:y|ies)|products?|opportunit(?:y|ies))\b/gi,
+      /\b(?:can'?t|cannot|couldn'?t) go wrong\b/gi, /\bnothing to lose\b/gi,
+      /\b(?:keep|keeps|keeping) your (?:money|principal|savings|retirement) safe\b/gi,
+      /\byour (?:money|principal|savings|retirement|nest egg) (?:is|will be|stays) (?:safe|protected|secure)\b/gi,
+      /\b(?:sure[- ]?fire|fool[- ]?proof|fail[- ]?safe|bullet[- ]?proof|can'?t[- ]miss|no[- ]brainer|slam dunk)\b/gi,
+      /\b(?:can|will|could|would) never (?:go down|lose|drop|fall|decline)\b/gi,
+      /\b(?:zero|no|little|low|small) chance of (?:loss|losing|a loss)\b/gi,
+      /\b100% (?:safe|secure|guaranteed|protected)\b/gi, /\bstop losing money\b/gi, /\bno catch\b/gi],
+      why: 'Plays down risk. Every investment can lose value, so calling one low-risk or safe without the other side reads as misleading. Paired with a promise of high returns, it is the classic sign of a pitch regulators act on.',
+      alt: 'Talk about how you look at risk, not how little there is: "We start with how much risk you actually need to take."' },
+    { id: 'lessrisk', short: 'one-sided benefit', cat: 'Benefit without the trade-offs', sev: 'Review', cite: '206(4)-1(a)(4)', fix: 'none', neg: 1, res: [
+      /\b(?:lower|less|reduc\w+|limit(?:ed|ing|s)?|cut(?:ting|s)?|minimi[sz]\w+) (?:your |the |portfolio |investment |market |overall )*(?:risks?|downside|volatility|loss(?:es)?)\b/gi,
+      /\b(?:beat|beats|beating|outpace|outpaces|stay ahead of|keep up with) inflation\b/gi,
+      /\b(?:lower|reduce|cut|slash|shrink) (?:your )?(?:tax(?:es)?|tax bill|fees)\b/gi,
+      /\b(?:protect|preserve|safeguard)\w* your (?:principal|capital|nest egg|savings|wealth|retirement)\b/gi],
+      why: 'States a benefit without its risks or limits. The rule asks for fair and balanced treatment of material risks when you mention a benefit.',
+      alt: 'Name the topic, not the result: "I help business owners plan around taxes with their CPA."' },
+    { id: 'offer', short: 'investment pitch', cat: 'Pitches an investment', sev: 'Review', cite: '206(4)-1(a)(4) and (a)(5)', fix: 'cut', neg: 1, res: [
+      /\b(?:investment|investing) (?:opportunit(?:y|ies)|offers?|deals?|products?|vehicles?|guarantees?|programs?|schemes?)\b/gi,
+      /\b(?:i|we) (?:have|offer|sell|found|know (?:of|about)|can get you(?: into)?) (?:an? |the |some |this )(?:[\w-]+ ){0,5}(?:investments?|funds?|stocks?|annuit(?:y|ies)|products?|opportunit(?:y|ies)|deals?)\b/gi,
+      /\b(?:opportunity to invest|chance to invest|get in (?:early|now)|get in on|ground[- ]floor|pre[- ]ipo|private placement|stock (?:tips?|picks?)|hot (?:stocks?|tips?|picks?))\b/gi],
+      why: 'Pitches an investment or product to someone you have not met. Anything about a specific investment has to be fair and balanced, show its risks and suit the person. A cold message cannot do that.',
+      alt: 'Offer a conversation, not a product: "Would a short conversation about your plans be useful?"' },
+    { id: 'hype', short: 'hype claim', cat: 'Hype or unproven claim', sev: 'Review', cite: '206(4)-1(a)(1) and (a)(2)', fix: 'cut', neg: 1, res: [
+      /\bproven (?:strateg(?:y|ies)|systems?|methods?|formulas?|approach|track record|process|results|way|plan)\b/gi,
+      /\b(?:secrets?|little[- ]known|loopholes?|insider|once[- ]in[- ]a[- ]lifetime|game[- ]chang\w+|revolutionary|breakthrough|exclusive (?:opportunit(?:y|ies)|access|offers?|deals?)|wealth[- ]building|financial independence|passive income|life[- ]changing)\b/gi,
+      /\bwall street (?:doesn'?t|does not|won'?t|will not) want\b/gi,
+      /\b(?:what|how) the (?:rich|wealthy|banks|big firms) (?:use|do|know|don'?t)\b/gi],
+      why: 'Hype wording makes a claim the firm would have to prove, and it reads like the pitches investors are warned about.',
+      alt: 'Use a plain, specific fact about how you work.' },
+    { id: 'cmp', short: 'comparison', cat: 'Comparison to back up', sev: 'Review', cite: '206(4)-1(a)(2) and (a)(4)', fix: 'cut', neg: 1, res: [
+      /\b(?:better|higher|more|safer|cheaper|lower|less)(?: [\w-]+){0,3} than (?:the |your |a |an |any |most |other )*(?:banks?|cds?|savings accounts?|market|current (?:advisor|adviser|planner|broker)|advisors?|advisers?|brokers?|competitors?|firms?|bonds?|index(?: funds?)?|annuit(?:y|ies)|wall street|big firms?|wirehouses?|robo[- ]advisors?)\b/gi,
+      /\b(?:lowest|cheapest)[- ](?:fees?|cost|costs|price|prices|rates?)\b/gi, /\blowest[- ]cost\b/gi,
+      /\bunlike (?:other|most|your|big|the) (?:[\w-]+ )?(?:advisors?|advisers?|brokers?|firms?|planners?|banks?)\b/gi,
+      /\bleaving money on the table\b/gi, /\b(?:banks?|advisors?|advisers?|brokers?) (?:can'?t|cannot|won'?t|will not) match\b/gi],
+      why: 'Compares you or an investment with something else. A comparison is a claim of fact the firm must be able to prove, and it has to be fair about what differs: risk, fees and guarantees.',
+      alt: 'Say what you do without the comparison.' },
+    /* THE SAFETY NET. Any talk of returns that no rule above matched still gets a review flag, so a message about
+       investment results can never come out as low risk just because the wording was new. Dropped in check() when the
+       same sentence already has another flag. */
+    { id: 'topic', short: 'mention of returns', cat: 'Mentions returns or losses', sev: 'Review', cite: '206(4)-1(a) and (d)', fix: 'none', neg: 1, pre: /\b(?:tax|capital|non) ?$/i, res: [
+      /\b(?:return(?! (?:your|my|the|to|a|an|this|that|it|them)\b)|returns(?! (?:your|my|to|it|them)\b)|yields?|profits?(?![- ]sharing)|gains|outperform\w*|roi|losses|risky)\b/gi],
+      why: 'Mentions investment returns or losses. This wording did not match a specific pattern, but statements about results are where the Marketing Rule is strictest. Read it the way your compliance team would: is it fair, balanced and provable?',
+      alt: 'If the sentence is about results, describe your process instead. If it is not, leave it and tell your compliance team why.' },
     { id: 'fact', short: 'fact to back up', cat: 'Fact to back up', sev: 'Verify', cite: '206(4)-1(a)(2)', fix: 'none', res: [
       /\b(?:we|i) (?:manage|oversee|advise on) (?:over |more than |nearly |about |roughly )?\$\d[\d,.]*\s?(?:k|m|mm|million|b|bn|billion)\b/gi,
       /\b(?:over |more than |nearly |almost )?\d[\d,]{1,6}\+? (?:clients|families|households|business owners|physicians|doctors|executives)\b/gi,
@@ -129,6 +203,9 @@
   ];
   var SEV = { High: { w: 45, w2: 25, cls: 'bad', name: 'High', means: 'Usually stopped as written' }, Review: { w: 18, w2: 10, cls: 'mid', name: 'Review', means: 'Needs a compliance look' }, Verify: { w: 3, w2: 3, cls: 'vf', name: 'Verify', means: 'Fine if you can prove it' } };
   var NEG = /\b(?:not|no|never|don'?t|doesn'?t|do not|does not|can'?t|cannot|won'?t|will not|isn'?t|is not|aren'?t|without|nor|no one can|nobody can)\b[^.!?\n]{0,28}$/i;
+  /* neg: 2 uses this narrower test: only a verb negation cancels ("we do not offer high returns"), not a bare "no". */
+  var NEGV = /\b(?:not|never|don'?t|doesn'?t|do not|does not|can'?t|cannot|won'?t|will not|isn'?t|is not|aren'?t|nobody can|no one can|no (?:investment|strategy|product|fund|adviser|advisor) (?:is|can|has|offers))\b[^.!?\n]{0,28}$/i;
+  var DISC_IDS = { perf: 1, guar: 1, prom: 1, hypo: 1, hiret: 1, pct: 1, lowrisk: 1, topic: 1 };
   var DISCLOSURE = /past performance (?:is|does|may)(?: not|n'?t)|not (?:a )?guarantee of future|no guarantee(?:s)? (?:of|that)|investing involves risk|may lose (?:value|money)/i;
 
   /* Sentences with their place in the text. A sentence ends at a line break or at . ! ? followed by a space, except after
@@ -159,9 +236,11 @@
         while ((m = re.exec(text))) {
           if (!m[0]) { re.lastIndex++; continue; }
           var phrase = m[0].replace(/\s+$/, ''), s = sentAt(list, m.index) || { a: 0, b: text.length, text: text };
-          if (r.neg && NEG.test(text.slice(s.a, m.index))) continue;
+          if (r.neg && (r.neg === 2 ? NEGV : NEG).test(text.slice(s.a, m.index))) continue;
           if (r.ctx && !r.ctx.test(s.text)) continue;
-          if ((r.id === 'perf' || r.id === 'guar' || r.id === 'prom' || r.id === 'hypo') && DISCLOSURE.test(s.text)) continue;
+          if (r.not && r.not.test(s.text)) continue;
+          if (r.pre && r.pre.test(text.slice(s.a, m.index))) continue;
+          if (DISC_IDS[r.id] && DISCLOSURE.test(s.text)) continue;
           found.push({ phrase: phrase, at: m.index, end: m.index + phrase.length, where: where, r: r, sent: s });
         }
       });
@@ -187,6 +266,7 @@
   function check(parts, extraPenalty) {
     var all = [];
     parts.forEach(function (p) { if (p.text) all = all.concat(scan(p.text, p.where)); });
+    all = all.filter(function (f) { return f.r.id !== 'topic' || !all.some(function (g) { return g !== f && g.r.id !== 'topic' && g.where === f.where && g.sent.a === f.sent.a; }); });
     var sevOrder = { High: 0, Review: 1, Verify: 2 }, flags = [], seen = {};
     all.forEach(function (f) {
       var k1 = f.where + '|' + f.r.cat + '|' + f.sent.a, k2 = f.where + '|' + f.r.cat + '|' + f.phrase.toLowerCase(), p = seen[k1] || seen[k2];
