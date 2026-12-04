@@ -252,6 +252,8 @@ details.ed{margin-top:22px}
 .segc details{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
 .segc summary{cursor:pointer;font-weight:650;padding:6px 0}
 .step{margin-top:10px}.step .ghost{margin-top:8px;font-size:13px;padding:6px 12px}
+.qa{margin:8px 0 0;padding-left:22px;display:grid;gap:12px;font-size:14.5px}.qa li b{display:block}.qa li>span{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}.qa pre.bool{margin:8px 0 6px}
+.segc .crit .mini{list-style:none;padding:0;margin:6px 0 8px}.segc .crit pre.bool{font-size:12.5px;margin:8px 0 6px}
 .step .ch{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:650;color:var(--g);margin-bottom:6px}
 .step blockquote{margin:0;background:#f8fafc;border-radius:10px;padding:12px 14px;font-size:14px}
 pre.bool{background:#0d0f0e;color:#7ee2b8;border-radius:12px;padding:14px 16px;font-family:var(--f-mono);font-size:13px;white-space:pre-wrap;word-break:break-word;margin:8px 0}
@@ -267,8 +269,8 @@ pre.bool{background:#0d0f0e;color:#7ee2b8;border-radius:12px;padding:14px 16px;f
 <section class="hero">
   <span class="chip">Free prospect strategy tool for independent RIAs</span>
   <h1>Your next ideal clients start <span>with a clearer map.</span></h1>
-  <p class="lede">Answer five quick questions about who you serve. Get your niche clarity score, five target segments, LinkedIn search filters and outreach drafts, in about a minute.</p>
-  <ul class="ticks"><li>Five prioritized segments</li><li>LinkedIn titles and search string</li><li>3-step outreach drafts</li></ul>
+  <p class="lede">Answer five quick questions about who you serve. Get five groups of prospects to contact in order, the exact LinkedIn filters to find them, and outreach drafts for each, in about a minute.</p>
+  <ul class="ticks"><li>Five target groups, in order</li><li>Step-by-step LinkedIn list build</li><li>3-step outreach drafts</li></ul>
 </section>
 
 <form class="est card" id="f" novalidate method="dialog" onsubmit="return false">
@@ -355,7 +357,6 @@ pre.bool{background:#0d0f0e;color:#7ee2b8;border-radius:12px;padding:14px 16px;f
         company size and location, not age, wealth or plans to sell, so those need qualifying on the call. */
   var LIB = {
     owners: { who: 'business owners', titles: ['Owner', 'Founder', 'President', 'CEO', 'Managing Partner'], industries: ['Construction', 'Manufacturing', 'Professional services', 'Wholesale and distribution', 'Healthcare services'], sizes: ['11 to 50 employees', '51 to 200 employees'],
-      q: ['Roughly what share of your net worth is in the business?', 'Have you thought about when and how you might step back?', 'Who handles your tax planning today, and how often do you meet?', 'Is there a company retirement plan, and who looks after it?'],
       segs: [
         { n: 'Owners thinking about an exit in the next 3 to 10 years', why: 'Exit and succession are where an owner’s business and personal plans meet, and the planning starts years before a sale.', trig: 'a sale or succession', topic: 'planning around a future sale of their company', titles: ['Owner', 'Founder', 'President', 'CEO'], ind: ['Construction', 'Manufacturing', 'Wholesale'], size: ['11-50', '51-200'], kw: ['succession', 'family business', 'founded'], svc: 'exit' },
         { n: 'Founders who recently sold a company', why: 'After a sale, cash and decisions arrive at once. Many founders want help they did not need before.', trig: 'a liquidity event', topic: 'planning after selling a company', titles: ['Founder', 'Former Owner', 'Board Member', 'Advisor'], ind: ['Any'], size: ['Self-employed', '1-10'], kw: ['acquired by', 'exited', 'former founder'], svc: 'plan' },
@@ -363,7 +364,6 @@ pre.bool{background:#0d0f0e;color:#7ee2b8;border-radius:12px;padding:14px 16px;f
         { n: 'Second-generation family business owners', why: 'A business passing between generations raises questions about fairness, control and timing that need planning.', trig: 'a transition between generations', topic: 'succession between generations', titles: ['President', 'CEO', 'Owner', 'Vice President'], ind: ['Manufacturing', 'Retail', 'Construction'], size: ['51-200', '201-500'], kw: ['family-owned', 'second generation', 'third generation'], svc: 'exit' },
         { n: 'Owners reviewing the company retirement plan', why: 'The company plan is a practical door into the owner’s own retirement and tax planning.', trig: 'a plan review or a change of provider', topic: 'the company retirement plan and their own retirement', titles: ['Owner', 'CEO', 'CFO', 'President'], ind: ['Professional services', 'Healthcare services', 'Technology services'], size: ['11-50', '51-200'], kw: ['401(k)', 'benefits'], svc: '401k' }] },
     doctors: { who: 'physicians and dentists', titles: ['Physician', 'Owner', 'Partner', 'Medical Director', 'DDS', 'DMD'], industries: ['Medical practice', 'Hospitals and health care', 'Dentistry'], sizes: ['1 to 10 employees', '11 to 50 employees'],
-      q: ['Do you own your practice or a share of it?', 'Are you weighing an offer from a group or private equity?', 'When would you like to cut back or retire?', 'How is your practice retirement plan set up?'],
       segs: [
         { n: 'Practice owners weighing a sale to a group', why: 'Offers from groups and private equity bring a one-time decision with tax and retirement effects.', trig: 'a practice sale', topic: 'planning around a possible practice sale', titles: ['Owner', 'Managing Partner', 'Founder'], ind: ['Medical practice', 'Dentistry'], size: ['11-50'], kw: ['private practice', 'practice owner'], svc: 'exit' },
         { n: 'Physicians 5 to 10 years from retirement', why: 'The years before retirement decide how practice income turns into retirement income.', trig: 'retirement', topic: 'the move from practice income to retirement income', titles: ['Physician', 'Partner', 'Medical Director'], ind: ['Medical practice', 'Hospitals and health care'], size: ['11-50', '201-500'], kw: ['MD', 'board certified'], svc: 'income' },
@@ -371,7 +371,6 @@ pre.bool{background:#0d0f0e;color:#7ee2b8;border-radius:12px;padding:14px 16px;f
         { n: 'Dental and orthodontic practice owners', why: 'Owner-dentists run a business and a clinical career at the same time.', trig: 'an expansion or a sale', topic: 'owner pay, retirement plans and the practice’s future', titles: ['Owner', 'DDS', 'DMD', 'Orthodontist'], ind: ['Dentistry'], size: ['1-10', '11-50'], kw: ['practice owner'], svc: '401k' },
         { n: 'Newly partnered physicians', why: 'A partnership buy-in changes income, debt and benefits in one step.', trig: 'a partnership buy-in', topic: 'planning around a new partnership', titles: ['Partner', 'Physician'], ind: ['Medical practice'], size: ['11-50', '51-200'], kw: ['new partner', 'partnership'], svc: 'plan' }] },
     execs: { who: 'executives', titles: ['Vice President', 'Senior Vice President', 'Chief Financial Officer', 'Chief Operating Officer', 'General Manager'], industries: ['Technology', 'Financial services', 'Healthcare', 'Manufacturing'], sizes: ['501 to 1,000 employees', '1,001 to 5,000 employees', '5,001+ employees'],
-      q: ['Do you receive stock options or RSUs, and how much is concentrated in one stock?', 'Do you have deferred compensation or a change-of-control plan?', 'Are you thinking about a career change or retirement in the next few years?', 'Who coordinates your tax planning today?'],
       segs: [
         { n: 'Executives with stock options or RSUs', why: 'Equity pay creates decisions about timing, taxes and concentration that repeat every year.', trig: 'a vesting or exercise decision', topic: 'planning around equity compensation', titles: ['Vice President', 'Senior Vice President', 'Director'], ind: ['Technology', 'Biotechnology'], size: ['1001-5000', '5001-10000'], kw: ['RSU', 'publicly traded'], svc: 'equity' },
         { n: 'Leaders at pre-IPO or venture-backed companies', why: 'Early equity can become liquid quickly, and the planning is best done before it does.', trig: 'an IPO or acquisition', topic: 'planning before a liquidity event', titles: ['Co-Founder', 'Vice President', 'Chief Technology Officer'], ind: ['Technology', 'Software'], size: ['51-200', '201-500'], kw: ['venture-backed', 'Series B', 'Series C'], svc: 'equity' },
@@ -379,7 +378,6 @@ pre.bool{background:#0d0f0e;color:#7ee2b8;border-radius:12px;padding:14px 16px;f
         { n: 'Executives who recently left or retired', why: 'A departure brings rollovers, deferred pay elections and new choices about time.', trig: 'a recent departure', topic: 'decisions after leaving a company', titles: ['Former Vice President', 'Advisor', 'Board Member'], ind: ['Any'], size: ['Self-employed', '1-10'], kw: ['former', 'retired'], svc: 'income' },
         { n: 'Executives changing companies or relocating', why: 'A move changes equity, benefits and taxes all at once.', trig: 'a job change', topic: 'planning around a career move', titles: ['Vice President', 'Senior Director', 'Chief Operating Officer'], ind: ['Technology', 'Healthcare'], size: ['1001-5000', '5001-10000'], kw: ['new role', 'joined'], svc: 'tax' }] },
     retire: { who: 'people nearing retirement', titles: ['Director', 'Senior Manager', 'Vice President', 'Engineer', 'Principal'], industries: ['Manufacturing', 'Utilities', 'Government administration', 'Healthcare', 'Education'], sizes: ['1,001 to 5,000 employees', '5,001+ employees'],
-      q: ['When would you like to retire?', 'Do you have a pension, a 401(k) or both?', 'Have you decided when to claim Social Security?', 'Who helps you plan for taxes in retirement?'],
       segs: [
         { n: 'Employees within 5 years of retirement with a 401(k)', why: 'The rollover and the first withdrawals are decisions people want help with.', trig: 'retirement', topic: 'the move from paycheck to retirement income', titles: ['Director', 'Senior Manager', 'Principal Engineer'], ind: ['Manufacturing', 'Utilities', 'Healthcare'], size: ['1001-5000', '5001-10000'], kw: ['20+ years', 'senior'], svc: 'income' },
         { n: 'Recently retired, setting up income', why: 'The first years of retirement set the pattern for withdrawals and taxes.', trig: 'the first year of retirement', topic: 'setting up retirement income', titles: ['Retired', 'Former Director', 'Board Member'], ind: ['Any'], size: ['Self-employed'], kw: ['retired', 'former'], svc: 'income' },
@@ -387,7 +385,6 @@ pre.bool{background:#0d0f0e;color:#7ee2b8;border-radius:12px;padding:14px 16px;f
         { n: 'Couples deciding when to claim Social Security', why: 'Claiming timing for two people is a practical question that opens a broader plan.', trig: 'a claiming decision', topic: 'when and how to claim Social Security', titles: ['Senior Manager', 'Director', 'Vice President'], ind: ['Any'], size: ['Any'], kw: ['retirement'], svc: 'income' },
         { n: 'Retirees approaching required withdrawals', why: 'Required minimum distributions change taxes, and planning a few years ahead helps.', trig: 'required withdrawals', topic: 'taxes and withdrawals in retirement', titles: ['Retired', 'Former Vice President', 'Consultant'], ind: ['Any'], size: ['Self-employed'], kw: ['retired', 'consultant'], svc: 'tax' }] },
     pros: { who: 'attorneys, CPAs and other professionals', titles: ['Partner', 'Managing Partner', 'Principal', 'Shareholder', 'Of Counsel'], industries: ['Law practice', 'Accounting', 'Architecture and planning', 'Engineering services'], sizes: ['11 to 50 employees', '51 to 200 employees'],
-      q: ['Are you an equity partner or a shareholder?', 'How does your firm handle partner retirement and buyouts?', 'How is the firm retirement plan set up?', 'Who looks at your personal tax planning?'],
       segs: [
         { n: 'Equity partners at law firms', why: 'Partner pay, capital accounts and retirement terms make for specific planning questions.', trig: 'a partnership change', topic: 'partner pay, retirement and the firm’s buyout terms', titles: ['Partner', 'Shareholder', 'Managing Partner'], ind: ['Law practice'], size: ['11-50', '51-200'], kw: ['equity partner'], svc: '401k' },
         { n: 'CPA firm owners', why: 'Firm owners plan for succession while advising clients on theirs.', trig: 'a succession or merger', topic: 'succession and the firm’s future', titles: ['Managing Partner', 'Owner', 'Principal'], ind: ['Accounting'], size: ['11-50'], kw: ['CPA', 'firm owner'], svc: 'exit' },
@@ -396,8 +393,35 @@ pre.bool{background:#0d0f0e;color:#7ee2b8;border-radius:12px;padding:14px 16px;f
         { n: 'Professionals as referral partners', why: 'Attorneys and CPAs who serve your ideal clients can be a steady source of introductions.', trig: 'a shared client need', topic: 'the clients we each serve', titles: ['Partner', 'Estate Planning Attorney', 'Tax Partner'], ind: ['Law practice', 'Accounting'], size: ['1-10', '11-50'], kw: ['estate planning', 'tax'], svc: 'plan' }] }
   };
   LIB.mixed = { who: 'the clients you serve', titles: LIB.owners.titles.slice(0, 3).concat(LIB.execs.titles.slice(0, 2)), industries: ['Professional services', 'Healthcare', 'Technology'], sizes: ['11 to 200 employees'],
-    q: ['Which of your current clients would you most like ten more of?', 'What do those clients have in common?', 'Where do most of them live or work?'],
     segs: [LIB.owners.segs[0], LIB.doctors.segs[1], LIB.execs.segs[0], LIB.retire.segs[0], LIB.pros.segs[4]] };
+
+  /* 2b. What to look for on a profile, first-call questions with what a good answer sounds like, and per-segment
+         email subjects and extra Sales Navigator filters. */
+  var MORE = {
+    owners: { look: ['Owner, founder or president title held for 10+ years', 'A company of about 11 to 200 employees', 'Posts or news about growth, a new location, hiring a successor or stepping back'],
+      q: [['Roughly what share of your net worth is in the business?', 'A large share. Their business and personal plans are the same conversation.'], ['Have you thought about when and how you might step back?', 'Any timeline in the next 10 years, even a vague one.'], ['Who handles your tax planning today, and how often do you meet?', 'Only at filing time, or no one coordinates it.'], ['Is there a company retirement plan, and who looks after it?', 'They are not sure, or no one has reviewed it in years.']],
+      subj: ['Planning ahead of a sale', 'Life after the sale', 'Partner pay and succession', 'Passing the business on', 'Your company retirement plan'],
+      tip: ['Years in current company: more than 10', 'Past job title: Founder or Owner', 'Years in current company: more than 10', 'Years in current company: more than 10', 'Company headcount: 11 to 200'] },
+    doctors: { look: ['Owner, partner or medical director title', 'A private practice of up to about 50 people, not a large hospital system', 'Mentions of a practice sale, a group affiliation or a new partnership'],
+      q: [['Do you own your practice or a share of it?', 'Yes. Ownership adds sale, tax and retirement plan decisions.'], ['Are you weighing an offer from a group or private equity?', 'Yes, or they expect one soon.'], ['When would you like to cut back or retire?', 'Within about 10 years.'], ['How is your practice retirement plan set up?', 'They are not sure, or no one reviews it.']],
+      subj: ['An offer for your practice', 'Practice income to retirement income', 'Two physician careers', 'Your practice and its future', 'Your new partnership'],
+      tip: ['Years in current company: more than 10', 'Years of experience: more than 10', '', 'Years in current company: more than 10', 'Changed jobs in past 90 days'] },
+    execs: { look: ['Vice president or above at a company of 500+ people', 'A public or venture-backed employer, so equity pay is likely', 'A recent promotion, job change or company acquisition'],
+      q: [['Do you receive stock options or RSUs, and how much is in one stock?', 'A large share of their net worth is in one company.'], ['Do you have deferred compensation or a change-of-control plan?', 'Yes, with elections they are unsure about.'], ['Are you thinking about a career change or retirement in the next few years?', 'A change within about 5 years.'], ['Who coordinates your tax planning today?', 'No one, or only their tax preparer at filing time.']],
+      subj: ['Your equity compensation', 'Before a liquidity event', 'Retirement in the next few years', 'Decisions after leaving', 'Your career move'],
+      tip: ['', 'Company headcount growth: more than 10%', 'Years of experience: more than 10', 'Changed jobs in past 90 days', 'Changed jobs in past 90 days'] },
+    retire: { look: ['20+ years of work history, often with one employer', 'A senior title at a large employer, school system or government agency', 'Profile mentions retiring, a pension, or a "former" title'],
+      q: [['When would you like to retire?', 'Within about 5 years, or they just did.'], ['Do you have a pension, a 401(k) or both?', 'Both, or a large 401(k) to roll over.'], ['Have you decided when to claim Social Security?', 'Not yet.'], ['Who helps you plan for taxes in retirement?', 'No one.']],
+      subj: ['Retirement in the next few years', 'Your first years of retirement', 'Your pension options', 'When to claim Social Security', 'Required withdrawals and taxes'],
+      tip: ['Years of experience: more than 10', 'Years of experience: more than 10', 'Years of experience: more than 10', 'Years of experience: more than 10', 'Years of experience: more than 10'] },
+    pros: { look: ['Partner, principal or shareholder title, meaning an owner, not an employee', 'A firm of about 11 to 200 people', '15+ years in the profession'],
+      q: [['Are you an equity partner or a shareholder?', 'Yes. Equity means buyout and retirement terms to plan for.'], ['How does your firm handle partner retirement and buyouts?', 'They are not sure what they will receive.'], ['How is the firm retirement plan set up?', 'They have not looked at it in years.'], ['Who looks at your personal tax planning?', 'No one besides themselves.']],
+      subj: ['Partner pay and retirement', 'Succession at your firm', 'Ownership transition at your firm', 'Your buyout and retirement', 'Clients we both serve'],
+      tip: ['Years of experience: more than 10', 'Years in current company: more than 10', 'Years in current company: more than 10', 'Years of experience: more than 10', ''] },
+    mixed: { look: ['The same kind of title and company as your best current clients', 'Located where your best clients live or work', 'A planning moment on their profile: a sale, a retirement or a job change'],
+      q: [['What made you start thinking about this now?', 'A specific event: a sale, a retirement, an inheritance or a job change.'], ['Who helps you with your finances today?', 'No one, or several people who do not talk to each other.'], ['What would you want sorted out a year from now?', 'A clear goal that matches what you do.']] } };
+  Object.keys(MORE).forEach(function (k) { var m = MORE[k]; if (m.subj) LIB[k].segs.forEach(function (g, i) { g.subj = m.subj[i]; g.tip = m.tip[i]; }); });
+  LIB.pros.segs[4].ref = true;
 
   /* 3. Reading the form. */
   function siteNorm(v) {
@@ -416,26 +440,34 @@ pre.bool{background:#0d0f0e;color:#7ee2b8;border-radius:12px;padding:14px 16px;f
       svcs: Array.prototype.map.call(d.querySelectorAll('input[name=svc]:checked'), function (c) { return c.value; }), min: Number($('min').value) };
   }
 
-  /* 4. Scores: fixed rubrics on the answers, each with its reason. */
+  /* 4. Lead score for GHL only (pm_niche_score), not shown on the page: one client type (40), services that fit it (30),
+        a minimum and a target area (30). It tells us how focused the lead is; it says nothing useful to the advisor. */
   function score(x) {
     var fit = FIT[x.aud], matched = x.svcs.filter(function (s) { return fit.indexOf(s) > -1; });
-    var aud = x.aud === 'mixed' ? 15 : 40, need = Math.min(30, matched.length * 10), cons = (x.min >= 500000 ? 15 : x.min > 0 ? 8 : 0) + (x.metro ? 15 : 0);
-    var niche = aud + need + cons;
-    var angle = Math.round(100 * Math.min(1, matched.length / Math.min(3, fit.length)));
-    return { niche: niche, nicheWhy: [x.aud === 'mixed' ? 'No single client focus yet (15 of 40).' : 'One clear client type (40 of 40).', matched.length + ' of your services match what this client type usually needs (' + need + ' of 30).', (x.min ? 'A stated minimum' : 'No stated minimum') + (x.metro ? ' and a target area' : ', no target area') + ' (' + cons + ' of 30).'],
-      angle: angle, matched: matched, missing: fit.filter(function (s) { return x.svcs.indexOf(s) < 0; }) };
+    return { niche: (x.aud === 'mixed' ? 15 : 40) + Math.min(30, matched.length * 10) + (x.min >= 500000 ? 15 : x.min > 0 ? 8 : 0) + (x.metro ? 15 : 0) };
   }
-  function bandN(v) { return v >= 70 ? ['ok', 'Clear'] : v >= 40 ? ['mid', 'Developing'] : ['bad', 'Limited']; }
 
   /* 5. Outreach drafts, built from the segment and kept inside LinkedIn's limits. */
   function drafts(seg, L, x) {
-    var place = x.metro || '[city]';
-    var note = 'Hi [First name], I work with ' + L.who + ' in ' + place + ' on ' + seg.topic + '. Saw your work at [Company] and thought it would be good to connect.';
-    if (note.length > 300) note = 'Hi [First name], I work with ' + L.who + ' on ' + seg.topic + '. Would be glad to connect.';
-    var follow = 'Thanks for connecting, [First name]. Many ' + L.who + ' I meet start thinking about ' + seg.topic + ' a few years before ' + seg.trig + '. If a short conversation about your own plans would be useful, would you be open to it? If not, no problem at all.';
-    var subj = 'A question about ' + seg.trig.replace(/^(a|an|the) /, '');
-    var email = 'Hi [First name],\n\nI work with ' + L.who + ' in ' + place + ' on ' + seg.topic + '. [One specific, public detail about them.]\n\nWould you be open to a 20-minute conversation about how you are thinking about it? There is no cost and no obligation.\n\nIf you would rather not hear from me, just reply and let me know.\n\n[Your name], [Firm name]\n[Physical mailing address]';
-    return { note: note, follow: follow, subj: subj, email: email };
+    var inPlace = x.metro ? ' in ' + x.metro : '', sign = '\n\nIf you would rather not hear from me, just reply and let me know.\n\n[Your name], [Firm name]\n[Physical mailing address]';
+    if (seg.ref) {
+      return { note: 'Hi [First name], I am an independent financial adviser' + inPlace + '. Many of my clients also need a good [estate planning attorney or CPA], so I thought it would be good to connect.',
+        follow: 'Thanks for connecting, [First name]. I am often asked to recommend a [estate planning attorney or CPA]. Would you be open to a short call to learn how each of us works, so we both know when an introduction makes sense?',
+        subj: seg.subj,
+        email: 'Hi [First name],\n\nI am an independent financial adviser' + inPlace + '. Many of my clients also need a [estate planning attorney or CPA], and I like to know who I am recommending. [One specific, public detail about their practice.]\n\nWould you be open to a 20-minute call to learn how each of us works?' + sign };
+    }
+    var who = L.who === 'the clients you serve' ? 'clients' : L.who;
+    var note = 'Hi [First name], I work with ' + who + inPlace + ' on ' + seg.topic + '. Saw your work at [Company] and thought it would be good to connect.';
+    if (note.length > 300) note = 'Hi [First name], I work with ' + who + ' on ' + seg.topic + '. Would be glad to connect.';
+    var follow = 'Thanks for connecting, [First name]. Most of my work is with ' + who + ' on ' + seg.topic + '. Would a short conversation about where you are with it be useful? If not, no problem at all.';
+    var email = 'Hi [First name],\n\nI work with ' + who + inPlace + ' on ' + seg.topic + '. [One specific, public detail about them.]\n\nWould you be open to a 20-minute conversation about how you are thinking about it? There is no cost and no obligation.' + sign;
+    return { note: note, follow: follow, subj: seg.subj, email: email };
+  }
+  /* Segments that match a specialist service the advisor offers (exit, tax, equity pay...) move to the front; financial
+     planning and investment management are too general to reorder on. Referral partners always go last. */
+  function fits(g, x) { return g.svc !== 'plan' && g.svc !== 'inv' && x.svcs.indexOf(g.svc) > -1; }
+  function ordered(L, x) {
+    return L.segs.map(function (g, i) { return { g: g, k: (g.ref ? 20 : fits(g, x) ? 0 : 10) + i }; }).sort(function (a, b) { return a.k - b.k; }).map(function (o) { return o.g; });
   }
   function boolean(titles) { return '(' + titles.map(function (t) { return /\s/.test(t) ? '"' + t + '"' : t; }).join(' OR ') + ') NOT (Assistant OR Intern OR Student)'; }
 
@@ -451,53 +483,58 @@ pre.bool{background:#0d0f0e;color:#7ee2b8;border-radius:12px;padding:14px 16px;f
       '<p class="fine">That commitment is a service term, not part of this map. Qualification criteria and terms are confirmed on your intro call.</p></section>';
   }
   function render(x) {
-    var L = LIB[x.aud], s = score(x), nb = bandN(s.niche), ab = bandN(s.angle), allTitles = L.titles, h = '';
-    var svcName = function (k) { return (SVC.filter(function (z) { return z[0] === k; })[0] || ['', k])[1]; };
+    var L = LIB[x.aud], M = MORE[x.aud], segs = ordered(L, x), seg1 = segs[0], h = '';
+    var lc = function (t) { return t.charAt(0).toLowerCase() + t.slice(1); };
+    var real = function (a) { return a.filter(function (v) { return v !== 'Any'; }); };
     h += '<div class="rhead fade"><div><h2 id="rh" tabindex="-1">Your ideal client prospect map</h2><p>' + (x.site ? esc(x.site) + ' · ' : '') + new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '</p></div><button class="ghost" type="button" id="edit">Change my answers</button></div>';
-    var seg1 = L.segs[0], fixes = [];
-    if (x.aud === 'mixed') fixes.push({ t: 'Pick one client type to start', d: 'Outreach that speaks to one group earns more replies than outreach that speaks to everyone.' });
-    if (!x.metro) fixes.push({ t: 'Name a target area', d: 'A city or region makes lists smaller and messages more specific. Change your answers to add one.' });
-    if (s.missing.length && s.angle < 100) fixes.push({ t: 'Lead with ' + svcName(s.missing[0]).toLowerCase() + ', if you offer it', d: 'It is one of the first things ' + L.who + ' usually ask about.' });
-    if (!x.min) fixes.push({ t: 'Set a minimum', d: 'A stated minimum tells whoever books your meetings who qualifies.' });
-    fixes.push({ t: 'Build a list for segment 1', d: 'Use the filters in section 3 to find ' + seg1.n.charAt(0).toLowerCase() + seg1.n.slice(1) + '.' });
-    fixes.push({ t: 'Send step 1 to 25 to 50 of them', d: 'Read every reply, then adjust the message before sending more.' });
-    h += LM.summary({ tone: nb[0] === 'ok' ? 'ok' : 'mid',
+    var steps = [];
+    if (x.aud === 'mixed') steps.push({ t: 'Pick one client type to start', d: 'Outreach that speaks to one group earns more replies than outreach that speaks to everyone. Change your answers to get a map for one group.' });
+    steps.push({ t: 'Build a list of 100 ' + lc(seg1.n), d: 'Section 3 walks you through the LinkedIn filters, step by step.' });
+    steps.push({ t: 'Get the three drafts for group 1 approved', d: 'They are in section 2. Send them to your compliance team before you send anything.' });
+    steps.push({ t: 'Send to 25 a week and answer every reply within a day', d: 'After a month, keep the message that gets replies and start on group 2.' });
+    h += LM.summary({ tone: x.aud === 'mixed' ? 'mid' : 'ok', kicker: 'Where to start',
       line: x.aud === 'mixed' ? 'Pick one client type first. Outreach that tries to speak to everyone earns fewer replies.'
-        : 'Start with ' + seg1.n.charAt(0).toLowerCase() + seg1.n.slice(1) + (x.metro ? ' in and around ' + x.metro : '') + '.',
-      sub: 'From your five answers: a profile of your ideal client, five groups of ' + L.who + ' to try in order, the LinkedIn filters to find them, and a 3-step outreach sequence for each. These are starting points to test, not verified prospect data.',
-      scores: [
-        { label: 'Niche clarity', value: s.niche, tone: nb[0], tag: nb[1], what: s.nicheWhy.join(' '), scale: 'Higher is clearer. 70+ clear · 40 to 69 developing · under 40 limited.' },
-        { label: 'Messaging match', value: s.angle, tone: ab[0], tag: ab[1], what: (s.matched.length ? 'Your ' + s.matched.map(svcName).map(function (t) { return t.toLowerCase(); }).join(', ') + ' match what ' + L.who + ' usually ask about first.' : 'None of the services you picked are the ones ' + L.who + ' usually ask about first.'), scale: 'How many of your services fit this client type’s first questions.' }],
-      fixesTitle: 'Where to start', fixes: fixes.slice(0, 3),
+        : 'Start with ' + lc(seg1.n) + (x.metro ? ' in and around ' + x.metro : '') + '.',
+      sub: 'Below: how to spot your ideal client and what to ask them, five groups to contact in order with ready-to-edit messages, and how to find them on LinkedIn.' + (x.metro ? '' : ' Add a city with "Change my answers" to put it in your filters and messages.'),
+      fixesTitle: 'Your first month', fixes: steps.slice(0, 3),
       toc: [
-        { id: 'p1', t: 'Your ideal client', d: 'Who they are and what to ask on the first call.' },
-        { id: 'p2', t: 'Your 5 target segments', d: 'Why each fits, and a 3-step outreach sequence for each.' },
-        { id: 'p3', t: 'LinkedIn search filters', d: 'Titles, industries, sizes, keywords and a search string.' }] });
+        { id: 'p1', t: 'How to spot your ideal client', d: 'What to look for on their profile, and what to ask on the first call.' },
+        { id: 'p2', t: 'Five groups to contact, in order', d: 'Why each one fits, and a connection note, follow-up and email for each.' },
+        { id: 'p3', t: 'Build your list on LinkedIn', d: 'The exact filters for group 1, step by step.' }] });
     h += cta('cta1');
-    h += LM.sec('p1', 1, 'Your ideal client', 'Built from your answers. Size and industry ranges are in section 3.') + '<div class="box"><p style="margin:0 0 14px;font-size:16px">' + esc((x.aud === 'mixed' ? 'You serve a mix today. Pick one group to start: a single focus makes outreach more specific.' : 'Your ideal client: ' + L.who + (x.metro ? ' in and around ' + x.metro : '') + (x.min ? ', with at least $' + x.min.toLocaleString('en-US') + ' to invest' : '') + '.')) + '</p>' +
-      '<h4>Questions to qualify them on the first call</h4><ul class="lst ok">' + L.q.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul></div></section>';
-    h += LM.sec('p2', 2, 'Your 5 target segments', 'Five groups of ' + esc(L.who) + ' to try, in order. Each is a role-based hypothesis, not a list of real people. Open any segment for a connection note, a follow-up and an email, written to stay compliant. Send them to your compliance team before use.') + '<div class="segl">' + L.segs.map(function (g, i) {
-      var dr = drafts(g, L, x), id = 's' + i, fitd = x.svcs.indexOf(g.svc) > -1;
-      return '<div class="box segc"><div class="sh"><span class="rank">' + (i + 1) + '</span><div><h4>' + esc(g.n) + '</h4><div class="fm"><span class="tag ' + (i < 2 ? 'ok' : 'mid') + '">' + (i < 2 ? 'High' : 'Medium') + ' priority</span> <span class="tag">Hypothesis</span>' + (fitd ? ' <span class="tag ok">Matches a service you offer</span>' : '') + '</div></div></div>' +
-        '<p><b>Why it fits:</b> ' + esc(g.why) + '</p><p><b>Planning moment:</b> ' + esc(g.trig) + '.</p>' +
-        '<p class="crit"><b>LinkedIn:</b> titles ' + esc(g.titles.join(', ')) + ' · industries ' + esc(g.ind.join(', ')) + ' · company size ' + esc(g.size.join(', ')) + (x.metro ? ' · location ' + esc(x.metro) : '') + ' · keywords ' + esc(g.kw.join(', ')) + '</p>' +
-        '<details' + (i === 0 ? ' open' : '') + '><summary>3-step outreach drafts</summary>' +
-        '<div class="step"><div class="ch">Step 1 · LinkedIn connection note · ' + dr.note.length + '/300</div><blockquote id="' + id + 'a" class="plain">' + ph(dr.note) + '</blockquote><button class="ghost" type="button" data-copy="' + id + 'a">Copy</button></div>' +
-        '<div class="step"><div class="ch">Step 2 · LinkedIn follow-up · ' + dr.follow.length + '/500</div><blockquote id="' + id + 'b" class="plain">' + ph(dr.follow) + '</blockquote><button class="ghost" type="button" data-copy="' + id + 'b">Copy</button></div>' +
-        '<div class="step"><div class="ch">Step 3 · Email</div><div class="subj">Subject: ' + ph(dr.subj) + '</div><blockquote id="' + id + 'c" class="plain pre">' + ph(dr.email) + '</blockquote><button class="ghost" type="button" data-copy="' + id + 'c">Copy</button></div>' +
-        '<p class="sub">Hypothetical persona. Draft outreach for compliance review before use.</p></details></div>';
+    var money = x.aud === 'owners' ? 'Outside the business, roughly how much do you have saved and invested?' : 'Roughly how much do you have saved and invested today, including retirement accounts?';
+    var qs = M.q.concat([[money, x.min ? 'At least $' + x.min.toLocaleString('en-US') + ', your minimum.' : 'Enough that working with you is worth it for them.']]);
+    h += LM.sec('p1', 1, 'How to spot your ideal client', 'Use the first list when you build your list. Use the questions on the first call to decide quickly whether someone is a fit.') + '<div class="box">' +
+      '<p style="margin:0 0 14px;font-size:16px">' + esc(x.aud === 'mixed' ? 'You serve a mix today. Look at your five best clients: the title, company and location they share is your starting profile.' : 'You are looking for ' + L.who + (x.metro ? ' in and around ' + x.metro : '') + (x.min ? ' with at least $' + x.min.toLocaleString('en-US') + ' to invest' : '') + '.') + '</p>' +
+      '<h4>What to look for on their LinkedIn profile</h4><ul class="lst ok">' + M.look.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul>' +
+      '<h4 style="margin-top:18px">Questions for the first call, and what a good answer sounds like</h4><ol class="qa">' + qs.map(function (q) { return '<li><b>' + esc(q[0]) + '</b><span>Good sign: ' + esc(q[1]) + '</span></li>'; }).join('') + '</ol>' +
+      (x.min ? '<p class="sub" style="margin-top:12px">If they are well under $' + x.min.toLocaleString('en-US') + ', say so kindly and end the call early. It saves you both time.</p>' : '') + '</div></section>';
+    h += LM.sec('p2', 2, 'Five groups to contact, in order', 'Start with group 1. Move to the next group when the current one stops getting replies.' + (segs.some(function (g) { return fits(g, x); }) ? ' Groups that match a service you picked come first.' : '') + ' Each group has its own LinkedIn filters and three messages. Fill in the highlighted parts and send them to your compliance team before use.') + '<div class="segl">' + segs.map(function (g, i) {
+      var dr = drafts(g, L, x), id = 's' + i, ind = real(g.ind), size = real(g.size);
+      return '<div class="box segc"><div class="sh"><span class="rank">' + (i + 1) + '</span><div><h4>' + esc(g.n) + '</h4>' + (fits(g, x) ? '<div class="fm"><span class="tag ok">Matches a service you offer</span></div>' : g.ref ? '<div class="fm"><span class="tag">Referral partners, not clients</span></div>' : '') + '</div></div>' +
+        '<p><b>Why they are worth contacting:</b> ' + esc(g.why) + '</p>' + (g.ref ? '' : '<p><b>What makes them ready to talk:</b> ' + esc(g.trig) + '.</p>') +
+        '<div class="crit"><b>Find them on LinkedIn</b><ul class="mini"><li>Job titles: ' + esc(g.titles.join(', ')) + '</li>' + (ind.length ? '<li>Industry: ' + esc(ind.join(', ')) + '</li>' : '') + (size.length ? '<li>Company size: ' + esc(size.join(', ')) + ' employees</li>' : '') + (x.metro ? '<li>Location: ' + esc(x.metro) + '</li>' : '') + (g.tip ? '<li>Sales Navigator: ' + esc(g.tip) + '</li>' : '') + '<li>Words on their profile: ' + esc(g.kw.join(', ')) + '</li></ul>' +
+        '<pre class="bool" id="' + id + 'q">' + esc(boolean(g.titles)) + '</pre><button class="ghost" type="button" data-copy="' + id + 'q">Copy title search</button></div>' +
+        '<details' + (i === 0 ? ' open' : '') + '><summary>The three messages for this group</summary>' +
+        '<div class="step"><div class="ch">Step 1 · LinkedIn connection request · ' + dr.note.length + ' of 300 characters</div><blockquote id="' + id + 'a" class="plain">' + ph(dr.note) + '</blockquote><button class="ghost" type="button" data-copy="' + id + 'a">Copy</button></div>' +
+        '<div class="step"><div class="ch">Step 2 · LinkedIn message after they accept</div><blockquote id="' + id + 'b" class="plain">' + ph(dr.follow) + '</blockquote><button class="ghost" type="button" data-copy="' + id + 'b">Copy</button></div>' +
+        '<div class="step"><div class="ch">Step 3 · Email, if they do not reply in a week</div><div class="subj">Subject: ' + ph(dr.subj) + '</div><blockquote id="' + id + 'c" class="plain pre">' + ph(dr.email) + '</blockquote><button class="ghost" type="button" data-copy="' + id + 'c">Copy</button></div>' +
+        '</details></div>';
     }).join('') + '</div></section>';
-    var allKw = []; L.segs.forEach(function (g) { g.kw.forEach(function (k) { if (allKw.indexOf(k) < 0) allKw.push(k); }); });
-    h += LM.sec('p3', 3, 'LinkedIn search filters', 'Paste these into LinkedIn search or Sales Navigator to build a list for your segments.') + '<div class="box"><div class="two"><div><h4>Titles</h4>' + chips(L.titles) + '</div><div><h4>Industries</h4>' + chips(L.industries) + '</div><div><h4>Location</h4>' + chips([x.metro || 'United States']) + '</div><div><h4>Company size</h4>' + chips(L.sizes) + '</div><div><h4>Keywords</h4>' + chips(allKw.slice(0, 8)) + '</div></div>' +
-      '<h4 style="margin-top:16px">Title search string</h4><pre class="bool" id="bool">' + esc(boolean(L.titles)) + '</pre><button class="ghost" type="button" data-copy="bool">Copy</button>' +
-      '<ul class="lst" style="margin-top:14px"><li>Company size and some other filters need LinkedIn Sales Navigator.</li><li>Check industry names against LinkedIn’s current list; they change.</li><li>LinkedIn has no filter for age, wealth or plans to sell. Qualify those on the call.</li></ul></div></section>';
-    h += LM.next('What to do next', 'Three steps from this map to your first replies.', [
-      { t: 'Build a list of 100 people for segment 1', d: 'Use the filters in section 3. Check each profile against your minimum before adding it.' },
-      { t: 'Get the three drafts approved', d: 'Send the connection note, follow-up and email for segment 1 to your compliance team.' },
-      { t: 'Send to 25 a week and answer every reply within a day', d: 'After a month, keep the segment that replies most and test the next one.' }]);
-    h += '<section class="sec fade"><details class="asm"><summary>How this map is built</summary><ul><li>Everything comes from your answers and a fixed library of segments for each client type. No website or database is read, and no data leaves your browser except your email and answers to us.</li><li>Niche clarity: one client type (up to 40), services that match that type (up to 30), a stated minimum and a target area (up to 30).</li><li>Messaging angle match: how many of your services are the ones this client type usually asks about first.</li><li>No prospect count is shown because we have no sourced regional data behind one. A list build for your segments gives a real count.</li></ul></details></section>';
+    var ind1 = real(seg1.ind), size1 = real(seg1.size);
+    h += LM.sec('p3', 3, 'Build your list on LinkedIn', 'Steps for group 1 in LinkedIn Sales Navigator. For the other groups, repeat them with that group’s filters from section 2.') + '<div class="box"><ol class="qa">' +
+      '<li><b>Open Sales Navigator and start a lead search</b><span>Click Lead filters.</span></li>' +
+      '<li><b>Current job title</b><span>Paste this search:</span><pre class="bool" id="bool">' + esc(boolean(seg1.titles)) + '</pre><button class="ghost" type="button" data-copy="bool">Copy</button></li>' +
+      '<li><b>Geography</b><span>' + (x.metro ? esc(x.metro) + '. Widen to the whole metro area if the list is small.' : 'Your city or state. A local list gets more replies than a national one.') + '</span></li>' +
+      (ind1.length ? '<li><b>Industry</b><span>' + esc(ind1.join(', ')) + '</span></li>' : '') +
+      (size1.length ? '<li><b>Company headcount</b><span>' + esc(size1.join(', ')) + '</span></li>' : '') +
+      (seg1.tip ? '<li><b>' + esc(seg1.tip.split(':')[0]) + '</b><span>' + esc(seg1.tip.split(':')[1].trim()) + '</span></li>' : '') +
+      '<li><b>Posted on LinkedIn in past 30 days</b><span>Turn this on. People who post are more likely to see and answer your message.</span></li>' +
+      '<li><b>Check each profile, then save the search</b><span>Add people who match the profile checklist in section 1, up to 100. Saved searches show you new matches each week.</span></li></ol>' +
+      '<p class="sub" style="margin-top:14px">No Sales Navigator? Paste the title search into the regular LinkedIn search bar, choose People, then filter by Location. Free LinkedIn has no company size or industry filter, so check those on each profile. LinkedIn also has no filter for age, wealth or plans to sell: ask about those on the first call.</p></div></section>';
+    h += '<section class="sec fade"><details class="asm"><summary>How this map is built</summary><ul><li>Everything comes from your answers and a fixed library of five groups for each client type. No website or database is read.</li><li>The groups are ideas to test, not a list of real people. Groups that match a specialist service you picked (such as exit planning or equity compensation) move to the front.</li><li>We do not show a count of prospects in your area: we have no reliable data behind one. Your saved LinkedIn search shows the real number.</li></ul></details></section>';
     h += cta('cta2');
-    h += '<p class="disc">Based on your answers and general targeting patterns, not a purchased contact database. Segments are hypotheses, not real people. Outreach drafts are examples and must go through your compliance review before use.</p>';
+    h += '<p class="disc">Based on your answers and general targeting patterns, not a purchased contact database. Messages are examples and must go through your compliance review before use.</p>';
     return h;
   }
 
