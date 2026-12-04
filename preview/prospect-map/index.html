@@ -252,7 +252,6 @@ details.ed{margin-top:22px}
 .segc details{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
 .segc summary{cursor:pointer;font-weight:650;padding:6px 0}
 .step{margin-top:10px}.step .ghost{margin-top:8px;font-size:13px;padding:6px 12px}
-.qa{margin:8px 0 0;padding-left:22px;display:grid;gap:12px;font-size:14.5px}.qa li b{display:block}.qa li>span{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}.qa pre.bool{margin:8px 0 6px}
 .segc .crit .mini{list-style:none;padding:0;margin:6px 0 8px}.segc .crit pre.bool{font-size:12.5px;margin:8px 0 6px}
 .step .ch{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:650;color:var(--g);margin-bottom:6px}
 .step blockquote{margin:0;background:#f8fafc;border-radius:10px;padding:12px 14px;font-size:14px}
@@ -477,7 +476,7 @@ pre.bool{background:#0d0f0e;color:#7ee2b8;border-radius:12px;padding:14px 16px;f
   function chips(arr) { return '<div class="chips">' + arr.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</div>'; }
   function cta(id) {
     return '<section class="cta fade" id="' + id + '"><h3>Turn your prospect map into qualified meetings.</h3>' +
-      '<p>Advisor Booking builds your ideal-client list, reactivates dormant CRM contacts, and runs LinkedIn and email outreach through your firm’s compliance-approval process. A real person handles every reply and books qualified meetings onto your calendar.</p>' +
+      '<p>' + LM.OFFER + '</p>' +
       '<a class="go" href="/fit-check" data-cta="' + id + '">Get Started</a>' +
       '<p class="commit">In your first 90 days from launch, we commit to at least 15 attended, qualified meetings that match your written criteria. If we’re short, we keep working free until you’ve taken 15 such meetings.</p>' +
       '<p class="fine">That commitment is a service term, not part of this map. Qualification criteria and terms are confirmed on your intro call.</p></section>';
@@ -522,7 +521,7 @@ pre.bool{background:#0d0f0e;color:#7ee2b8;border-radius:12px;padding:14px 16px;f
         '</details></div>';
     }).join('') + '</div></section>';
     var ind1 = real(seg1.ind), size1 = real(seg1.size);
-    h += LM.sec('p3', 3, 'Build your list on LinkedIn', 'Steps for group 1 in LinkedIn Sales Navigator. For the other groups, repeat them with that group’s filters from section 2.') + '<div class="box"><ol class="qa">' +
+    h += LM.sec('p3', 3, 'Build your list on LinkedIn', 'Steps for group 1 in LinkedIn Sales Navigator. For the other groups, repeat them with that group’s filters from section 2.') + '<div class="box"><ol class="qa num">' +
       '<li><b>Open Sales Navigator and start a lead search</b><span>Click Lead filters.</span></li>' +
       '<li><b>Current job title</b><span>Paste this search:</span><pre class="bool" id="bool">' + esc(boolean(seg1.titles)) + '</pre><button class="ghost" type="button" data-copy="bool">Copy</button></li>' +
       '<li><b>Geography</b><span>' + (x.metro ? esc(x.metro) + '. Widen to the whole metro area if the list is small.' : 'Your city or state. A local list gets more replies than a national one.') + '</span></li>' +
@@ -566,14 +565,6 @@ pre.bool{background:#0d0f0e;color:#7ee2b8;border-radius:12px;padding:14px 16px;f
     $('intro').hidden = true; var rp = $('report'); rp.innerHTML = render(x); rp.hidden = false; $('sticky').hidden = false;
     window.scrollTo(0, 0); $('rh').focus();
     $('edit').addEventListener('click', function () { rp.hidden = true; $('sticky').hidden = true; $('intro').hidden = false; $('load').hidden = true; $('go').disabled = false; $('go-l').textContent = 'Build My Prospect Map'; busy = false; window.scrollTo(0, 0); });
-    Array.prototype.forEach.call(rp.querySelectorAll('[data-copy]'), function (btn) {
-      btn.addEventListener('click', function () {
-        var el = $(btn.getAttribute('data-copy')), t = el.textContent;
-        function ok() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1600); }
-        function fail() { var rg = d.createRange(); rg.selectNodeContents(el); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(rg); btn.textContent = 'Selected: press Ctrl/Cmd+C'; }
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, fail); else fail();
-      });
-    });
   }
   d.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-cta]'); if (!a || !last) return;
@@ -584,12 +575,7 @@ pre.bool{background:#0d0f0e;color:#7ee2b8;border-radius:12px;padding:14px 16px;f
     var x = read(); if (!x) return;
     busy = true; last = x; $('go').disabled = true; sendLead(x);
     $('go-l').innerHTML = '<span class="spin" aria-hidden="true"></span> Building your map…';
-    var L = $('load'), items = L.querySelectorAll('li'); L.hidden = false;
-    var step = 0;
-    (function next() {
-      Array.prototype.forEach.call(items, function (li, k) { li.className = k < step ? 'done' : k === step ? 'on' : ''; });
-      if (step < items.length) { step++; setTimeout(next, 650); } else show(x);
-    })();
+    LM.loading($('load'), function () { show(x); });
   });
 })();
 </script>

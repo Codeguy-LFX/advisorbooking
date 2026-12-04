@@ -42,5 +42,29 @@
     var t = document.getElementById(a.getAttribute('href').slice(1)); if (!t) return;
     e.preventDefault(); t.scrollIntoView({ behavior: w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   });
-  w.LM = { esc: esc, summary: summary, sec: sec, next: next };
+  /* Copy buttons: <button data-copy="id-of-the-text">. One handler for every report. If the browser will not copy
+     (no permission, old browser), the text is selected so the visitor can press Ctrl/Cmd+C, and the button says so. */
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('button[data-copy]'); if (!btn) return;
+    var el = document.getElementById(btn.getAttribute('data-copy')); if (!el) return;
+    var label = btn.getAttribute('data-label') || btn.textContent; btn.setAttribute('data-label', label);
+    function back() { setTimeout(function () { btn.textContent = label; }, 1800); }
+    function ok() { btn.textContent = 'Copied'; back(); }
+    function fail() { try { var rg = document.createRange(); rg.selectNodeContents(el); var sel = w.getSelection(); sel.removeAllRanges(); sel.addRange(rg); } catch (x) {} btn.textContent = 'Selected. Press Ctrl or Cmd + C'; back(); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(el.textContent).then(ok, fail); else fail();
+  });
+  /* The "building your report" steps on the form. Short on purpose: the report is ready at once, the steps only show
+     what is in it. No wait at all for visitors who ask for reduced motion. */
+  function loading(box, done) {
+    var items = box.querySelectorAll('li'), step = 0, still = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    box.hidden = false; if (still) { done(); return; }
+    (function next() {
+      Array.prototype.forEach.call(items, function (li, k) { li.className = k < step ? 'done' : k === step ? 'on' : ''; });
+      if (step < items.length) { step++; setTimeout(next, 380); } else done();
+    })();
+  }
+  /* What Advisor Booking does, in one place, so every tool's closing box matches the current offer on the site. */
+  var OFFER = 'Advisor Booking finds prospects who match your ideal client and emails them from our own infrastructure. A real person handles every reply and books qualified meetings onto your calendar. If your compliance team approves, we also re-engage the past prospects in your CRM.';
+  var OFFER_CRM = 'If your compliance team approves, Advisor Booking re-engages the past prospects in your CRM. We also find new prospects who match your ideal client and email them from our own infrastructure. A real person handles every reply and books qualified meetings onto your calendar.';
+  w.LM = { esc: esc, summary: summary, sec: sec, next: next, loading: loading, OFFER: OFFER, OFFER_CRM: OFFER_CRM };
 })(window);

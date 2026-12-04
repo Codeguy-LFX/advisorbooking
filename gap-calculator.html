@@ -222,10 +222,9 @@ details.ed{margin-top:22px}
 .edi input{border:0;outline:0;font:inherit;font-weight:500;font-size:15px;padding:9px 0;width:100%;min-width:0;background:transparent}
 .edi input[aria-invalid=true]{color:#b42318}
 #ed-err{color:#b42318}
-@media(min-width:860px){.flag.act{background:#fff;border-color:var(--line);border-left-color:var(--g)}
+.flag.act{background:#fff;border-color:var(--line);border-left-color:var(--g)}
 @media print{.pv,.sticky,.k-legal,.rbtn,.cta,#ed-err,.top small{display:none!important}details.ed .edi{border:0}.report{padding:0}.box,.flag{box-shadow:none;break-inside:avoid}body{background:#fff}}
 details.asm.ed{margin-top:16px}
-.qa{margin:0;padding-left:22px;display:grid;gap:12px;font-size:14.5px}.qa li b{display:block}.qa li>span{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
 </style>
 </head>
 <body>
@@ -238,7 +237,7 @@ details.asm.ed{margin-top:16px}
   <span class="chip">Free pipeline model for independent RIAs</span>
   <h1>How many meetings do you need, <span>and how far short are you?</span></h1>
   <p class="lede">Enter a few numbers. See the qualified meetings and outreach your growth goal takes each month, your gap, and what the next 90 days could look like.</p>
-  <ul class="ticks"><li>Meetings needed per month</li><li>Your pipeline gap</li><li>A 90-day calendar view</li></ul>
+  <ul class="ticks"><li>Meetings needed per month</li><li>Your pipeline gap</li><li>The next 90 days, month by month</li></ul>
 </section>
 
 <form class="est card" id="f" novalidate method="dialog" onsubmit="return false">
@@ -365,6 +364,7 @@ details.asm.ed{margin-top:16px}
   function n(v) { return Math.round(v).toLocaleString('en-US'); }
   function money(v) { return '$' + Math.round(v).toLocaleString('en-US'); }
   function compact(v) { if (v >= 1e9) return '$' + (v / 1e9).toFixed(1).replace(/\.0$/, '') + 'B'; if (v >= 1e6) return '$' + (v / 1e6).toFixed(1).replace(/\.0$/, '') + 'M'; if (v >= 1e3) return '$' + Math.round(v / 1e3) + 'K'; return money(v); }
+  function pl(v, one, many) { return n(v) + ' ' + (Math.round(v) === 1 ? one : many); }
   function pct(v) { return (Math.round(v * 1000) / 10) + '%'; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -377,7 +377,7 @@ details.asm.ed{margin-top:16px}
     ['cur', 'Attended meetings you get now, per month', '', 0, 200, 1], ['budget', 'Monthly outreach budget (optional)', '$', 1, 1e6, 1], ['scen', 'Scenario: attended meetings over 90 days', '', 1, 200, 1]];
   function cta(id) {
     return '<section class="cta fade" id="' + id + '"><h3>Want help closing the gap?</h3>' +
-      '<p>Advisor Booking builds your ideal-client list, reactivates dormant CRM contacts, and runs LinkedIn and email outreach through your firm’s compliance-approval process. A real person handles every reply and books qualified meetings onto your calendar.</p>' +
+      '<p>' + LM.OFFER + '</p>' +
       '<a class="go" href="/fit-check" data-cta="' + id + '">Get Started</a>' +
       '<p class="commit">In your first 90 days from launch, we commit to at least 15 attended, qualified meetings that match your written criteria. If we’re short, we keep working free until you’ve taken 15 such meetings.</p>' +
       '<p class="fine">That commitment is a service term, not this calculator’s forecast. Qualification criteria and terms are confirmed on your intro call.</p></section>';
@@ -400,16 +400,16 @@ details.asm.ed{margin-top:16px}
     var m = model(a);
     var h = '';
     h += cta('cta1');
-    h += LM.sec('g1', 1, 'Your monthly funnel', 'Worked backward from the <b>' + n(m.meetings) + ' attended, qualified meetings</b> a month your goal needs. Top to bottom, it shows how many prospects it takes to get there. Each step is rounded up.') + '<div class="scwrap"><table class="sc"><thead><tr><th>Step</th><th>Per month</th><th>Rate used</th></tr></thead><tbody>' +
-      '<tr><td>Prospects contacted</td><td>' + n(m.prospects) + '</td><td>' + pct(a.reply) + ' reply positively (of prospects, not messages)</td></tr>' +
+    h += LM.sec('g1', 1, 'Your monthly funnel', 'Worked backward from the <b>' + pl(m.meetings, 'attended, qualified meeting', 'attended, qualified meetings') + '</b> a month your goal needs. Top to bottom, it shows how many prospects it takes to get there. Each step is rounded up.') + '<div class="scwrap"><table class="sc"><thead><tr><th>Step</th><th>Per month</th><th>Rate used</th></tr></thead><tbody>' +
+      '<tr><td>Prospects contacted</td><td>' + n(m.prospects) + '</td><td>' + pct(a.reply) + ' reply positively</td></tr>' +
       '<tr><td>Positive replies</td><td>' + n(m.replies) + '</td><td>' + pct(a.book) + ' book a meeting</td></tr>' +
       '<tr><td>Meetings booked</td><td>' + n(m.booked) + '</td><td>' + pct(a.attend) + ' attend</td></tr>' +
       '<tr class="base"><td>Attended, qualified meetings</td><td>' + n(m.meetings) + '</td><td>' + pct(a.close) + ' become clients</td></tr>' +
-      '<tr><td>New clients (yearly)</td><td>' + (Math.round(m.clients * 10) / 10) + ' a year</td><td>at ' + compact(a.avg) + ' each</td></tr></tbody></table></div>' + (m.cost === null ? '<p class="sub" style="margin-top:10px">Add a monthly outreach budget in the assumptions to see a cost per attended meeting.</p>' : '<p class="sub" style="margin-top:10px"><b>Cost per attended meeting: ' + money(m.cost) + '</b>, your budget over 90 days divided by ' + a.scen + ' scenario meetings.</p>') + '</section>';
-    h += LM.sec('g2', 2, 'The next 90 days', 'Three paces side by side: what your goal needs, what you get now, and a ramping scenario of ' + a.scen + ' meetings (change it in the assumptions). They are alternatives, not added together.') + '<div class="scwrap"><table class="sc"><thead><tr><th>Month</th><th>Pace you need</th><th>Your current pace</th><th>Scenario (' + a.scen + ' in 90 days)</th></tr></thead><tbody>' +
-      [0, 1, 2].map(function (i) { return '<tr><td>Month ' + (i + 1) + '</td><td>' + n(m.meetings) + '</td><td>' + n(a.cur) + '</td><td>' + m.monthly[i] + '</td></tr>'; }).join('') +
-      '<tr class="base"><td>90 days</td><td>' + n(m.meetings * 3) + '</td><td>' + n(a.cur * 3) + '</td><td>' + a.scen + '</td></tr></tbody></table></div>' + '</section>';
-    h += LM.sec('g3', 3, 'Check your website before outreach starts', 'Most prospects look you up before they agree to a meeting. Five things that help them say yes.') + '<div class="box"><ol class="qa">' + SITE.map(function (q) { return '<li><b>' + esc(q[0]) + '</b><span>' + esc(q[1]) + '</span></li>'; }).join('') + '</ol></div></section>';
+      '<tr><td>New clients (yearly)</td><td>' + (Math.round(m.clients * 10) / 10) + ' a year</td><td>at ' + compact(a.avg) + ' each</td></tr></tbody></table></div>' + (m.cost === null ? '' : '<p class="sub" style="margin-top:10px"><b>Cost per attended meeting: ' + money(m.cost) + '</b>, your budget over 90 days divided by ' + a.scen + ' scenario meetings.</p>') + '</section>';
+    h += LM.sec('g2', 2, 'The next 90 days', 'Three paces side by side: what your goal needs, what you get now, and an example that ramps up to ' + a.scen + ' meetings over the 90 days (change it in the assumptions). They are alternatives, not added together.') + '<div class="scwrap"><table class="sc"><thead><tr><th>Month</th><th>Pace you need</th><th>Your current pace</th><th>Example ramp</th></tr></thead><tbody>' +
+      [0, 1, 2].map(function (i) { return '<tr><td>Month&nbsp;' + (i + 1) + '</td><td>' + n(m.meetings) + '</td><td>' + n(a.cur) + '</td><td>' + m.monthly[i] + '</td></tr>'; }).join('') +
+      '<tr class="base"><td>90&nbsp;days</td><td>' + n(m.meetings * 3) + '</td><td>' + n(a.cur * 3) + '</td><td>' + a.scen + '</td></tr></tbody></table></div>' + '</section>';
+    h += LM.sec('g3', 3, 'Check your website before outreach starts', 'Most prospects look you up before they agree to a meeting. Five things that help them say yes.') + '<div class="box"><ol class="qa num">' + SITE.map(function (q) { return '<li><b>' + esc(q[0]) + '</b><span>' + esc(q[1]) + '</span></li>'; }).join('') + '</ol></div></section>';
     var acts = actions(a, m);
     h += LM.sec('g4', 4, 'Five actions for the next 90 days', 'In the order we would do them, based on your numbers.') + '<div class="flags">' + acts.map(function (x, i) { return '<div class="flag act"><div class="fh"><strong>' + (i + 1) + '. ' + x.t + '</strong></div><p>' + x.d + '</p></div>'; }).join('') + '</div><p class="sub" style="margin-top:10px">General recommendations based on your numbers, not on a review of your website.</p></section>';
     h += LM.next('What to do next', 'Three steps to test this model against your own numbers.', [
@@ -429,26 +429,32 @@ details.asm.ed{margin-top:16px}
     var m = model(a), short = m.gap > 0, monthsTxt = m.months === null ? 'With no meetings today, there is no progress toward the goal yet.' : 'At your current pace the goal takes about ' + (m.months > 36 ? 'more than 36' : m.months) + ' months.';
     var acts = actions(a, m);
     return LM.summary({ tone: short ? 'mid' : 'ok',
-      line: short ? 'Your goal needs about ' + n(m.meetings) + ' attended, qualified meetings a month. You get ' + n(a.cur) + ' now, so you are ' + n(m.gap) + ' short every month.'
-        : 'Your current pace of ' + n(a.cur) + ' meetings a month covers the ' + n(m.meetings) + ' your growth goal needs.',
-      sub: 'Growing ' + pct(a.growth) + ' a year from ' + compact(a.aum) + ', with ' + pct(a.share) + ' of it from new clients, means about ' + compact(m.target) + ' in new-client assets: roughly ' + (Math.round(m.clients * 10) / 10) + ' new clients at ' + compact(a.avg) + ' each. ' + monthsTxt + ' Every rate behind this is editable just below.',
+      line: short ? 'Your goal needs about ' + pl(m.meetings, 'attended, qualified meeting', 'attended, qualified meetings') + ' a month. You get ' + n(a.cur) + ' now, so you are ' + n(m.gap) + ' short every month.'
+        : 'Your current pace of ' + pl(a.cur, 'meeting', 'meetings') + ' a month covers the ' + n(m.meetings) + ' your growth goal needs.',
+      sub: 'Growing ' + pct(a.growth) + ' a year from ' + compact(a.aum) + ', with ' + pct(a.share) + ' of it from new clients, means about ' + compact(m.target) + ' in new-client assets: roughly ' + (Math.round(m.clients * 10) / 10) + (Math.round(m.clients * 10) === 10 ? ' new client at ' : ' new clients at ') + compact(a.avg) + ' each. ' + monthsTxt + ' Every rate behind this is editable just below.',
       scores: [
         { label: 'Meetings you need', value: m.meetings, shown: n(m.meetings), suffix: 'a month', bar: false, what: 'Attended, qualified meetings. ' + n(m.meetings * 3) + ' over 90 days.' },
         { label: 'Your gap', value: m.gap, shown: n(m.gap), suffix: 'a month', tone: short ? 'bad' : 'ok', bar: false, what: short ? n(m.gap90) + ' meetings short over 90 days at your current pace.' : 'No gap at your current pace.' },
-        { label: 'Outreach it takes', value: m.touches, shown: n(m.touches), suffix: 'touches a month', bar: false, what: 'To about ' + n(m.prospects) + ' new prospects, ' + a.touches + ' touches each. This fills all ' + n(m.meetings) + ' meetings from new outreach.' }],
+        { label: 'Outreach it takes', value: m.touches, shown: n(m.touches), suffix: 'touches a month', bar: false, what: 'To about ' + n(m.prospects) + ' new prospects, ' + a.touches + ' touches each. This assumes every meeting comes from new outreach.' }],
       fixesTitle: 'Where to start', fixes: acts.slice(0, 3),
       toc: [
         { id: 'g1', t: 'Your monthly funnel', d: 'Prospects, replies and bookings behind each meeting.' },
-        { id: 'g2', t: 'The next 90 days', d: 'Month by month and week by week.' },
+        { id: 'g2', t: 'The next 90 days', d: 'The pace you need, the pace you have, and an example ramp.' },
         { id: 'g3', t: 'Check your website', d: 'Five things prospects look for before they book.' },
         { id: 'g4', t: 'Five actions', d: 'What to do first, in order.' }] });
   }
   function render() {
-    return '<div class="rhead fade"><div><h2 id="rh" tabindex="-1">Your pipeline gap report</h2><p>' + (X.site ? esc(X.site) + ' · ' : '') + new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + ' · <span class="tag mid">Benchmark model</span></p></div><div class="rbtn"><button class="ghost" type="button" id="print">Print</button><button class="ghost" type="button" id="edit">Start over</button></div></div>' +
+    return '<div class="rhead fade"><div><h2 id="rh" tabindex="-1">Your pipeline gap report</h2><p>' + (X.site ? esc(X.site) + ' · ' : '') + new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + ' · <span class="tag mid">Planning model</span></p></div><div class="rbtn"><button class="ghost" type="button" id="print">Print</button><button class="ghost" type="button" id="edit">Start over</button></div></div>' +
       '<div id="top">' + top(X.a) + '</div>' + editor(X.a) + '<div id="body">' + body(X.a) + '</div>' + cta('cta2');
   }
-  function refresh() { $('top').innerHTML = top(X.a); $('body').innerHTML = body(X.a); wireBody(); }
-  function wireBody() {}
+  /* Redraw after an assumption changes. The summary above the editor can change height, so the page is scrolled by the
+     same amount: the field being typed in stays put instead of jumping. */
+  function refresh() {
+    var ed = $('report').querySelector('details.ed'), y0 = ed ? ed.getBoundingClientRect().top : 0;
+    $('report').classList.add('lm-live');
+    $('top').innerHTML = top(X.a); $('body').innerHTML = body(X.a);
+    if (ed) { var dy = ed.getBoundingClientRect().top - y0; if (dy) window.scrollBy(0, dy); }
+  }
 
 
   /* 7. The lead goes to GHL (stage email_capture), with the inputs and the headline numbers. */
@@ -478,9 +484,9 @@ details.asm.ed{margin-top:16px}
   var busy = false;
   function show() {
     $('intro').hidden = true; var rp = $('report'); rp.innerHTML = render(); rp.hidden = false; $('sticky').hidden = false;
-    window.scrollTo(0, 0); $('rh').focus(); wireBody();
+    $('report').classList.remove('lm-live'); window.scrollTo(0, 0); $('rh').focus();
     $('print').addEventListener('click', function () { window.print(); });
-    $('edit').addEventListener('click', function () { rp.hidden = true; $('sticky').hidden = true; $('intro').hidden = false; $('load').hidden = true; $('go').disabled = false; $('go-l').textContent = 'Build My Pipeline Model'; busy = false; $('aum').focus(); });
+    $('edit').addEventListener('click', function () { rp.hidden = true; $('sticky').hidden = true; $('intro').hidden = false; $('load').hidden = true; $('go').disabled = false; $('go-l').textContent = 'Build My Pipeline Model'; busy = false; window.scrollTo(0, 0); $('aum').focus(); });
     show2();
   }
   function show2() {
@@ -494,7 +500,7 @@ details.asm.ed{margin-top:16px}
         var lab = inp.closest('.edf').querySelector('span'); if (lab && !lab.querySelector('em')) lab.insertAdjacentHTML('beforeend', ' <em>Your input</em>');
       });
     });
-    var rs = $('reset'); if (rs && !rs.dataset.w) { rs.dataset.w = 1; rs.addEventListener('click', function () { X.a = JSON.parse(JSON.stringify(X.a0)); $('report').querySelector('details.ed').outerHTML = editor(X.a); refresh(); show2(); }); }
+    var rs = $('reset'); if (rs && !rs.dataset.w) { rs.dataset.w = 1; rs.addEventListener('click', function () { X.a = JSON.parse(JSON.stringify(X.a0)); $('report').querySelector('details.ed').outerHTML = editor(X.a); $('report').querySelector('details.ed').open = true; refresh(); show2(); }); }
   }
   d.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-cta]'); if (!a || !X) return;
@@ -505,12 +511,7 @@ details.asm.ed{margin-top:16px}
     var x = read(); if (!x) return;
     busy = true; X = x; X.a0 = JSON.parse(JSON.stringify(x.a)); X.formKeys = ['aum', 'growth', 'avg', 'cur']; $('go').disabled = true; sendLead(x);
     $('go-l').innerHTML = '<span class="spin" aria-hidden="true"></span> Building your model…';
-    var L = $('load'), items = L.querySelectorAll('li'); L.hidden = false;
-    var step = 0;
-    (function next() {
-      Array.prototype.forEach.call(items, function (li, k) { li.className = k < step ? 'done' : k === step ? 'on' : ''; });
-      if (step < items.length) { step++; setTimeout(next, 650); } else show();
-    })();
+    LM.loading($('load'), show);
   });
 })();
 </script>
