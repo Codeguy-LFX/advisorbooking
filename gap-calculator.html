@@ -379,7 +379,7 @@ details.asm.ed{margin-top:16px}
     return '<section class="cta fade" id="' + id + '"><h3>Want help closing the gap?</h3>' +
       '<p>' + LM.OFFER + '</p>' +
       '<a class="go" href="/fit-check" data-cta="' + id + '">Get Started</a>' +
-      '<p class="commit">In your first 90 days from launch, we commit to at least 15 attended, qualified meetings that match your written criteria. If we’re short, we keep working free until you’ve taken 15 such meetings.</p>' +
+      '<p class="commit">In your first 90 days from launch, we commit to at least 15 attended, qualified meetings that match your written criteria. If we’re short, we keep working free until you’ve taken 15 such meetings. If you haven’t taken your first attended, qualified meeting within 30 days of launch, we refund your first 4-week fee in full.</p>' +
       '<p class="fine">That commitment is a service term, not this calculator’s forecast. Qualification criteria and terms are confirmed on your intro call.</p></section>';
   }
   function editor(a) {
@@ -393,8 +393,8 @@ details.asm.ed{margin-top:16px}
       m.gap > 0 ? { t: 'Start with the contacts you already have', d: 'Past prospects and lost leads in your CRM already know you. Reactivating them is usually the fastest way to add meetings while new outreach ramps up.' } : { t: 'Protect the pace you have', d: 'Your current pace covers the model. Keep a steady flow so a slow month does not open a gap.' },
       { t: 'Write down what a qualified meeting is', d: 'Asset minimum, client type, geography, and who must attend. Everyone who books meetings should use the same written criteria.' },
       { t: 'Build one list for one client type', d: 'A list of about ' + n(m.prospects) + ' prospects a month in one niche keeps messages specific, which earns more replies.' },
-      { t: 'Get messages approved before launch', d: 'Have your compliance team approve every template first, then keep a log of replies they can review.' },
-      { t: 'Have a real person answer every reply', d: 'Fast, personal replies turn interest into booked meetings. Slow or automated replies lose them.' }];
+      { t: 'Give prospects a reason to reply', d: 'Build each email around what your firm does best. One clear question earns more replies than a long pitch.' },
+      { t: 'Answer every reply fast', d: 'Fast replies turn interest into booked meetings. Slow replies lose them.' }];
   }
   function body(a) {
     var m = model(a);
@@ -421,7 +421,7 @@ details.asm.ed{margin-top:16px}
       '<li>Meetings per month = clients ÷ meeting-to-client rate ÷ 12, rounded up = ' + m.meetings + '. Booked = meetings ÷ attendance; replies = booked ÷ booking rate; prospects = replies ÷ positive reply rate; touches = prospects × touches each.</li>' +
       '<li>Gap = meetings needed − current pace. Months to goal = target ÷ (current meetings × meeting-to-client rate × average assets).</li>' +
       '<li>Default rates are editable starting points, not verified industry averages.</li></ul></details></section>';
-    h += '<p class="disc">This is a planning model, not a forecast or investment recommendation. Conversion assumptions are illustrative. Timing excludes sales-cycle delays, market movement, withdrawals and capacity limits. Outreach requires your firm’s compliance approval.</p>';
+    h += '<p class="disc">This is a planning model, not a forecast or investment recommendation. Conversion assumptions are illustrative. Timing excludes sales-cycle delays, market movement, withdrawals and capacity limits. Check any outreach sent in your firm’s name with your compliance team.</p>';
     return h;
   }
   /* The bottom line at the top of the report: re-drawn with the body when an assumption or answer changes. */

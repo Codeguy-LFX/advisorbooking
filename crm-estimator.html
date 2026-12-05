@@ -306,7 +306,7 @@ blockquote.plain{font-style:normal}blockquote.pre{white-space:pre-wrap}
 
   /* 5. The written plan: fixed text (the spec's own fallback content), not AI. */
   var SEGMENTS = [
-    { label: 'Past prospects', elig: 'People who met you or asked about your services but never became clients.', step: 'Filter for prospects last contacted 12 to 24 months ago and review each for fit and contact permission.' },
+    { label: 'Past prospects', elig: 'People who met you or asked about your services but never became clients.', step: 'Filter for prospects last contacted 12 to 24 months ago and check that each one still qualifies and can be contacted.' },
     { label: 'Lost leads', elig: 'Inquiries that went quiet before a first meeting.', step: 'Check why each went quiet and remove anyone who asked not to be contacted.' },
     { label: 'Centers of influence', elig: 'Accountants, attorneys and other professionals you already know. A referral relationship, not a sale.', step: 'Pick the 10 you know best and plan a professional catch-up, not a pitch.' },
     { label: 'Former clients', elig: 'Households that left. Renewed contact may not be appropriate for every one.', step: 'Ask your compliance team what kind of check-in is allowed before anyone reaches out.' }
@@ -314,14 +314,14 @@ blockquote.plain{font-style:normal}blockquote.pre{white-space:pre-wrap}
   var ANGLES = [
     { ch: 'Email', who: 'Past prospects', title: 'Past prospect check-in', msg: 'Hi [First name],\n\nWe talked about [topic] back in [month or year]. A lot can change in that time, so I wanted to check in.\n\nIf reviewing your plans would be useful, would you be open to a short conversation in the next few weeks?\n\nIf not, no problem. Just reply and I won’t follow up again.\n\n[Your name], [Firm name]\n[Physical mailing address]' },
     { ch: 'Email', who: 'Lost leads', title: 'Lost lead follow-up', msg: 'Hi [First name],\n\nYou reached out to us about [topic] in [month or year], and I don’t think we ever found a time to talk.\n\nIf it is still on your mind, would a short call be useful? If the timing is wrong, just reply and I’ll leave it there.\n\n[Your name], [Firm name]\n[Physical mailing address]' },
-    { ch: 'LinkedIn', who: 'Centers of influence', title: 'Professional reconnection', msg: 'Hi [First name], it has been a while since we last spoke. I’m reconnecting with CPAs and attorneys in [area] who work with [type of client]. Would you be open to a short catch-up to compare the clients we each serve?' }
+    { ch: 'Email', who: 'Centers of influence', title: 'Professional reconnection', msg: 'Hi [First name],\n\nIt has been a while since we last spoke. I’m reconnecting with CPAs and attorneys in [area] who work with [type of client].\n\nWould you be open to a short catch-up to compare the clients we each serve?\n\n[Your name], [Firm name]\n[Physical mailing address]' }
   ];
   var REVIEW = 'Use only when the relationship, your contact permissions and your compliance team allow it. Honor every opt-out.';
   function cta(id) {
     return '<section class="cta fade" id="' + id + '"><h3>Turn dormant contacts into real conversations.</h3>' +
       '<p>' + LM.OFFER_CRM + '</p>' +
       '<a class="go" href="/fit-check" data-cta="' + id + '">Get Started</a>' +
-      '<p class="commit">In your first 90 days from launch, we commit to at least 15 attended, qualified meetings that match your written criteria. If we’re short, we keep working free until you’ve taken 15 such meetings.</p>' +
+      '<p class="commit">In your first 90 days from launch, we commit to at least 15 attended, qualified meetings that match your written criteria. If we’re short, we keep working free until you’ve taken 15 such meetings. If you haven’t taken your first attended, qualified meeting within 30 days of launch, we refund your first 4-week fee in full.</p>' +
       '<p class="fine">That commitment is separate from this estimate, and not every meeting will come from dormant CRM contacts. Qualification criteria and terms are confirmed on your intro call.</p></section>';
   }
   function render(i) {
@@ -339,14 +339,14 @@ blockquote.plain{font-style:normal}blockquote.pre{white-space:pre-wrap}
         { label: 'Modeled annual fees', value: b.revenue, shown: compact(b.revenue), suffix: 'gross', bar: false, what: 'From about ' + b.clients.toFixed(1) + ' new households at ' + money(perHH) + ' a year each. Range ' + compact(lo.revenue) + ' to ' + compact(hi.revenue) + '.' }],
       fixesTitle: 'Where to start',
       fixes: zero ? null : [
-        { t: 'Pull your first batch of about ' + pl(m.quick, 'contact', 'contacts'), d: 'Past prospects last contacted 12 to 24 months ago. Review each one for fit and contact permission.' },
+        { t: 'Pull your first batch of about ' + pl(m.quick, 'contact', 'contacts'), d: 'Past prospects last contacted 12 to 24 months ago. Check that each one still qualifies and can be contacted.' },
         { t: 'Get one message approved', d: 'Start from the past-prospect email in section ' + (thin ? 2 : 4) + ' and send it to your compliance team first.' },
         { t: 'Send to that batch, then answer every reply within a day', d: 'Fast, personal replies are what turn interest into booked meetings.' }],
       toc: (thin ? [] : [
         { id: 'e1', t: 'The math, step by step', d: 'From your contact count to modeled meetings and fees.' },
         { id: 'e2', t: 'Three scenarios', d: 'The same list with lower and higher response rates.' }]).concat([
         { id: 'e3', t: 'Who to contact first', d: 'Four groups in your CRM, in the order to try them.' },
-        { id: 'e4', t: 'Three messages to adapt', d: 'Email and LinkedIn examples for your compliance team to review.' }]) });
+        { id: 'e4', t: 'Three messages to adapt', d: 'Email examples for your compliance team to review.' }]) });
     var steps = [
       ['Contacts in your CRM', n(i.contacts), 'Your input', 100],
       ['Dormant: no contact in 12 months', n(m.dormant), i.pctInactive + '% of contacts (your input)', i.pctInactive],
@@ -379,7 +379,7 @@ blockquote.plain{font-style:normal}blockquote.pre{white-space:pre-wrap}
       '<li>New assets = new households × ' + money(i.avgAum) + '. Annual fees = new assets × ' + i.feeRate.toFixed(2) + '%, gross, before any costs.</li>') +
       '<li>These rates are this tool’s assumptions, not industry benchmarks or Advisor Booking results.</li></ul></details></section>';
     h += cta('cta2');
-    h += '<p class="disc">These are illustrative scenarios based on your inputs and the stated assumptions, not forecasts or guarantees. Actual results depend on contact quality, permissions, fit, implementation, conversion and the assets that transfer. Annual revenue is gross advisory-fee revenue, not profit. Example messages need your firm’s compliance review before use.</p>';
+    h += '<p class="disc">These are illustrative scenarios based on your inputs and the stated assumptions, not forecasts or guarantees. Actual results depend on contact quality, permissions, how well contacts match your criteria, implementation, conversion and the assets that transfer. Annual revenue is gross advisory-fee revenue, not profit. Example messages need your firm’s compliance review before use.</p>';
     return h;
   }
 

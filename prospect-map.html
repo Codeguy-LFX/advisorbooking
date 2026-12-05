@@ -9,7 +9,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>Ideal Client Prospect Map for Independent RIAs | Advisor Booking</title>
-<meta name="description" content="Free for independent RIAs: your niche clarity score, five target segments, LinkedIn filters and outreach drafts, from five quick questions.">
+<meta name="description" content="Free for independent RIAs: five target segments, LinkedIn filters and outreach drafts, from five quick questions.">
 <script>
 /* The Ideal Client Prospect Map (/prospect-map). A cold-email link may carry ?email= and ?website=. They are read here,
    kept in memory for the form, and taken out of the address bar before anything else on the page runs. */
@@ -480,7 +480,7 @@ pre.bool{background:#0d0f0e;color:#7ee2b8;border-radius:12px;padding:14px 16px;f
     return '<section class="cta fade" id="' + id + '"><h3>Turn your prospect map into qualified meetings.</h3>' +
       '<p>' + LM.OFFER + '</p>' +
       '<a class="go" href="/fit-check" data-cta="' + id + '">Get Started</a>' +
-      '<p class="commit">In your first 90 days from launch, we commit to at least 15 attended, qualified meetings that match your written criteria. If we’re short, we keep working free until you’ve taken 15 such meetings.</p>' +
+      '<p class="commit">In your first 90 days from launch, we commit to at least 15 attended, qualified meetings that match your written criteria. If we’re short, we keep working free until you’ve taken 15 such meetings. If you haven’t taken your first attended, qualified meeting within 30 days of launch, we refund your first 4-week fee in full.</p>' +
       '<p class="fine">That commitment is a service term, not part of this map. Qualification criteria and terms are confirmed on your intro call.</p></section>';
   }
   function render(x) {
@@ -500,12 +500,12 @@ pre.bool{background:#0d0f0e;color:#7ee2b8;border-radius:12px;padding:14px 16px;f
       fixesTitle: 'Your first month', fixes: steps.slice(0, 3),
       toc: [
         { id: 'p1', t: 'How to spot your ideal client', d: 'What to look for on their profile, and what to ask on the first call.' },
-        { id: 'p2', t: 'Five groups to contact, in order', d: 'Why each one fits, and a connection note, follow-up and email for each.' },
+        { id: 'p2', t: 'Five groups to contact, in order', d: 'Why each one is worth contacting, and a connection note, follow-up and email for each.' },
         { id: 'p3', t: 'Build your list on LinkedIn', d: 'The exact filters for group 1, step by step.' }] });
     h += cta('cta1');
     var money = x.aud === 'owners' ? 'Outside the business, roughly how much do you have saved and invested?' : 'Roughly how much do you have saved and invested today, including retirement accounts?';
     var qs = M.q.concat([[money, x.min ? 'At least $' + x.min.toLocaleString('en-US') + ', your minimum.' : 'Enough that working with you is worth it for them.']]);
-    h += LM.sec('p1', 1, 'How to spot your ideal client', 'Use the first list when you build your list. Use the questions on the first call to decide quickly whether someone is a fit.') + '<div class="box">' +
+    h += LM.sec('p1', 1, 'How to spot your ideal client', 'Use the first list when you build your list. Use the questions on the first call to decide quickly whether someone qualifies.') + '<div class="box">' +
       '<p style="margin:0 0 14px;font-size:16px">' + esc(x.aud === 'mixed' ? 'You serve a mix today. Look at your five best clients: the title, company and location they share is your starting profile.' : 'You are looking for ' + L.who + (x.metro ? ' in and around ' + x.metro : '') + (x.min ? ' with at least $' + x.min.toLocaleString('en-US') + ' to invest' : '') + '.') + '</p>' +
       '<h4>What to look for on their LinkedIn profile</h4><ul class="lst ok">' + M.look.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul>' +
       '<h4 style="margin-top:18px">Questions for the first call, and what a good answer sounds like</h4><ol class="qa">' + qs.map(function (q) { return '<li><b>' + esc(q[0]) + '</b><span>Good sign: ' + esc(q[1]) + '</span></li>'; }).join('') + '</ol>' +

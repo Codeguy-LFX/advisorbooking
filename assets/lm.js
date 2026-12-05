@@ -64,7 +64,7 @@
     })();
   }
   /* What Advisor Booking does, in one place, so every tool's closing box matches the current offer on the site. */
-  var OFFER = 'Advisor Booking finds prospects who match your ideal client and emails them from our own infrastructure. A real person handles every reply and books qualified meetings onto your calendar. If your compliance team approves, we also re-engage the past prospects in your CRM.';
-  var OFFER_CRM = 'If your compliance team approves, Advisor Booking re-engages the past prospects in your CRM. We also find new prospects who match your ideal client and email them from our own infrastructure. A real person handles every reply and books qualified meetings onto your calendar.';
+  var OFFER = 'Advisor Booking emails business owners and high-net-worth individuals from our own brand and our own domains. We qualify the ones who reply and book them on your calendar. Re-engaging the past prospects in your CRM is optional.';
+  var OFFER_CRM = 'Advisor Booking can re-engage the past prospects in your CRM. We also email business owners and high-net-worth individuals from our own brand and our own domains. We qualify the ones who reply and book them on your calendar.';
   w.LM = { esc: esc, summary: summary, sec: sec, next: next, loading: loading, OFFER: OFFER, OFFER_CRM: OFFER_CRM };
 })(window);
