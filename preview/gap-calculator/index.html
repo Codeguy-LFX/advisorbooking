@@ -9,7 +9,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>Pipeline Gap Calculator for Independent RIAs | Advisor Booking</title>
-<meta name="description" content="Free for independent RIAs: see how many qualified meetings your growth goal takes each month, your pipeline gap, and a 90-day view.">
+<meta name="description" content="Free for independent RIAs: see how many qualified meetings you need each month to hit your growth goal, how many you are missing, and a 90-day plan.">
 <script>
 /* The Pipeline Gap Calculator (/gap-calculator). A cold-email link may carry ?email= and ?website=. They are read here,
    kept in memory for the form, and taken out of the address bar before anything else on the page runs. */
@@ -235,9 +235,9 @@ details.asm.ed{margin-top:16px}
 <div id="intro">
 <section class="hero">
   <span class="chip">Free pipeline model for independent RIAs</span>
-  <h1>How many meetings do you need, <span>and how far short are you?</span></h1>
-  <p class="lede">Enter a few numbers. See the qualified meetings and outreach your growth goal takes each month, your gap, and what the next 90 days could look like.</p>
-  <ul class="ticks"><li>Meetings needed per month</li><li>Your pipeline gap</li><li>The next 90 days, month by month</li></ul>
+  <h1>How many meetings do you need each month? <span>How many are you missing?</span></h1>
+  <p class="lede">Type in a few numbers. See how many qualified meetings you need each month to hit your growth goal, how many you are missing, and a plan for the next 90 days.</p>
+  <ul class="ticks"><li>Meetings you need each month</li><li>Meetings you are missing</li><li>Your next 90 days, month by month</li></ul>
 </section>
 
 <form class="est card" id="f" novalidate method="dialog" onsubmit="return false">
@@ -429,12 +429,12 @@ details.asm.ed{margin-top:16px}
     var m = model(a), short = m.gap > 0, monthsTxt = m.months === null ? 'With no meetings today, there is no progress toward the goal yet.' : 'At your current pace the goal takes about ' + (m.months > 36 ? 'more than 36' : m.months) + ' months.';
     var acts = actions(a, m);
     return LM.summary({ tone: short ? 'mid' : 'ok',
-      line: short ? 'Your goal needs about ' + pl(m.meetings, 'attended, qualified meeting', 'attended, qualified meetings') + ' a month. You get ' + n(a.cur) + ' now, so you are ' + n(m.gap) + ' short every month.'
+      line: short ? 'Your goal needs about ' + pl(m.meetings, 'attended, qualified meeting', 'attended, qualified meetings') + ' a month. You get ' + n(a.cur) + ' now, so you are missing ' + n(m.gap) + ' every month.'
         : 'Your current pace of ' + pl(a.cur, 'meeting', 'meetings') + ' a month covers the ' + n(m.meetings) + ' your growth goal needs.',
       sub: 'Growing ' + pct(a.growth) + ' a year from ' + compact(a.aum) + ', with ' + pct(a.share) + ' of it from new clients, means about ' + compact(m.target) + ' in new-client assets: roughly ' + (Math.round(m.clients * 10) / 10) + (Math.round(m.clients * 10) === 10 ? ' new client at ' : ' new clients at ') + compact(a.avg) + ' each. ' + monthsTxt + ' Every rate behind this is editable just below.',
       scores: [
         { label: 'Meetings you need', value: m.meetings, shown: n(m.meetings), suffix: 'a month', bar: false, what: 'Attended, qualified meetings. ' + n(m.meetings * 3) + ' over 90 days.' },
-        { label: 'Your gap', value: m.gap, shown: n(m.gap), suffix: 'a month', tone: short ? 'bad' : 'ok', bar: false, what: short ? n(m.gap90) + ' meetings short over 90 days at your current pace.' : 'No gap at your current pace.' },
+        { label: 'Meetings you are missing', value: m.gap, shown: n(m.gap), suffix: 'a month', tone: short ? 'bad' : 'ok', bar: false, what: short ? 'That adds up to ' + n(m.gap90) + ' missing meetings over 90 days.' : 'You are not missing any at your current pace.' },
         { label: 'Outreach it takes', value: m.touches, shown: n(m.touches), suffix: 'touches a month', bar: false, what: 'To about ' + n(m.prospects) + ' new prospects, ' + a.touches + ' touches each. This assumes every meeting comes from new outreach.' }],
       fixesTitle: 'Where to start', fixes: acts.slice(0, 3),
       toc: [
