@@ -68,6 +68,7 @@ form.est{max-width:680px;margin:0 auto;padding:26px}
 @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}.span2{grid-column:span 2}}
 label.l{display:block;font-size:14px;font-weight:600;color:#334155;margin-bottom:6px}
 .inp{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px;outline:0;transition:border-color .15s,box-shadow .15s}
+select.inp{-webkit-appearance:none;appearance:none;padding-right:42px;cursor:pointer;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:16px}
 .inp:focus{border-color:var(--g);box-shadow:0 0 0 4px #e7f3ee}
 .inp[aria-invalid=true]{border-color:var(--red)}
 .help{font-size:12.5px;color:var(--muted);margin-top:5px}
@@ -306,8 +307,9 @@ pre.bool{background:#0d0f0e;color:#7ee2b8;border-radius:12px;padding:14px 16px;f
       <div class="seg-pick" role="group" aria-labelledby="svc-l" id="svcs"></div>
     </div>
     <div>
-      <label class="l" for="min">Your usual minimum</label>
-      <select class="inp" id="min"><option value="0">No minimum</option><option value="250000">$250,000</option><option value="500000">$500,000</option><option value="1000000" selected>$1,000,000</option><option value="2000000">$2,000,000+</option></select>
+      <label class="l" for="min">Smallest client you take</label>
+      <select class="inp" id="min"><option value="0">No minimum</option><option value="250000">$250,000 to invest</option><option value="500000">$500,000 to invest</option><option value="1000000" selected>$1 million to invest</option><option value="2000000">$2 million or more to invest</option></select>
+      <div class="help">How much money a client must have to invest before you will work with them.</div>
     </div>
     <div class="hp" aria-hidden="true"><label>Website2 <input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
   </div>
