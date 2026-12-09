@@ -322,7 +322,7 @@ function render(D){
       const c1=el('td','name');c1.append(document.createTextNode(label(p)));c1.append(el('div','wem',[p.phone||'no phone',p.stage||'not in pipeline',p.dealValue?money(p.dealValue):'no deal value'].join(' \u00b7 ')));if(p.calls&&p.calls.length)c1.append(el('div','wem','had a call'));if(p.outsideUs)c1.append(el('div','wem','outside the US'));tr.append(c1);
       const dqc=el('td','num');dqc.append(dq>=D.staleDays?el('span','pill stale',String(dq)):document.createTextNode(String(dq)));tr.append(dqc);
       const sl=el('td');sl.append(el('span','pill '+(p.spokeLast==='them'?'them':'us'),p.spokeLast==='them'?'They did':'You did'));tr.append(sl);
-      tr.append(el('td','wrap',p.theirLastWords?'“'+p.theirLastWords.slice(0,90)+'”':'not in CRM'),el('td','wrap',p.whyStalled));
+      const wc=el('td','wrap',p.whyStalled);if(p.autoNote)wc.append(el('div','wem',p.autoNote));tr.append(el('td','wrap',p.theirLastWords?'“'+p.theirLastWords.slice(0,90)+'”':'not in CRM'),wc);
       bd.append(tr);});
     tb.append(bd);tw.append(tb);tc.append(tw);g.append(tc);
 

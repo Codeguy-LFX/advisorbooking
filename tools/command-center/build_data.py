@@ -86,6 +86,10 @@ def own_words(text):
             break
         keep.append(l)
     out = " ".join(keep).strip()
+    out = re.sub(r"\[(?:cid:)?[^\]]*\.(?:png|jpe?g|gif|pdf|docx?|xlsx?)\]", "", out, flags=re.I).strip()
+    if out and len(out) < 160 and re.search(r"\b(CFP|CFA|CPA|CRPC|ChFC|CLU|AIF|PARTNER|ADVISOR|Partner|Advisor|Office:|Suite)\b|®|\d{3}[.\s-]\d{3}[.\s-]\d{4}", out) \
+            and not re.search(r"[a-z]{3,}[.?!](\s|$)", out):
+        return ""  # only a signature block, no message
     out = re.sub(r"\[?<?https?://\S+>?\]?", "", out)
     return re.sub(r"\s{2,}", " ", out).strip()
 
@@ -205,6 +209,8 @@ def main():
     for c in prospects:
         cid, em = c.get("id"), (c.get("email") or "").lower()
         events = []  # (when, direction, channel, words, source)
+        auto_last = None
+        gmail_calls = []
         quoted = []
         for m in msgs_by_contact.get(cid, []):
             mt, src = m.get("messageType", ""), (m.get("source") or "").lower()
@@ -231,25 +237,37 @@ def main():
                 if q and q[1] == em:
                     quoted.append(q)
             if automated:
+                if when and (not auto_last or when > auto_last):
+                    auto_last = when
                 continue
             events.append((when, m.get("direction"), mt.replace("TYPE_", "").lower(), own_words(text), "GoHighLevel", subj))
         for q in quoted:  # their message, seen only as a quote inside our reply
             events.append((q[0], "inbound", "email", q[2], "GoHighLevel (quoted in your reply)", ""))
         for t in gmail_by_email.get(em, []):
-            for gmsg in t.get("messages", []):
+            for gi, gmsg in enumerate(t.get("messages", [])):
                 when = ts(gmsg.get("date"))
                 sender = (gmsg.get("from") or "").lower()
                 # Decide from the sender address itself; the bridge's own fromMe flag is not trusted.
                 direction = "outbound" if any(("@" + d) in sender for d in CFG["internalEmailDomains"]) else "inbound"
                 if any(e[0] and when and abs((e[0] - when).total_seconds()) < 180 and e[1] == direction for e in events):
                     continue
-                if direction == "inbound" and AUTO_REPLY_RE.search((t.get("subject") or "") + "\n" + (gmsg.get("body") or "")[:400]):
+                tsubj = t.get("subject") or ""
+                cal_thread = re.match(r"(?i)^(re: )?(accepted|invitation|updated invitation|declined|tentatively accepted|canceled|cancelled)\b.*\bnick\b", tsubj)
+                meet_invite = re.search(r"(?i)inviting you to a scheduled zoom meeting|join zoom meeting|join with google meet|microsoft teams meeting", (gmsg.get("body") or "")[:600])
+                if gi == 0 and (cal_thread or meet_invite):
+                    if not any(c.get("when", "")[:10] == (when.isoformat()[:10] if when else "") for c in gmail_calls):
+                        gmail_calls.append({"when": when.isoformat()[:10] if when else "", "source": "calendar invite in email",
+                                            "status": "declined" if re.match(r"(?i)^(re: )?(declined|canceled|cancelled)", tsubj) else "booked"})
+                    if when and (not auto_last or when > auto_last):
+                        auto_last = when
+                    continue
+                if direction == "inbound" and AUTO_REPLY_RE.search(tsubj + "\n" + (gmsg.get("body") or "")[:400]):
                     continue
                 events.append((when, direction, "email", own_words(gmsg.get("body") or ""), "Gmail", t.get("subject") or ""))
         events = [e for e in events if e[0]]
         events.sort(key=lambda e: e[0])
         last = events[-1] if events else None
-        last_in = next((e for e in reversed(events) if e[1] == "inbound"), None)
+        last_in = next((e for e in reversed(events) if e[1] == "inbound" and (e[3] or "").strip()), None)
         stop_hit = next((e for e in events if e[1] == "inbound" and STOP_RE.search(e[3] or "")), None)
         o = sorted(opp_by_contact.get(cid, []), key=lambda x: x.get("monetaryValue") or 0, reverse=True)
         open_o = [x for x in o if x.get("status") == "open"]
@@ -265,9 +283,13 @@ def main():
                           "status": str(fx.get("call_status") or fx.get("Call Outcome") or "booked")})
         for m in msgs_by_contact.get(cid, []):
             subj = m.get("_subject") or m.get("subject") or ""
-            if re.match(r"(?i)^(automatic reply: )?(accepted|invitation): .*\bx nick\b|^(automatic reply: )?accepted: .*nick", subj):
+            if re.match(r"(?i)^(accepted|invitation): .*\bx nick\b|^accepted: .*nick", subj):
                 calls.append({"when": (m.get("dateAdded") or "")[:10], "source": "calendar invite in email", "status": "booked"})
                 break
+        for gc in gmail_calls:
+            if not any(x["when"][:10] == gc["when"] for x in calls):
+                calls.append(gc)
+        calls = [x for x in calls if x["status"] != "declined"]
         name = " ".join(x for x in [c.get("firstName"), c.get("lastName")] if x) or c.get("contactName") or ""
         if "@" in name:
             name = ""
@@ -297,6 +319,7 @@ def main():
             "ourLastWords": next((e[3][:400] for e in reversed(events) if e[1] == "outbound"), None),
             "humanMessages": len(events),
             "outsideUs": any(domain.endswith(t) for t in CFG["outsideIcpCountryTlds"]),
+            "_autoLast": auto_last,
             "notes": notes,
             "openTasks": tasks,
             "calls": calls,
@@ -321,6 +344,11 @@ def main():
         return f"You wrote on {d(p['lastContact'])}; no reply from them is on record."
     for p in people:
         p["whyStalled"] = why_stalled(p)
+        al = p.pop("_autoLast", None)
+        if al and p["lastContact"] and al > dt.datetime.fromisoformat(p["lastContact"]):
+            p["autoNote"] = f"An automated email went out {al.strftime('%b %-d')}; not counted as contact, so days quiet is from the last real message."
+        else:
+            p["autoNote"] = None
 
     stale = [p for p in people if p["daysQuiet"] is not None and p["daysQuiet"] >= CFG["staleDays"] and not p["skip"]]
     active = [p for p in people if p["lastContact"] and not p["skip"]]
@@ -428,7 +456,7 @@ def main():
         "hygiene": hyg,
         "mostUrgent": urgent,
         "active": [{k: p[k] for k in ("id", "name", "email", "phone", "company", "stage", "dealValue", "lastContact", "spokeLast",
-                                      "theirLastWords", "theirLastWordsDate", "whyStalled", "calls", "openTasks", "outsideUs", "skip")}
+                                      "theirLastWords", "theirLastWordsDate", "whyStalled", "autoNote", "calls", "openTasks", "outsideUs", "skip")}
                    for p in sorted(active, key=lambda p: p["lastContact"])],
         "kpiConfig": CFG.get("kpis", []),
         "stripe": stripe,
