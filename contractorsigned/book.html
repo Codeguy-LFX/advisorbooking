@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book your 20-minute call | ContractorSigned</title>
+<meta name="claude:search" content="Preview of the ContractorSigned website: a home page, a short qualifying quiz and a call booking page for a company that books demos with home-service contractors for field service software companies. White page with green accents.">
+<meta name="description" content="Book your 20-minute call: fill in the short form, then pick a day and a time.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/geist.css">
+<link rel="stylesheet" href="assets/kit.css">
+<link rel="stylesheet" href="assets/rm-after.css">
+<script>
+/* No font flicker: the first paint waits until Geist (embedded in geist.css) is ready, so no line of text is ever
+   set twice. A few milliseconds as a rule, 300 at most. Without JavaScript nothing is held back. */
+(function (d) { var h = d.documentElement, t; if (!d.fonts || !d.fonts.load || !window.Promise) return;
+  function go() { clearTimeout(t); h.classList.remove('af-wait'); }
+  h.classList.add('af-wait'); t = setTimeout(go, 300);
+  d.fonts.load('500 16px Geist').then(go, go); })(document);
+</script>
+<link rel="preconnect" href="https://app.iclosed.io">
+</head>
+<body class="af-body af-book">
+<div class="af-stage k-glow">
+  <header class="af-col af-col--wide af-top">
+    <p class="k-brand af-brand"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="4.5" width="24" height="25.5" rx="6" fill="#0d0f0e"/><rect x="11" y="1.5" width="10" height="6.5" rx="2.6" fill="#0d0f0e"/><rect x="7" y="10" width="18" height="17" rx="3" fill="#fff"/><rect x="10" y="13" width="12" height="1.8" rx=".9" fill="#b9c1bd"/><rect x="10" y="17.2" width="3.4" height="1.8" rx=".9" fill="#b9c1bd"/><rect x="15" y="16.5" width="8" height="8" rx="2" fill="#0F7A62"/><path d="M16.9 20.6l1.5 1.5 2.8-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ContractorSigned</span></p>
+  </header>
+  <main class="af-main" id="main">
+    <div class="af-col af-col--wide af-grid">
+      <div class="af-head">
+        <p class="k-eyebrow">Last step</p>
+        <h1 class="k-h2 k-h2--md af-h">Book your call.</h1>
+        <p class="af-sub">Fill in the short form below, then pick a day and a time. 20 minutes on Google Meet.</p>
+        <ol class="af-how" role="list" aria-label="How to book">
+          <li><span class="af-n" aria-hidden="true">1</span>Fill in the form</li>
+          <li><span class="af-n" aria-hidden="true">2</span>Pick a day</li>
+          <li><span class="af-n" aria-hidden="true">3</span>Pick a time</li>
+        </ol>
+      </div>
+      <section class="k-cal af-cal" id="calendar" aria-label="Pick a time for your call">
+        <div class="k-cal__body">
+          <div class="k-cal__skel"><p class="k-cal__note">Loading the calendar. If it does not appear, email <a href="mailto:info@contractorsigned.com">info@contractorsigned.com</a> and we will send you times.</p></div>
+          <div class="k-cal__mount"></div>
+        </div>
+      </section>
+      <section class="af-sell" aria-labelledby="afSellH">
+        <p class="k-eyebrow">Your <span class="af-nb">20-minute</span> call</p>
+        <h2 class="af-sell__h" id="afSellH">What happens on the call</h2>
+        <ol class="af-steps" role="list">
+          <li><span class="af-n" aria-hidden="true">1</span><span><strong>We look at where you are.</strong> Your software, your ideal contractor customer and how you get demos today.</span></li>
+          <li><span class="af-n" aria-hidden="true">2</span><span><strong>We run the customer math.</strong> With your <span class="af-nb">demo-to-customer</span> rate and your average contract size, we work out what a new customer is worth to you. Rough numbers are fine.</span></li>
+          <li><span class="af-n" aria-hidden="true">3</span><span><strong>We show you the first 90 days.</strong> How outreach would be set up for your company, and how the 20% is tracked.</span></li>
+          <li><span class="af-n" aria-hidden="true">4</span><span><strong>You get a yes or a no.</strong> If you do not qualify, you still leave with a clear plan for doing it yourself.</span></li>
+        </ol>
+      </section>
+    </div>
+  </main>
+</div>
+<footer class="k-legal af-foot">
+    <p class="k-legal__disc">ContractorSigned is a marketing and appointment-setting company. Nothing on this page is a promise of new customers or revenue.</p>
+</footer>
+<script src="assets/config.js"></script>
+<script>
+/* The calendar: the iClosed event (iclosedUrl in config.js) in the inline widget, with the name, email and phone from the quiz filled in. */
+(function () {
+  'use strict';
+  var CFG = window.AB_CONFIG || {}, LABEL = 'q';
+  var st = null; try { st = JSON.parse(localStorage.getItem('cs_apply_v1') || 'null'); } catch (e) {}
+  var a = (st && st.answers) || {};
+  var utm = {}; try { utm = JSON.parse(sessionStorage.getItem('ab_utm') || '{}') || {}; } catch (e) {}
+  var base = String(CFG.iclosedUrl || '').trim(), url = '';
+  try {
+    var u = new URL(base);
+    Object.keys(utm).forEach(function (k) { if (k.indexOf('utm_') === 0) u.searchParams.set(k, utm[k]); });
+    var d = String(a.phone || '').replace(/\D/g, ''); if (d.length === 11 && d.charAt(0) === '1') d = d.slice(1);
+    var nm = [a.first, a.last].filter(Boolean).join(' ').trim();
+    if (nm) u.searchParams.set('iclosedName', nm);
+    if (a.first) u.searchParams.set('iclosedFirstName', String(a.first).trim());
+    if (a.last) u.searchParams.set('iclosedLastName', String(a.last).trim());
+    if (a.email) u.searchParams.set('iclosedEmail', a.email);
+    if (d.length === 10) u.searchParams.set('iclosedPhone', '+1' + d);
+    /* the booking always says which page it came from: after the ad's own keyword and a dot when the ad link has one */
+    var ut = u.searchParams.get('utm_term'); u.searchParams.set('utm_term', (ut ? ut + '.' : '') + 'quiz-' + LABEL);
+    url = u.toString();
+  } catch (e) {}
+  var cal = document.getElementById('calendar'), mount = cal.querySelector('.k-cal__mount');
+  if (!url) { var nt = cal.querySelector('.k-cal__note'); if (nt) nt.textContent = 'Preview: your calendar shows here once the iClosed event link is added in assets/config.js.'; return; }
+  var w = document.createElement('div'); w.className = 'iclosed-widget'; w.setAttribute('data-url', url); w.setAttribute('title', 'Pick a time for your call'); w.style.width = '100%';
+  /* iClosed's frame is 100% of this box, so the box needs a real height (a minimum is not enough: the frame collapses) */
+  var calH = Math.round(parseFloat(getComputedStyle(mount).minHeight)) || 640; w.style.height = calH + 'px';
+  mount.appendChild(w);
+  var settled = false, waited = 0, iv;
+  /* A calendar frame is in place: let it take taps, and hide the loading drawing once it has loaded. */
+  function live(f) {
+    cal.classList.add('is-live'); if (!f.getAttribute('title')) f.setAttribute('title', 'Pick a time for your call');
+    var done = function () { cal.classList.add('is-ready'); };
+    f.addEventListener('load', done); setTimeout(done, 3000);
+  }
+  function fallback() {
+    if (settled) return; settled = true; clearInterval(iv);
+    var have = mount.querySelector('iframe'); if (have) { live(have); return; }
+    mount.innerHTML = '';
+    var p = document.createElement('p'); p.className = 'af-open'; var l = document.createElement('a'); l.href = url; l.textContent = 'Calendar not showing? Open it here.'; p.appendChild(l); mount.appendChild(p);
+    var f = document.createElement('iframe'); f.title = 'Pick a time for your call'; f.src = url; mount.appendChild(f);
+    cal.classList.add('is-fallback'); live(f);
+  }
+  var s = document.createElement('script'); s.async = true; s.src = 'https://app.iclosed.io/assets/widget.js'; s.onerror = fallback; document.body.appendChild(s);
+  iv = setInterval(function () { var f = mount.querySelector('iframe'); if (f) { settled = true; clearInterval(iv); live(f); return; } if ((waited += 250) >= 8000) fallback(); }, 250);
+  /* The site's /booked page, when iClosed shows it inside the frame, reports the booking here: save it to the CRM, once. */
+  var bookedOnce = false;
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (e.origin !== location.origin || d.event !== 'iclosed.booked' || !d.payload || bookedOnce) return;
+    bookedOnce = true;
+    try { if (st && !st.booked) { st.booked = true; localStorage.setItem('cs_apply_v1', JSON.stringify(st)); } } catch (x) {}
+    var hook = String(CFG.ghlWebhookUrl || '').trim(); if (!hook) return;
+    var body = new URLSearchParams(), p = d.payload;
+    Object.keys(p).forEach(function (k) { if (k !== 'forwarded') body.append(k, p[k] === undefined || p[k] === null ? '' : String(p[k])); });
+    try { if (!(navigator.sendBeacon && navigator.sendBeacon(hook, body))) fetch(hook, { method: 'POST', mode: 'no-cors', keepalive: true, body: body }).catch(function () {}); } catch (x) {}
+  });
+})();
+</script>
+</body>
+</html>

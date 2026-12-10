@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>See if your company qualifies | ContractorSigned</title>
+<meta name="claude:search" content="Preview of the ContractorSigned website: a home page, a short qualifying quiz and a call booking page for a company that books demos with home-service contractors for field service software companies. White page with green accents.">
+<meta name="description" content="A few quick questions. If your company qualifies, you pick a time for a 20-minute call.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/geist.css">
+<link rel="stylesheet" href="assets/kit.css">
+<link rel="stylesheet" href="assets/route-a.css">
+<script>
+/* No font flicker: the first paint waits until Geist (embedded in geist.css) and Geist Mono are ready, so no line
+   of text is ever set twice. A few milliseconds as a rule, 300 at most. Without JavaScript nothing is held back. */
+(function (d) { var h = d.documentElement, t; if (!d.fonts || !d.fonts.load || !window.Promise) return;
+  function go() { clearTimeout(t); h.classList.remove('ra-wait'); }
+  h.classList.add('ra-wait'); t = setTimeout(go, 300);
+  Promise.all([d.fonts.load('500 16px Geist'), d.fonts.load('500 12px "Geist Mono"')]).then(go, go); })(document);
+</script>
+<script>window.AB_APPLY = {
+ "FORM_VERSION": "cs-quiz-2026-12-10",
+ "SOURCE": "contractorsigned-quiz",
+ "STORE_KEY": "cs_apply_v1",
+ "CONSENT_TEXT_VERSION": "cs-calls-texts-2026-12-10",
+ "ADVANCE": "tap",
+ "LOCK_CONTINUE": "filled",
+ "PREFILL": true,
+ "WEBHOOK_STAGES": [
+  "complete"
+ ],
+ "STATE_VERSION": "cs-state-1",
+ "TRACK": false,
+ "QUESTIONS": [
+  {
+   "id": "company_type",
+   "type": "choice",
+   "q": "Does your company sell software to home-service contractors?",
+   "options": [
+    {
+     "label": "Yes, contractors are our main customers",
+     "value": "main"
+    },
+    {
+     "label": "Yes, contractors are some of our customers",
+     "value": "some"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    }
+   ],
+   "sub": "HVAC, plumbing, electrical, roofing and similar trades."
+  },
+  {
+   "id": "role",
+   "type": "choice",
+   "q": "What\u2019s your role at your company?",
+   "options": [
+    {
+     "label": "I own or lead the company",
+     "value": "owner"
+    },
+    {
+     "label": "I lead sales, marketing or growth",
+     "value": "growth_lead"
+    },
+    {
+     "label": "Something else",
+     "value": "other"
+    }
+   ]
+  },
+  {
+   "id": "arr",
+   "type": "choice",
+   "q": "What is your company\u2019s ARR?",
+   "options": [
+    {
+     "label": "Under $2 Million",
+     "value": 0
+    },
+    {
+     "label": "$2 Million to $5 Million",
+     "value": 2000000
+    },
+    {
+     "label": "$5 Million to $15 Million",
+     "value": 5000000
+    },
+    {
+     "label": "$15 Million to $30 Million",
+     "value": 15000000
+    },
+    {
+     "label": "Over $30 Million",
+     "value": 30000000
+    }
+   ],
+   "sub": "Your best estimate is fine."
+  },
+  {
+   "id": "trade",
+   "type": "choice",
+   "q": "Which trade do most of your customers work in?",
+   "options": [
+    {
+     "label": "HVAC",
+     "value": "hvac"
+    },
+    {
+     "label": "Plumbing",
+     "value": "plumbing"
+    },
+    {
+     "label": "Electrical",
+     "value": "electrical"
+    },
+    {
+     "label": "Roofing",
+     "value": "roofing"
+    },
+    {
+     "label": "Several trades",
+     "value": "several"
+    }
+   ]
+  },
+  {
+   "id": "demos",
+   "type": "choice",
+   "q": "How many more demos can your sales team take each week?",
+   "options": [
+    {
+     "label": "1 to 5 demos",
+     "value": 1
+    },
+    {
+     "label": "6 to 15 demos",
+     "value": 6
+    },
+    {
+     "label": "16 or more demos",
+     "value": 16
+    },
+    {
+     "label": "None right now",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "id": "contact",
+   "type": "fields",
+   "q": "What\u2019s the best contact information to reach you?",
+   "sub": "No spam, ever. We don\u2019t sell your information.",
+   "fields": [
+    {
+     "id": "first",
+     "label": "First Name",
+     "autocomplete": "given-name",
+     "half": true,
+     "error": "Enter your first name."
+    },
+    {
+     "id": "last",
+     "label": "Last Name",
+     "autocomplete": "family-name",
+     "half": true,
+     "error": "Enter your last name."
+    },
+    {
+     "id": "email",
+     "label": "Work Email",
+     "type": "email",
+     "autocomplete": "email",
+     "error": "That email does not look right. Check it and try again."
+    },
+    {
+     "id": "phone",
+     "label": "Mobile Number",
+     "type": "tel",
+     "autocomplete": "tel-national",
+     "error": "That phone number does not look right. Check it and try again."
+    },
+    {
+     "id": "sms_optin",
+     "type": "checkbox",
+     "label": "<strong>Yes, you can call and text me.</strong> I agree that De Jesus Ventures LLC may call me, text me, and leave me voicemails at the number above about my call and its services, including with automated dialing technology and prerecorded or artificial voice messages, even if my number is on a federal, state, or company Do Not Call list. Consent is not a condition of purchase. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help.",
+     "required": true,
+     "error": "Please check the box to continue."
+    }
+   ],
+   "cta": "Continue"
+  }
+ ],
+ "RULES": [
+  {
+   "route": "dq",
+   "reason": "not_contractor_software",
+   "any": [
+    [
+     "company_type",
+     "no"
+    ]
+   ]
+  },
+  {
+   "route": "dq",
+   "reason": "arr_under_2m",
+   "any": [
+    [
+     "arr",
+     0
+    ]
+   ]
+  }
+ ],
+ "DEFAULT_ROUTE": "qualified",
+ "REDIRECT_QUIET": true,
+ "ROUTES": {
+  "qualified": "book.html",
+  "dq": {
+   "inline": {
+    "title": "We can\u2019t help you right now.",
+    "body": "We work with software companies that sell to home-service contractors and have $2 Million or more in ARR. If that changes, come back and we will talk."
+   }
+  }
+ },
+ "LAYOUT": "qf"
+};</script>
+<style>.lp-exit__links{margin-top:20px}.lp-linkbtn{background:none;border:0;padding:0;color:#646c68;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit;font-size:14.5px}</style>
+</head>
+<body>
+<div class="ra-stage k-glow">
+  <header class="k-nav k-nav--flow ra-nav">
+    <div class="k-nav__pill">
+      <span class="k-brand k-brand--full"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="mb" x="4" y="4.5" width="24" height="25.5" rx="6" fill="#0d0f0e"/><rect class="mb" x="11" y="1.5" width="10" height="6.5" rx="2.6" fill="#0d0f0e"/><rect class="mp" x="7" y="10" width="18" height="17" rx="3" fill="#fff"/><rect x="10" y="13" width="12" height="1.8" rx=".9" fill="#b9c1bd"/><rect x="10" y="17.2" width="3.4" height="1.8" rx=".9" fill="#b9c1bd"/><rect x="15" y="16.5" width="8" height="8" rx="2" fill="#0F7A62"/><path d="M16.9 20.6l1.5 1.5 2.8-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ContractorSigned</span></span>
+      <p class="k-progress__count ra-count" id="apCount" aria-live="polite"></p>
+    </div>
+  </header>
+  <main class="ra-main" id="main">
+    <div class="k-col">
+      <div class="k-progress k-progress--seg ra-progress" style="--k-steps:6">
+        <div class="k-progress__track" role="progressbar" aria-label="Progress"><div class="k-progress__fill" id="apBar"></div></div>
+      </div>
+      <h1 class="k-eyebrow ra-eyebrow" id="raH">See if your company qualifies</h1>
+      <div class="k-quiz k-quiz--labels k-quiz--enter ra-quiz">
+        <div id="apBody"><noscript><p>This form needs JavaScript. Email <a href="mailto:info@contractorsigned.com">info@contractorsigned.com</a> and we will set up your call.</p></noscript></div>
+        <div class="k-hp" aria-hidden="true"><label for="apHp">Website</label><input type="text" id="apHp" name="website" tabindex="-1" autocomplete="off" data-1p-ignore="true" data-lpignore="true"></div>
+        <div class="sr-only" id="apLive" aria-live="polite" aria-atomic="true"></div>
+      </div>
+    </div>
+  </main>
+</div>
+<footer class="k-legal k-legal--light ra-foot">
+    <p class="k-legal__disc">ContractorSigned is a marketing and appointment-setting company. Nothing on this page is a promise of new customers or revenue.</p>
+</footer>
+<script>
+/* If the quiz's script or the settings file does not arrive, say so where the question would be (the noscript line
+   covers JavaScript off). Without the settings the quiz would run to the end and save the lead nowhere, so it is not drawn. */
+window.abQuizFail = function () { var b = document.getElementById('apBody'); if (b && !b.querySelector('.ap-screen')) b.innerHTML = '<p class="ap-screen">The questions did not load. Reload the page, or email <a href="mailto:info@contractorsigned.com">info@contractorsigned.com</a> and we will set up your call.</p>'; };
+</script>
+<script src="assets/config.js" onerror="window.AB_APPLY=null;abQuizFail()"></script>
+<script src="assets/funnel.js" defer onerror="abQuizFail()"></script>
+<script src="assets/route-a.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+/* Advisor Booking: the two pages after the quiz, /qualified and /not-a-fit (rm-after.css)
+   Layout only. Every colour, radius, shadow and easing comes from kit.css, which takes them from the home page.
+   Spacing sits on a 4px grid. One thing moves: the fallback link fades in (opacity, 200ms), and kit.css switches
+   that off under prefers-reduced-motion. */
+
+/* 1. FONT: the page is painted once, with Geist in place (see the script in each page's head) */
+.af-wait body{visibility:hidden}
+
+/* 2. PAGE: the logo and the content stand on a stage with the home hero's glow pulled up to the top edge, in one
+      760px column. The stage takes all the height the footer leaves, so a short page still closes at the bottom
+      of the screen. */
+.af-body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+.af-stage{flex:1 0 auto;display:flex;flex-direction:column;--k-glow-top:-640px}
+.af-col{width:100%;max-width:calc(760px + 2*var(--gutter));margin-inline:auto;padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
+.af-main{flex:1 0 auto;padding:28px 0 48px}
+
+/* 3. HEADER: the logo and the name where the landing page has them (16px from the top on a phone, 28px from
+      960px, the heading 28px under them on a phone). Not a link, and nothing beside it. */
+.af-top{padding-top:calc(16px + env(safe-area-inset-top,0px))}
+.af-brand{display:flex;width:max-content}
+@media (min-width:960px){
+  .af-top{padding-top:28px}
+  .af-main{padding-top:48px}
+}
+
+/* 4. /qualified: sells the call. On a phone: the heading, one line, what the lead told us, the calendar, then what
+      happens on the call. From 1100px the calendar stands on the right, level with the heading, and the words run
+      down the left, so the calendar is on the first screen at every width. */
+.af-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "cal" "sell"}
+.af-head{grid-area:head;min-width:0}
+/* two sentences, two lines: the news in ink, the next step in the accent (the home hero's own two colours) */
+.af-h span{display:block;color:var(--k-accent)}
+.af-sub{max-width:44ch;margin-top:12px;font-size:17px;line-height:26px;color:var(--k-muted);text-wrap:pretty}
+.af-recap{margin-top:16px}
+.af-cal{grid-area:cal;min-width:0;margin-top:24px;--k-cal-h:660px}
+.af-sell{grid-area:sell;min-width:0;margin-top:48px}
+.af-sell__h{margin-top:12px;font-weight:500;font-size:clamp(24px,2.4vw,28px);line-height:1.12;letter-spacing:-.03em;color:var(--k-ink);text-wrap:balance}
+.af-steps{margin-top:16px}
+.af-steps > li{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:16px;align-items:start;padding:16px 0;border-top:1px solid var(--k-line);font-size:16px;line-height:26px;color:var(--k-ink-2);text-wrap:pretty}
+.af-steps > li:last-child{border-bottom:1px solid var(--k-line)}
+.af-steps strong{font-weight:500;color:var(--k-ink)}
+.af-n{display:grid;place-items:center;width:32px;height:32px;margin-top:-3px;border-radius:9px;background:var(--k-accent-soft);color:var(--k-accent);font:500 12px/1 var(--f-mono)}
+.af-also{margin-top:20px;font-size:16px;line-height:26px;color:var(--k-ink-2);text-wrap:pretty}
+@media (min-width:1100px){
+  .af-col--wide{max-width:calc(1224px + 2*var(--gutter))}   /* 400 + 64 + the calendar's 760 */
+  .af-grid{grid-template-columns:minmax(0,400px) minmax(0,760px);justify-content:space-between;grid-template-areas:"head cal" "sell cal";grid-template-rows:auto 1fr;column-gap:40px}
+  .af-grid .af-h{font-size:40px}
+  .af-cal{margin-top:0;align-self:start}   /* the card is as tall as the calendar, not as the words beside it */
+  .af-sell{margin-top:40px}
+}
+/* a tall desktop window: the calendar grows to fill it (106px above the card, 48px under it) */
+@supports (height:100svh){@media (min-width:1100px){.af-cal{--k-cal-h:max(660px,calc(100svh - 154px))}}}
+/* loading state: the sentence first, then the still calendar drawing. Until a calendar frame is in place the
+   mount lets taps through, so the email link in the sentence works. */
+.af-cal .k-cal__note{order:0;font-size:16px}
+/* the kit's title bar becomes four time slots under the month grid, so the drawing fills the card */
+.af-cal .k-cal__skel::before{order:3;width:min(100%,392px);height:44px;margin-bottom:168px;border-radius:var(--k-r-sm);background:var(--k-well);box-shadow:0 56px 0 var(--k-well),0 112px 0 var(--k-well),0 168px 0 var(--k-well)}
+.af-cal:not(.is-live) .k-cal__mount{pointer-events:none}
+.af-cal.is-live .k-cal__mount iframe{background:var(--k-surface)}
+/* the frame now covers the loading sentence: its email link leaves the tab order with it (the kit waits for is-ready) */
+.af-cal.is-live .k-cal__skel{visibility:hidden}
+/* fallback (the widget did not arrive): a 57px strip with the link takes the place of the loading sentence at the
+   top of the card, where the visitor is looking, and the plain frame under it is 57px shorter. The card keeps its
+   height, so nothing on the page moves. */
+.af-cal.is-fallback .k-cal__note{visibility:hidden}
+.af-cal.is-fallback .k-cal__mount{display:flex;flex-direction:column}
+.af-cal.is-fallback .k-cal__mount iframe{flex:1 0 auto;min-height:calc(var(--k-cal-h) - 57px)}
+.af-open{flex:0 0 auto;border-bottom:1px solid var(--k-line);text-align:center;font-size:16px;line-height:24px;animation:af-in 200ms var(--k-ease) both}
+.af-open a{display:inline-block;padding:16px 8px;color:var(--k-ink-2);text-underline-offset:3px} /* a 56px tap area */
+.af-open a:focus-visible{outline-offset:-6px}
+@keyframes af-in{from{opacity:0}to{opacity:1}}
+
+/* 5. /not-a-fit: the same frame as /qualified. A not-qualified lead may still book: an honest line about fit, the
+      calendar, then the Playbook they get either way and a way back to the questions. */
+.af-sub--long{max-width:46ch}
+.af-pb__p{margin-top:12px;font-size:16px;line-height:26px;color:var(--k-ink-2);text-wrap:pretty}
+.af-ticks{margin-top:16px}
+.af-ticks > li{position:relative;padding:12px 0 12px 32px;border-top:1px solid var(--k-line);font-size:16px;line-height:24px;color:var(--k-ink-2);text-wrap:balance}
+.af-ticks > li:last-child{border-bottom:1px solid var(--k-line)}
+.af-ticks > li::before{content:"";position:absolute;left:0;top:14px;width:20px;height:20px;border-radius:50%;background:var(--k-mark-bg) var(--k-check-img) center/12px no-repeat}
+.af-back{margin-top:20px;font-size:16px;line-height:26px;text-wrap:balance}
+.af-back a{color:var(--k-ink);text-underline-offset:3px}
+
+/* both pages: the Playbook's name is never split across two lines */
+.af-nb{white-space:nowrap}
+
+/* 6. FOOTER: the landing page's closing band (the home page's night footer, 16px links with 52px tap areas, a 14px disclaimer) */
+.af-foot{padding-top:8px}
+.af-foot .k-legal__links{gap:0 8px;margin-bottom:0}
+.af-foot .k-legal__links a{padding:14px 12px;font-size:16px;line-height:24px}
+.af-foot .k-legal__links a:focus-visible{outline-offset:-6px} /* the ring stays inside the tap area */
+.af-foot .k-legal__disc{margin-top:4px;font-size:14px}
+/* Same logo edge, column and headline size as the landing page at every width. */
+.af-h{font-size:clamp(30px,5.2vw,44px)}
+@media (min-width:960px){.af-h{font-size:clamp(44px,3.8vw,52px)}}
+@media (max-width:959px){.af-col{max-width:calc(640px + 2*var(--gutter))}}
+/* "You told us" over the two answers, one line under them */
+.af-told{text-wrap:balance;margin-top:12px;font-family:var(--f-mono);font-size:12px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--k-muted)}
+.af-told + .af-recap{margin-top:8px}
+
+/* 7. /qualified, rebuilt around the calendar (body.af-book): one centered column. A label, "Book your call.", one line
+      that says what to do, the three steps, then the calendar as wide as iClosed needs for its full layout (1040px) and
+      nearly as tall as the window, ringed in the accent so it is plainly the thing to use. What happens on the call
+      comes after it. */
+.af-book .af-col--wide{max-width:calc(1040px + 2*var(--gutter))}
+.af-book .af-grid{display:block}
+.af-book .af-main{padding-top:20px}
+.af-book .af-head{display:grid;justify-items:center;text-align:center}
+.af-book .af-head .k-eyebrow{font-size:13px}
+.af-book .af-h{margin-top:14px;font-size:clamp(34px,5vw,56px)}
+.af-book .af-sub{max-width:46ch;margin-top:14px;font-size:clamp(17px,1.5vw,19px);line-height:1.55;color:var(--k-ink-2);text-wrap:balance}
+.af-how{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-top:20px;font-size:15.5px;line-height:24px;font-weight:500;color:var(--k-ink)}
+.af-how > li{display:flex;align-items:center;gap:9px}
+.af-how .af-n{flex:none;width:26px;height:26px;margin-top:0;border-radius:8px;background:var(--k-accent);color:#fff}
+/* iClosed's own layout stops at 800px wide: the box is exactly that, so the calendar fills it edge to edge */
+.af-book .af-cal{max-width:800px;margin-inline:auto;margin-top:24px;--k-cal-h:780px;box-shadow:0 0 0 1.5px var(--k-accent),var(--shadow-lift)}
+/* wide enough for iClosed's side-by-side layout (calendar beside the times): it needs less height there */
+@media (min-width:900px){.af-book .af-cal{--k-cal-h:680px}}
+/* the frame fills the box exactly, whatever size the widget's own script gives it */
+.af-book .k-cal__mount .iclosed-widget{height:var(--k-cal-h)}
+.af-book .k-cal__mount iframe{width:100%!important;height:100%!important;min-height:var(--k-cal-h)}
+/* On a desktop iClosed only shows its two-part layout (the form beside the calendar) when its frame is wide, and it
+   then draws that layout about 800px wide in the middle of the frame. So the frame is 1100px wide and the box shows
+   its middle 820px: the full desktop layout, with no empty strips at the sides. */
+@media (min-width:1000px){
+  .af-book .af-cal{max-width:820px}
+  .af-book .k-cal__mount{overflow:hidden}
+  .af-book .k-cal__mount .iclosed-widget{width:1100px!important;margin-left:calc((100% - 1100px)/2)}
+  .af-book .k-cal__mount > iframe{width:1100px!important;max-width:none;margin-left:calc((100% - 1100px)/2)}
+}
+.af-book .af-sell{max-width:760px;margin:56px auto 0}
+@media (min-width:960px){.af-book .af-main{padding-top:28px}}
+
