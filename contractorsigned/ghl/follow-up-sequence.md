@@ -1,7 +1,7 @@
 # ContractorSigned follow-up messages
 
 These are saved in GoHighLevel as draft email templates in the folder "ContractorSigned". Nothing sends until a workflow is built and turned on.
-Texts are not saved in GoHighLevel. Paste them into the SMS step of each workflow.
+Texts are built inside the CS workflows in GoHighLevel. They do not end with an opt-out line, because the account adds that on its own.
 
 GoHighLevel objects: pipeline "ContractorSigned - Vendor" (id XwHoHmqDPw98ewRCrBMm). Contact fields: contact.cs_sells_to_contractors, contact.cs_arr, contact.cs_main_trade, contact.cs_extra_demos_per_week, contact.cs_role. Tags: cs-lead, cs-qualified, cs-not-qualified, cs-booked, cs-no-show, cs-later, cs-customer.
 
@@ -33,7 +33,7 @@ Nick
 
 **Text**
 
-ContractorSigned: Hi {{default contact.first_name "there"}}, you're booked for your 20-minute call. The invite is in your email, with 3 numbers to bring. Reply STOP to opt out.
+ContractorSigned: Hi {{default contact.first_name "there"}}, you're booked for your 20-minute call. The invite is in your email, with 3 numbers to bring.
 
 ## CS LEAD-2 | Answers in, pick a time
 
@@ -55,7 +55,7 @@ Nick
 
 **Text**
 
-ContractorSigned: Hi {{default contact.first_name "there"}}, this is Nick. We got your answers. Last step is to pick a time for your 20-minute call: https://contractorsigned.com/book.html Reply STOP to opt out.
+ContractorSigned: Hi {{default contact.first_name "there"}}, this is Nick. We got your answers. Last step is to pick a time for your 20-minute call: https://contractorsigned.com/book.html
 
 ## CS LEAD-3 | Email only, short version
 
@@ -103,7 +103,7 @@ Nick
 
 **Text**
 
-ContractorSigned: Hi {{default contact.first_name "there"}}, were you just looking, or does your sales team have room for more contractor demos? Reply LOOKING or ROOM. Reply STOP to opt out.
+ContractorSigned: Hi {{default contact.first_name "there"}}, were you just looking, or does your sales team have room for more contractor demos? Reply LOOKING or ROOM.
 
 ## CS NB-2 | How we get paid
 
@@ -127,7 +127,7 @@ Nick
 
 **Text**
 
-ContractorSigned: No setup fee and no retainer. We earn 20% only on new contractor customers we bring you. See how it works: https://contractorsigned.com/book.html Reply STOP to opt out.
+ContractorSigned: No setup fee and no retainer. We earn 20% only on new contractor customers we bring you. See how it works: https://contractorsigned.com/book.html
 
 ## CS NB-3 | What counts as our customer
 
@@ -155,7 +155,7 @@ Nick
 
 **Text**
 
-ContractorSigned: Every demo we book is tagged in your CRM, so both sides see which customers came from us. It is all in writing before we start. Pick a time: https://contractorsigned.com/book.html Reply STOP to opt out.
+ContractorSigned: Every demo we book is tagged in your CRM, so both sides see which customers came from us. It is all in writing before we start. Pick a time: https://contractorsigned.com/book.html
 
 ## CS NB-4 | What a customer is worth
 
@@ -181,7 +181,7 @@ Nick
 
 **Text**
 
-ContractorSigned: You keep 80% of every new customer we bring, and 100% of the ones you already have. Bring your numbers and we will run the math: https://contractorsigned.com/book.html Reply STOP to opt out.
+ContractorSigned: You keep 80% of every new customer we bring, and 100% of the ones you already have. Bring your numbers and we will run the math: https://contractorsigned.com/book.html
 
 ## CS NB-5 | Close your file
 
@@ -207,7 +207,7 @@ Nick
 
 **Text**
 
-ContractorSigned: Last note from Nick, {{default contact.first_name "there"}}. Reply BOOK and we will send two times this week. Reply LATER and we will check back in 90 days. Reply STOP to opt out.
+ContractorSigned: Last note from Nick, {{default contact.first_name "there"}}. Reply BOOK and we will send two times this week. Reply LATER and we will check back in 90 days.
 
 ## CS NS-1 | Missed you
 
@@ -227,7 +227,7 @@ Nick
 
 **Text**
 
-ContractorSigned: Hi {{default contact.first_name "there"}}, we missed you on our call. No problem. Grab a new time here: https://contractorsigned.com/book.html Reply STOP to opt out.
+ContractorSigned: Hi {{default contact.first_name "there"}}, we missed you on our call. No problem. Grab a new time here: https://contractorsigned.com/book.html
 
 ## CS NS-2 | Still want to talk
 
@@ -249,7 +249,7 @@ Nick
 
 **Text**
 
-ContractorSigned: Hi {{default contact.first_name "there"}}, do you still want to talk about more contractor demos? Reply YES and we will send two times. Reply STOP to opt out.
+ContractorSigned: Hi {{default contact.first_name "there"}}, do you still want to talk about more contractor demos? Reply YES and we will send two times.
 
 ## CS CX-1 | Call cancelled, rebook
 
@@ -269,7 +269,7 @@ Nick
 
 **Text**
 
-ContractorSigned: Hi {{default contact.first_name "there"}}, your call with us was cancelled. If you still want to talk, pick a new time: https://contractorsigned.com/book.html Reply STOP to opt out.
+ContractorSigned: Hi {{default contact.first_name "there"}}, your call with us was cancelled. If you still want to talk, pick a new time: https://contractorsigned.com/book.html
 
 ## CS PRE-1 | How we get paid
 
