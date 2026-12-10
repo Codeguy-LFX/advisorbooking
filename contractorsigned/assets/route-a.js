@@ -1,4 +1,4 @@
-/* Advisor Booking preview, route A (route-a.js). Optional: the page works the same without it.
+/* Route A (route-a.js). Optional: the page works the same without it.
    The quiz engine moves the progress bar by setting a width, which jumps. This mirrors that width onto a
    copy of the fill as a transform, so the bar glides (260ms) and only a transform ever animates. */
 (function () {

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You are booked | ContractorSigned</title>
+<meta name="claude:search" content="Preview of the ContractorSigned website: a home page, a short qualifying quiz, a call booking page, and privacy and terms pages for a company that books demos with home-service contractors for field service software companies. White page with green accents.">
+<meta name="description" content="Your call with ContractorSigned is booked.">
+<link rel="canonical" href="https://contractorsigned.com/booked">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ContractorSigned">
+<meta property="og:title" content="You are booked | ContractorSigned">
+<meta property="og:description" content="Your call with ContractorSigned is booked.">
+<meta property="og:url" content="https://contractorsigned.com/booked">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="header">
+  <nav class="nav container" aria-label="Primary">
+    <div class="nav__inner">
+      <a class="nav__brand" href="./"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="4.5" width="24" height="25.5" rx="6" fill="#0d0f0e"/><rect x="11" y="1.5" width="10" height="6.5" rx="2.6" fill="#0d0f0e"/><rect x="7" y="10" width="18" height="17" rx="3" fill="#fff"/><rect x="10" y="13" width="12" height="1.8" rx=".9" fill="#b9c1bd"/><rect x="10" y="17.2" width="3.4" height="1.8" rx=".9" fill="#b9c1bd"/><rect x="15" y="16.5" width="8" height="8" rx="2" fill="#0F7A62"/><path d="M16.9 20.6l1.5 1.5 2.8-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ContractorSigned</span></a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="container legal">
+    <h1>You are booked.</h1>
+    <p class="fine mt-16">Your call is on the calendar. The invite is in your email.</p>
+    <p>Bring 3 numbers if you have them: what one contractor customer pays you in a year, how many demos it takes to sign one, and how many more demos a week your sales team can take. Rough numbers are fine.</p>
+  </div>
+</main>
+
+<div class="legal-line"><a href="./">Home</a><span aria-hidden="true">&middot;</span><a href="qualify.html">Book a call</a><span aria-hidden="true">&middot;</span><a href="privacy.html">Privacy Policy</a><span aria-hidden="true">&middot;</span><a href="terms.html">Terms of Service</a><span aria-hidden="true">&middot;</span><a href="services-agreement.html">Agreement</a></div>
+<script>
+/* The calendar sends people here after they book. If this page is showing inside the booking page's frame,
+   it tells that page a call was booked, with the name and email the calendar passed along. Nothing else is sent anywhere. */
+(function () {
+  'use strict';
+  var q = {}; try { new URLSearchParams(location.search).forEach(function (v, k) { q[k.toLowerCase()] = v; }); } catch (e) {}
+  function pick() { for (var i = 0; i < arguments.length; i++) if (q[arguments[i]]) return q[arguments[i]]; return ''; }
+  var st = null; try { st = JSON.parse(localStorage.getItem('cs_apply_v1') || 'null'); } catch (e) {}
+  var a = (st && st.answers) || {};
+  var payload = {
+    stage: 'booked', provider: 'iclosed', source: 'contractorsigned-book',
+    first_name: pick('inviteefirstname', 'firstname') || a.first || '',
+    last_name: pick('inviteelastname', 'lastname') || a.last || '',
+    email: pick('inviteeemail', 'email', 'iclosedemail') || a.email || '',
+    phone: a.phone || '',
+    submission_id: (st && st.sid) || ''
+  };
+  try { if (st && !st.booked) { st.booked = true; localStorage.setItem('cs_apply_v1', JSON.stringify(st)); } } catch (e) {}
+  if (window.parent && window.parent !== window) {
+    try { window.parent.postMessage({ event: 'iclosed.booked', payload: payload }, location.origin); } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>

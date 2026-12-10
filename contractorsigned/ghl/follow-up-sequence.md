@@ -1,6 +1,7 @@
 # ContractorSigned follow-up messages
 
 These are saved in GoHighLevel as draft email templates in the folder "ContractorSigned". Nothing sends until a workflow is built and turned on.
+Seven emails have a v2 template with newer wording. The workflows still point at the first versions until someone switches them. Some subjects are set inside the workflow steps and can differ from the ones here.
 Texts are built inside the CS workflows in GoHighLevel. They do not end with an opt-out line, because the account adds that on its own.
 
 GoHighLevel objects: pipeline "ContractorSigned - Vendor" (id XwHoHmqDPw98ewRCrBMm). Contact fields: contact.cs_sells_to_contractors, contact.cs_arr, contact.cs_main_trade, contact.cs_extra_demos_per_week, contact.cs_role. Tags: cs-lead, cs-qualified, cs-not-qualified, cs-booked, cs-no-show, cs-later, cs-customer.
@@ -60,22 +61,22 @@ ContractorSigned: Hi {{default contact.first_name "there"}}, this is Nick. We go
 ## CS LEAD-3 | Email only, short version
 
 - When: Left an email only, never finished the quiz, 1 hour later
-- Template: `CS LEAD-3 | Email only, short version | EM` (id 6b1a0c2416b9d0f5c071b473)
+- Template: `CS LEAD-3 v2 | Email only, short version | EM` (id 6b1ab85f6526c886537732ff). The first version is kept as `CS LEAD-3 | Email only, short version | EM`.
 - Subject: The short version
 
 **Email**
 
 Hi,
 
-You left your email at contractorsigned.com but did not pick a call time. Here is the short version.
+You left your email at contractorsigned.com but did not finish the questions. Here is the short version.
 
 What we do. We reach out to home-service contractors about your software. We qualify the ones who respond and book demos on your sales team's calendar.
 
 What it costs. No setup fee and no retainer. We earn 20% only on new contractor customers we bring you.
 
-The next step. A 20-minute call. We show you how it works and whether this is the right solution for your company.
+The next step. A few quick questions, then you pick a time for a 20-minute call.
 
-Book your call here
+Answer the questions here
 
 Nick
 
@@ -132,7 +133,7 @@ ContractorSigned: No setup fee and no retainer. We earn 20% only on new contract
 ## CS NB-3 | What counts as our customer
 
 - When: Not booked, day 4
-- Template: `CS NB-3 | What counts as our customer | EM` (id 6b1a0c279d4663a87562dc04)
+- Template: `CS NB-3 v2 | What counts as our customer | EM` (id 6b1ab861d6fab4ffc0ebb329). The first version is kept as `CS NB-3 | What counts as our customer | EM`.
 - Subject: How we know which customers came from us
 
 **Email**
@@ -144,10 +145,12 @@ A fair question: how do both sides know which customers we brought?
 A customer counts as ours when all three are true:
 
 1. They took a demo we booked.
-2. They were not already a customer or an open deal in your CRM.
-3. They sign and pay you within 180 days of that demo.
+2. They were not already a customer, or an open deal your team worked in the last 90 days.
+3. They sign up with you within 180 days of that demo.
 
-Every demo we book is tagged in your CRM. You share a revenue report each month. All of this is in the services agreement, in writing, before we start.
+If they miss the demo but take a later one or sign up with you within 180 days, they still count.
+
+Every demo we book is tagged in your CRM. You have 5 business days after we book one to tell us that contractor was already yours. You share a revenue report each month. All of this is in the services agreement, in writing, before we start.
 
 If that works for you, pick a time here.
 
@@ -181,7 +184,7 @@ Nick
 
 **Text**
 
-ContractorSigned: You keep 80% of every new customer we bring, and 100% of the ones you already have. Bring your numbers and we will run the math: https://contractorsigned.com/book.html
+ContractorSigned: You keep 80% of what each new customer we bring pays you for 24 months, then all of it. Run the math with us: https://contractorsigned.com/book.html
 
 ## CS NB-5 | Close your file
 
@@ -274,7 +277,7 @@ ContractorSigned: Hi {{default contact.first_name "there"}}, your call with us w
 ## CS PRE-1 | How we get paid
 
 - When: Booked, 1st email before the call
-- Template: `CS PRE-1 | How we get paid | EM` (id 6b1a0c2ef5e67ac0df5d8e92)
+- Template: `CS PRE-1 v2 | How we get paid | EM` (id 6b1ab8626526c88653773367). The first version is kept as `CS PRE-1 | How we get paid | EM`.
 - Subject: Before our call: how we get paid
 
 **Email**
@@ -288,8 +291,8 @@ No setup fee and no retainer. We earn 20% of the subscription and onboarding rev
 It comes with three conditions:
 
 1. You define your ideal customer. You write down which contractors count: trade, size, state, and who the buyer is. We agree to it in writing.
-2. Every demo we book gets tagged in your CRM. That is how both sides see which customers came from us.
-3. You share a revenue report each month. We bill our 20% from that report.
+2. One owner or sales lead joins the weekly check-in. It is short. We go over the week's demos and what to change.
+3. Every demo we book is tagged in your CRM, and you share a revenue report each month. That is how both sides see which customers came from us. We bill our 20% from that report.
 
 Why no retainer? A retainer pays a vendor for effort. This way we only get paid when you do.
 
@@ -302,7 +305,7 @@ Nick
 ## CS PRE-2 | What counts as our customer
 
 - When: Booked, 2nd email before the call
-- Template: `CS PRE-2 | What counts as our customer | EM` (id 6b1a0c2ffa0f066bf94784f6)
+- Template: `CS PRE-2 v2 | What counts as our customer | EM` (id 6b1ab864c0971667884c26ef). The first version is kept as `CS PRE-2 | What counts as our customer | EM`.
 - Subject: Before our call: which customers count
 
 **Email**
@@ -314,15 +317,17 @@ Before our call, here is how we decide which customers came from us.
 A customer counts as ours when all three are true:
 
 1. They took a demo we booked.
-2. They were not already a customer or an open deal in your CRM.
-3. They sign and pay you within 180 days of that demo.
+2. They were not already a customer, or an open deal your team worked in the last 90 days.
+3. They sign up with you within 180 days of that demo.
+
+If they miss the demo but take a later one or sign up with you within 180 days, they still count.
 
 What we share in:
 
-- Their subscription fees for the first 24 months.
-- Their onboarding fee.
+- Their subscription fees for the first 24 months, including added users and upgrades.
+- Their onboarding or setup fee.
 
-What we do not share in: customers you already have, their renewals and upgrades, and customers your team finds without us.
+What we do not share in: customers you already have and anything they pay you, customers your team finds without us, and payment processing, financing and hardware.
 
 When we book a demo, you have 5 business days to tell us that contractor was already in your CRM. If they were, they do not count.
 
@@ -335,20 +340,21 @@ Nick
 ## CS PRE-3 | Questions your finance lead will ask
 
 - When: Booked, 3rd email before the call
-- Template: `CS PRE-3 | Questions your finance lead will ask | EM` (id 6b1a0c302233bcef43b08b94)
-- Subject: Five questions your finance lead will ask
+- Template: `CS PRE-3 v2 | Questions your finance lead will ask | EM` (id 6b1ab865cc54397a590f0e51). The first version is kept as `CS PRE-3 | Questions your finance lead will ask | EM`.
+- Subject: Six questions your finance lead will ask
 
 **Email**
 
 Hi {{default contact.first_name "there"}},
 
-Someone on your team will have questions before you share revenue with anyone. Here are five to expect, with short answers.
+Someone on your team will have questions before you share revenue with anyone. Here are six to expect, with short answers.
 
 1. Do you take a cut of our current revenue? No. Our 20% is only on new contractor customers we bring and you sign.
 2. What revenue counts? The subscription and onboarding fees you collect from those customers, for the first 24 months of each account. Refunds and sales tax are taken out.
 3. How is it tracked? Every demo we book is tagged in your CRM. You send a revenue report each month and we invoice from it.
 4. What do we pay if you bring no customers? Nothing. There is no setup fee and no retainer.
 5. Who owns the list and the data? Your CRM, your customers and the details of every demo we book are yours. Our prospect data, templates and infrastructure stay ours.
+6. Can we cancel? Yes. It is month to month with 30 days' notice. Our share on customers we already brought runs for its 24 months.
 
 Forward this email to your team before we talk. If they have other questions, send them to us and we'll answer them on our call.
 
@@ -359,7 +365,7 @@ Nick
 ## CS OFFER-1 | Terms and how to start
 
 - When: After the call, when you move the deal to "Rev-share terms sent"
-- Template: `CS OFFER-1 | Terms and how to start | EM` (id 6b1a0c31fa0f066bf9478513)
+- Template: `CS OFFER-1 v2 | Terms and how to start | EM` (id 6b1ab867d6fab4ffc0ebb3cc). The first version is kept as `CS OFFER-1 | Terms and how to start | EM`.
 - Subject: What you get, what it costs, how to start
 
 **Email**
@@ -383,9 +389,9 @@ Here is what you get, what it costs, and how to start.
 
 **How to start**
 
-Read the services agreement. It says all of this in writing.
+Read the services agreement. It puts the price and the rules in writing.
 
-Then reply "I agree" to this email, or ask us for a copy to sign. After that, we book your kickoff call. Our target is to launch within 30 days of your kickoff call.
+Then tell us you are ready. We will send you a copy to sign, with your details filled in. After that, we book your kickoff call. Our target is to launch within 30 days of your kickoff call.
 
 Nick
 
@@ -394,7 +400,7 @@ Nick
 ## CS ONB-1 | Welcome and kickoff
 
 - When: Agreement signed (Closed - Won)
-- Template: `CS ONB-1 | Welcome and kickoff | EM` (id 6b1a0c32f5e67ac0df5d8f0b)
+- Template: `CS ONB-1 v2 | Welcome and kickoff | EM` (id 6b1ab869e17529b6c1ba5575). The first version is kept as `CS ONB-1 | Welcome and kickoff | EM`.
 - Subject: Welcome to ContractorSigned
 
 **Email**
@@ -403,7 +409,7 @@ Hi {{default contact.first_name "there"}},
 
 Welcome to ContractorSigned. Glad to have you on board.
 
-If you have not done it already, book your kickoff call. It takes 90 minutes.
+We will email you times for your kickoff call. It takes 90 minutes.
 
 **What we cover on the kickoff call**
 

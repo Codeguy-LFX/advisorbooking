@@ -1,4 +1,4 @@
-/* Advisor Booking: the two pages after the quiz, /qualified and /not-a-fit (rm-after.css)
+/* the two pages after the quiz, /qualified and /not-a-fit (rm-after.css)
    Layout only. Every colour, radius, shadow and easing comes from kit.css, which takes them from the home page.
    Spacing sits on a 4px grid. One thing moves: the fallback link fades in (opacity, 200ms), and kit.css switches
    that off under prefers-reduced-motion. */

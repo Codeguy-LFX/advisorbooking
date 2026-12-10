@@ -1,4 +1,4 @@
-/* Advisor Booking preview, route A "Continuation" (route-a.css)
+/* Route A "Continuation" (route-a.css)
    Layout only. Every colour, radius, shadow, type size and easing comes from kit.css, which takes them from
    the home page. Loaded by /preview/a/ (the quiz) and /preview/a/book/ (the booking page).
    Spacing sits on a 4px grid. Nothing here animates except one transform (the progress fill). */

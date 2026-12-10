@@ -70,6 +70,8 @@
   'use strict';
   var CFG = window.AB_CONFIG || {}, LABEL = 'q';
   var st = null; try { st = JSON.parse(localStorage.getItem('cs_apply_v1') || 'null'); } catch (e) {}
+  /* A visitor the quiz turned away goes back to the quiz. A visitor with no saved quiz (an email link) stays here. */
+  if (st && st.route === 'dq') { location.replace('qualify.html'); return; }
   var a = (st && st.answers) || {};
   var utm = {}; try { utm = JSON.parse(sessionStorage.getItem('ab_utm') || '{}') || {}; } catch (e) {}
   var base = String(CFG.iclosedUrl || '').trim(), url = '';

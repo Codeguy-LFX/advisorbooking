@@ -1,4 +1,4 @@
-/* Advisor Booking landers (/v2/): the email-first CTA, the rotating hero word, the blog topic filter, and campaign
+/* Landers: the email-first CTA, the rotating hero word, the blog topic filter, and campaign
    tag capture. No dependencies; pilot.js handles the nav, smooth scrolling, reveals and the FAQ.
 
    Email-first CTA ("Ready to talk?"): the visitor gives a work email, then the button takes them to the

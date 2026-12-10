@@ -1,4 +1,4 @@
-/* Advisor Booking form engine: one question per screen, every answer saved as it is given, then routed.
+/* Form engine: one question per screen, every answer saved as it is given, then routed.
    Used by /L1/ (the one live funnel). The page defines window.AB_APPLY before this script: its questions, routing
    rules and destinations.
 
@@ -574,7 +574,7 @@
     track('complete', { route: r.route, route_reason: r.reason });
     track('route_' + r.route.replace(/[^a-z0-9]+/gi, '_'), { route: r.route });
     var dest = F.ROUTES[r.route];
-    if (dest && typeof dest === 'object' && dest.inline) { showInline(dest.inline); return; }
+    if (dest && typeof dest === 'object' && dest.inline) { showInline(dest.inline, r.qid); return; }
     S.done = true; save();
     if (bar) bar.style.width = '100%';
     if (F.QUALIFIED_FLAG) { try { if (S.tier === 'qualified' && !botFlag()) sessionStorage.setItem(F.QUALIFIED_FLAG, '1'); else sessionStorage.removeItem(F.QUALIFIED_FLAG); } catch (e) {} }
@@ -600,7 +600,7 @@
     } catch (e) { return dest; }
   }
 
-  function showInline(x) {
+  function showInline(x, qid) {
     if (meta) meta.hidden = true;
     var box = el('div', { class: 'ap-screen ap-inline' }, [el('h2', { class: 'ap-q', id: 'apQ', tabindex: '-1', html: x.title })]);
     if (x.body) box.appendChild(el('div', { class: 'ap-sub', html: x.body }));
@@ -608,7 +608,12 @@
     if (x.cta) box.appendChild(el('a', { class: 'btn btn--accent lp-btn-block', href: x.cta.href, html: '<span>' + x.cta.label + '</span><span class="btn__chip">' + ARROW + '</span>' }));
     var links = el('div', { class: 'lp-exit__links' });
     var ch = el('button', { type: 'button', class: 'lp-linkbtn', html: '&larr; Change my answer' });
-    ch.addEventListener('click', function () { render(S.step); });
+    ch.addEventListener('click', function () {
+      /* Go back to the question whose answer caused this screen, not the last step. */
+      var at = -1; for (var n = 0; n < Q.length; n++) if (Q[n] && Q[n].id === qid) { at = n; break; }
+      if (meta) meta.hidden = false;
+      render(at > -1 ? at : S.step);
+    });
     links.appendChild(ch);
     box.appendChild(links);
     body.innerHTML = ''; body.appendChild(box);

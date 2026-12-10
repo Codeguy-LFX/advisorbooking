@@ -1,4 +1,4 @@
-/* Advisor Booking: the animated product card (see pd.css).
+/* the animated product card (see pd.css).
    The motion itself is CSS. This script only decides which scene is on and whether its timeline runs:
    it plays while the card is on screen and the page is in front, holds where it stands otherwise, and moves
    on when the bar of the current step has filled. Pausing rests the scene complete. With reduced motion nothing plays:

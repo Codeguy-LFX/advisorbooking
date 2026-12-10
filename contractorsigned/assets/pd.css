@@ -1,4 +1,4 @@
-/* Advisor Booking: the animated product card (pd). One example prospect, from the CRM to a booked meeting, in four scenes.
+/* the animated product card (pd). One example prospect, from the CRM to a booked meeting, in four scenes.
    The box has a fixed height at every width, so the page never moves. The resting state of every scene is its last
    frame: without JavaScript the first scene shows complete, and with reduced motion the last one does.
    Motion is CSS animation only (opacity and transform), started and paused by classes that pd.js sets:
