@@ -7,12 +7,12 @@
 <title>ContractorSigned | We book contractor demos for field service software companies</title>
 <meta name="claude:search" content="Preview of the ContractorSigned website: a home page, a short qualifying quiz and a call booking page for a company that books demos with home-service contractors for field service software companies. White page with green accents.">
 <meta name="robots" content="noindex">
-<meta name="description" content="For field service software companies with $2M to $30M ARR. We reach out to home-service contractors about your software from our own assets. We qualify the ones who respond and put serious sales conversations on your calendar. You pay only when they become paying customers.">
+<meta name="description" content="For field service software companies with $2M to $30M ARR. We reach out to home-service contractors about your software from our own assets. We qualify the ones who respond and put serious sales conversations on your calendar. You pay us only for new contractors we bring who become paying customers. Your current revenue stays 100% yours.">
 <link rel="canonical" href="https://contractorsigned.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ContractorSigned">
 <meta property="og:title" content="ContractorSigned | We book contractor demos for field service software companies">
-<meta property="og:description" content="For field service software companies with $2M to $30M ARR. We reach out to home-service contractors about your software from our own assets. We qualify the ones who respond and put serious sales conversations on your calendar. You pay only when they become paying customers.">
+<meta property="og:description" content="For field service software companies with $2M to $30M ARR. We reach out to home-service contractors about your software from our own assets. We qualify the ones who respond and put serious sales conversations on your calendar. You pay us only for new contractors we bring who become paying customers. Your current revenue stays 100% yours.">
 <meta property="og:url" content="https://contractorsigned.com/">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
@@ -210,6 +210,9 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 24px)}
 }
 /* On paper or in a saved PDF everything shows: nothing waits for a scroll, and all three steps print at full strength */
 @media print{.js [data-rv].pre{opacity:1;transform:none;transition:none}.js .how.is-live .step{opacity:1;transition:none}}
+.lp-guar.cs-defs{margin-top:16px;grid-template-columns:1fr}
+@media (min-width:860px){.lp-guar.cs-defs{grid-template-columns:1fr 1fr}}
+.cs-defs .lp-plist{margin-bottom:0}
 </style>
 <link rel="stylesheet" href="assets/v3.css">
 <link rel="stylesheet" href="assets/pd.css?v=6">
@@ -288,7 +291,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 24px)}
     <h1 class="v2-h1" id="hero-h">We fill your sales team&rsquo;s calendar with
       <span class="rot" data-words='["plumbing contractors.","electrical contractors.","roofing contractors."]'><span class="rot__w">HVAC contractors.</span></span>
     </h1>
-    <p class="v2-sub">We reach out to home-service contractors about your software from our own assets. We qualify the ones who respond and put serious sales conversations on your calendar. <b>You pay only when they become paying customers.</b></p>
+    <p class="v2-sub">We reach out to home-service contractors about your software from our own assets. We qualify the ones who respond and put serious sales conversations on your calendar. <b>You pay us only for new contractors we bring who become paying customers. Your current revenue stays 100% yours.</b></p>
     <div class="ec-wrap">
         <form class="ec" data-ec="hero" action="qualify.html" method="get" novalidate>
           <label class="sr-only" for="ec-hero">Work email</label>
@@ -397,12 +400,16 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 24px)}
       <h2 class="h2 h2--md" id="guar-h" data-rv>You pay only when a contractor becomes your customer.</h2>
     </div>
     <div class="lp-guar">
-      <div class="lp-guar__quote" data-rv><p>We charge no setup fee and no retainer. We earn 20% of the subscription and onboarding revenue you collect from customers we bring you, for the first 24 months of each account. If we bring you no customers, you pay nothing.</p><footer>Written into your services agreement</footer></div>
+      <div class="lp-guar__quote" data-rv><p>We charge no setup fee and no retainer. We earn 20% of the subscription and onboarding revenue from new contractor accounts we bring and you sign, for the first 24 months of each account. Customers you already have, and customers you find yourself, stay 100% yours. If we bring you no customers, you pay nothing.</p><footer>Written into your services agreement</footer></div>
       <div class="lp-guar__terms" data-rv style="--d:.08s">
         <h3>Conditions, so it stays fair on both sides</h3>
         <ul class="lp-plist"><li><span class="lp-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2L4.6 9 10 3" stroke="#0F7A62" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Agree on your ideal customer in writing at kickoff.</span></li><li><span class="lp-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2L4.6 9 10 3" stroke="#0F7A62" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>One owner or sales lead on the weekly performance check-in.</span></li><li><span class="lp-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2L4.6 9 10 3" stroke="#0F7A62" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Tag every demo we book in your CRM and share a revenue report each month.</span></li></ul>
-        <p class="lp-guar__close">A customer we brought you is a contractor who took a demo we booked and then paid you. We agree on how to track it in writing before we start. When we say &ldquo;demo,&rdquo; we mean a live sales conversation with a contractor who can buy, and our economics are tied to customers signed, not just meetings.</p>
+        <p class="lp-guar__close">We agree on how to track every customer in writing before we start. When we say &ldquo;demo,&rdquo; we mean a live sales conversation with a contractor who can buy, and our economics are tied to customers signed, not just meetings.</p>
       </div>
+    </div>
+    <div class="lp-guar cs-defs">
+      <div class="lp-guar__terms" data-rv><h3>What counts as a customer we brought you</h3><ul class="lp-plist"><li><span class="lp-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2L4.6 9 10 3" stroke="#0F7A62" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>They took a demo we booked.</span></li><li><span class="lp-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2L4.6 9 10 3" stroke="#0F7A62" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>They were not already a customer or an open deal in your CRM.</span></li><li><span class="lp-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2L4.6 9 10 3" stroke="#0F7A62" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>They sign and pay you within 180 days of that demo.</span></li></ul></div>
+      <div class="lp-guar__terms" data-rv style="--d:.08s"><h3>What revenue we share in</h3><ul class="lp-plist"><li><span class="lp-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2L4.6 9 10 3" stroke="#0F7A62" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Their subscription fees for the first 24 months.</span></li><li><span class="lp-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2L4.6 9 10 3" stroke="#0F7A62" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Their first onboarding fee.</span></li><li><span class="lp-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2L4.6 9 10 3" stroke="#0F7A62" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Not included: customers you already have, their renewals and upgrades, and customers your team finds without us.</span></li></ul></div>
     </div>
   </div>
 </section>
@@ -534,7 +541,8 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 24px)}
         <a class="btn btn--light" href="qualify.html" data-src="faq">Get More Signed Contractors<span class="btn__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       </div>
       <div class="qa">
-<details open><summary>What does it cost?<span class="qa__x" aria-hidden="true"></span></summary><div class="qa__a"><div><p>No setup fee and no retainer. We earn 20% of the subscription and onboarding revenue you collect from customers we bring you, for the first 24 months of each account. If we bring you no customers, you pay nothing.</p></div></div></details>
+<details open><summary>What does it cost?<span class="qa__x" aria-hidden="true"></span></summary><div class="qa__a"><div><p>No setup fee and no retainer. We earn 20% of the subscription and onboarding revenue from new contractor accounts we bring and you sign, for the first 24 months of each account. Customers you already have, and customers you find yourself, stay 100% yours. If we bring you no customers, you pay nothing.</p></div></div></details>
+<details><summary>Do you take a cut of my current revenue?<span class="qa__x" aria-hidden="true"></span></summary><div class="qa__a"><div><p>No. Our 20% is only on new contractor customers we bring and you sign. Customers you already have, and customers you find yourself, stay 100% yours.</p></div></div></details>
 <details><summary>How do you know which customers came from you?<span class="qa__x" aria-hidden="true"></span></summary><div class="qa__a"><div><p>Every demo we book is tagged in your CRM with the contractor&rsquo;s name and company. When that contractor pays you, it counts. We agree on the tracking in writing before we start, and you share a revenue report each month.</p></div></div></details>
 <details><summary>How fast do demos start?<span class="qa__x" aria-hidden="true"></span></summary><div class="qa__a"><div><p>We plan to launch within 30 days of kickoff. Demos book as responses come in.</p></div></div></details>
 <details><summary>What counts as a qualified demo?<span class="qa__x" aria-hidden="true"></span></summary><div class="qa__a"><div><p>A contractor who meets your written criteria, for example trade, number of trucks, state, and owner or not, and attends the demo live. You set those rules before we start. Contractors who do not qualify get a polite no.</p></div></div></details>
