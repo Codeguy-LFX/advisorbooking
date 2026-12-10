@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rule of 100 scoreboard | ContractorSigned</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{--ink:#0d0f0e;--text:#2b302e;--mute:#6b7370;--line:#d9dedb;--soft:#f6f8f7;--green:#0F7A62;--red:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--text);background:#fff;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 80px}
+h1{font-size:30px;letter-spacing:-.03em;color:var(--ink);margin:0 0 4px}
+p.sub{margin:0 0 20px;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 20px}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--soft)}
+.card b{display:block;font-size:28px;color:var(--ink);letter-spacing:-.02em}
+.card span{font-size:13px;color:var(--mute)}
+.bar{height:8px;border-radius:99px;background:#e4e9e6;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);width:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+button{font:inherit;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:8px;padding:9px 14px;cursor:pointer}
+button.ghost{background:#fff;color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;font-size:14px;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--soft);color:var(--ink);font-weight:600;position:sticky;top:0}
+tr.today td{background:#eef7f3}
+tr.week td{background:var(--soft);font-weight:600;color:var(--ink)}
+td input{width:76px;font:inherit;text-align:right;border:1px solid var(--line);border-radius:6px;padding:5px 6px;background:#fff}
+.hit{color:var(--green);font-weight:600}.miss{color:var(--red)}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:700px){.cards{grid-template-columns:repeat(2,1fr)}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Rule of 100 scoreboard</h1>
+<p class="sub">100 outreach actions every working day. Type today's numbers. They save on this device as you type.</p>
+
+<div class="cards">
+  <div class="card"><b id="c-today">0</b><span>Outreach today, goal <span id="c-goal">100</span></span><div class="bar"><i id="c-bar"></i></div></div>
+  <div class="card"><b id="c-streak">0</b><span>Working days in a row at goal</span></div>
+  <div class="card"><b id="c-week">0</b><span>Outreach this week</span></div>
+  <div class="card"><b id="c-booked">0</b><span>Calls booked this week</span></div>
+</div>
+
+<div class="row">
+  <label>Daily goal <input id="goal" type="number" min="1" step="1" style="width:80px;font:inherit;padding:6px;border:1px solid var(--line);border-radius:6px"></label>
+  <button class="ghost" id="more">Show 2 more weeks</button>
+  <button class="ghost" id="export">Download as CSV</button>
+</div>
+
+<div class="scroll">
+<table>
+<thead><tr><th>Day</th><th>Outreach sent</th><th>Responses</th><th>Calls booked</th><th>Calls held</th><th>Proposals</th><th>Customers signed</th><th>Goal</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+<p class="note">Outreach sent counts every first touch and follow-up you send: emails, messages and calls. The numbers live only in this browser on this device. Use Download as CSV to keep a copy.</p>
+</div>
+<script>
+(function(){
+  var KEY='cs_rule100_v1', COLS=['sent','resp','booked','held','prop','won'];
+  var st; try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){st={}}
+  st.goal=st.goal||100; st.days=st.days||{}; var weeks=2;
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+  function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  function monday(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());var w=(x.getDay()+6)%7;x.setDate(x.getDate()-w);return x}
+  function val(k,c){return +(st.days[k]&&st.days[k][c])||0}
+  var today=new Date(), tk=iso(today);
+  function render(){
+    var tb=document.getElementById('rows'); tb.innerHTML='';
+    var m0=monday(today);
+    for(var w=0;w<weeks;w++){
+      var m=new Date(m0); m.setDate(m.getDate()-7*w); var tot={};
+      for(var i=0;i<5;i++){
+        var d=new Date(m); d.setDate(d.getDate()+i); var k=iso(d); if(d>today&&k!==tk) continue;
+        var tr=document.createElement('tr'); if(k===tk) tr.className='today';
+        var h='<td>'+d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+'</td>';
+        COLS.forEach(function(c){tot[c]=(tot[c]||0)+val(k,c);
+          h+='<td><input type="number" min="0" step="1" inputmode="numeric" aria-label="'+c+' '+k+'" data-k="'+k+'" data-c="'+c+'" value="'+(st.days[k]&&st.days[k][c]!=null?st.days[k][c]:'')+'"></td>'});
+        h+='<td data-goal="'+k+'"></td>';
+        tr.innerHTML=h; tr.dataset.week=iso(m); tb.appendChild(tr);
+      }
+      var wr=document.createElement('tr'); wr.className='week';
+      var wh='<td>Week of '+m.toLocaleDateString(undefined,{month:'short',day:'numeric'})+'</td>';
+      COLS.forEach(function(c){wh+='<td data-tot="'+c+'"></td>'}); wh+='<td></td>'; wr.innerHTML=wh; wr.dataset.week=iso(m); tb.appendChild(wr);
+    }
+    totals(); cards();
+  }
+  function totals(){
+    document.querySelectorAll('td[data-goal]').forEach(function(td){var k=td.dataset.goal,s=val(k,'sent');
+      var none=!st.days[k]||!Object.keys(st.days[k]).length; td.className=s>=st.goal?'hit':((k===tk||none)?'':'miss'); td.textContent=s>=st.goal?'Hit':(k===tk?(st.goal-s)+' to go':(none?'':'Missed'))});
+    document.querySelectorAll('tr.week').forEach(function(wr){var w=wr.dataset.week;
+      wr.querySelectorAll('td[data-tot]').forEach(function(td){var c=td.dataset.tot,n=0;
+        document.querySelectorAll('tr[data-week="'+w+'"] input[data-c="'+c+'"]').forEach(function(i){n+=val(i.dataset.k,c)}); td.textContent=n})});
+  }
+  function cards(){
+    var s=val(tk,'sent'); document.getElementById('c-today').textContent=s;
+    document.getElementById('c-goal').textContent=st.goal;
+    document.getElementById('c-bar').style.width=Math.min(100,Math.round(s/st.goal*100))+'%';
+    var m=monday(today),wk=0,bk=0;
+    for(var i=0;i<7;i++){var d=new Date(m);d.setDate(d.getDate()+i);wk+=val(iso(d),'sent');bk+=val(iso(d),'booked')}
+    document.getElementById('c-week').textContent=wk; document.getElementById('c-booked').textContent=bk;
+    var streak=0,d2=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+    for(var n=0;n<400;n++){var wd=d2.getDay(); if(wd!==0&&wd!==6){var v=val(iso(d2),'sent'); if(v>=st.goal) streak++; else if(iso(d2)!==tk) break;} d2.setDate(d2.getDate()-1)}
+    document.getElementById('c-streak').textContent=streak;
+  }
+  document.getElementById('rows').addEventListener('input',function(e){
+    var t=e.target; if(!t.dataset.k) return; var k=t.dataset.k;
+    st.days[k]=st.days[k]||{}; if(t.value==='') delete st.days[k][t.dataset.c]; else st.days[k][t.dataset.c]=Math.max(0,Math.floor(+t.value||0));
+    save(); totals(); cards();
+  });
+  var g=document.getElementById('goal'); g.value=st.goal;
+  g.addEventListener('change',function(){st.goal=Math.max(1,Math.floor(+g.value||100)); g.value=st.goal; save(); render()});
+  document.getElementById('more').addEventListener('click',function(){weeks+=2; render()});
+  document.getElementById('export').addEventListener('click',function(){
+    var out=['date,outreach_sent,responses,calls_booked,calls_held,proposals,customers_signed'];
+    Object.keys(st.days).sort().forEach(function(k){out.push([k].concat(COLS.map(function(c){return val(k,c)})).join(','))});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([out.join('\n')],{type:'text/csv'})); a.download='rule-of-100.csv'; a.click();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
