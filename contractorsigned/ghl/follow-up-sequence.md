@@ -1,7 +1,7 @@
 # ContractorSigned follow-up messages
 
 These are saved in GoHighLevel as draft email templates in the folder "ContractorSigned". Nothing sends until a workflow is built and turned on.
-Every email here is saved as a v3 draft template (new offer: all vendor types, sales calls, 20% for as long as the customer stays). Older versions are kept. The workflows still point at the older versions until someone switches them. Some subjects are set inside the workflow steps and can differ from the ones here.
+Every email here is saved as a v3 draft template (new offer: all vendor types, sales calls, 20% for as long as the customer stays). Older versions are kept. The 14 CS workflows were switched to these v3 templates and the new texts on 2026-12-25. They are still drafts. Some subjects are set inside the workflow steps and can differ from the ones here.
 Texts are built inside the CS workflows in GoHighLevel. They do not end with an opt-out line, because the account adds that on its own.
 
 GoHighLevel objects: pipeline "ContractorSigned - Vendor" (id XwHoHmqDPw98ewRCrBMm). Contact fields: contact.cs_sells_to_contractors, contact.cs_arr, contact.cs_main_trade, contact.cs_extra_demos_per_week, contact.cs_role. Tags: cs-lead, cs-qualified, cs-not-qualified, cs-booked, cs-no-show, cs-later, cs-customer.
