@@ -1,6 +1,7 @@
 # ContractorSigned cold email sequence
 
-Brand key: `cs`. Who it goes to: founders and sales leaders at field service software companies.
+Brand key: `cs`. Who it goes to: founders and sales leaders at software, payments and lead companies that sell to home-service contractors, doing 3 to 30 million a year.
+For a list of companies that sell to MSPs, use the swap table at the bottom.
 Sending tool format: Instantly (`{{firstName}}` and `{{RANDOM | a | b | c}}`).
 Four emails. Nine versions in all: 3 for email 1, then 2 each.
 
@@ -21,16 +22,16 @@ If you would rather not hear from me, reply "no thanks" and I will take you off 
 ## Email 1. Day 0. The pitch
 
 ### E1-A (control)
-Subject: contractor demos
+Subject: more contractor customers
 
 ```
 Hi {{firstName}},
 
-{{RANDOM | Do your reps have room for more contractor demos right now? | Does your sales team have room for more contractor demos? | Could your reps take more contractor demos this quarter?}}
+{{RANDOM | Do your reps have room for more sales calls with contractors right now? | Does your sales team have room for more sales calls with contractors? | Could your reps take more sales calls with contractors this quarter?}}
 
-We reach out to HVAC, plumbing, electrical and roofing contractors about your software. We qualify the ones who respond and book them onto your sales team's calendar.
+We find HVAC, plumbing, electrical and roofing contractors who match your best customers. We book them on calls with your sales team and help you close them.
 
-There is no setup fee and no retainer. You pay us only when a contractor we brought becomes a paying customer.
+There is no setup fee and no retainer. You pay us only when a contractor we brought pays you.
 
 Want me to send the one page on how it works?
 
@@ -43,9 +44,9 @@ Subject: paid only on signed customers
 ```
 Hi {{firstName}},
 
-{{RANDOM | Most outbound vendors charge a retainer whether demos turn into customers or not. | Most outbound vendors get paid before you sign a single customer. | A retainer pays a vendor for effort, not for customers.}}
+{{RANDOM | Most outbound vendors charge a retainer whether calls turn into customers or not. | Most outbound vendors get paid before you sign a single customer. | A retainer pays a vendor for effort, not for customers.}}
 
-We work the other way. We book demos with home-service contractors for your sales team, and you pay us only when one of them becomes a paying customer.
+We work the other way. We book sales calls with home-service contractors for your team and help you close them. You pay us only when one of them pays you.
 
 Customers you already have stay 100% yours.
 
@@ -62,9 +63,9 @@ Hi {{firstName}},
 
 {{RANDOM | A question about your sales team's calendar. | One question about your reps' week. | A short question about your reps' calendars.}}
 
-If we put more qualified contractor owners on it, could your reps take the demos?
+If we put more qualified contractor owners on it, could your reps take the calls?
 
-That is all we do. We find HVAC, plumbing, electrical and roofing contractors, reach out about your software, and book the ones who qualify. You pay only when one signs.
+That is what we do. We find HVAC, plumbing, electrical and roofing contractors, reach out about what you sell, and book the ones who qualify. You pay only when one becomes a paying customer.
 
 Want the one page on how it works?
 
@@ -81,7 +82,7 @@ Hi {{firstName}},
 
 {{RANDOM | Adding one thing to my last note. | One more detail on my last note. | A short follow-up on my last note.}}
 
-Every demo we book gets tagged in your CRM. So both sides can see which customers came from us, and which did not.
+Every sales call we book gets tagged in your CRM. So both sides can see which customers came from us, and which did not.
 
 Our share is 20% of what those new customers pay you. Nothing on anyone else.
 
@@ -94,9 +95,9 @@ Nick
 ```
 Hi {{firstName}},
 
-{{RANDOM | Following up on my note about contractor demos. | Circling back on contractor demos. | Coming back to my note on contractor demos.}}
+{{RANDOM | Following up on my note about contractor customers. | Circling back on contractor customers. | Coming back to my note on contractor customers.}}
 
-The short version: we do the outreach, we qualify the contractor, and your rep runs the demo. You set who counts as a good customer, in writing, before we start.
+The short version: we do the outreach, we qualify the contractor, and your rep runs the call. We listen to those calls and help you close more of them. You set who counts as a good customer, in writing, before we start.
 
 Is this worth a look, or is the timing wrong?
 
@@ -117,7 +118,7 @@ Hi {{firstName}},
 
 With us, you pay nothing. No setup fee and no retainer. We earn only on new contractor customers we bring and you sign.
 
-So the cost of trying is your reps' time on the demos.
+So the cost of trying is your reps' time on the calls.
 
 Want the one page that spells it out?
 
@@ -155,7 +156,7 @@ Hi {{firstName}},
 
 Should I close your file?
 
-If more contractor demos would help your reps later this year, reply "later" and I will check back then. If it would help now, reply "now" and I will send how it works.
+If more contractor customers would help later this year, reply "later" and I will check back then. If it would help now, reply "now" and I will send how it works.
 
 Nick
 ```
@@ -186,13 +187,13 @@ Hi {{firstName}},
 
 Here it is.
 
-What we do: we reach out to home-service contractors about your software. We qualify the ones who respond and book demos on your sales team's calendar.
+What we do: we find home-service contractors who match your best customers. We book them on calls with your sales team and help you close them.
 
-What it costs: no setup fee and no retainer. We earn 20% of what new customers we bring pay you, for the first 24 months of each one.
+What it costs: no setup fee and no retainer. We keep 20% of what new customers we bring pay you, for as long as they stay your customer.
 
 What stays yours: customers you already have, deals already open in your CRM, and customers your team finds without us.
 
-How it is tracked: every demo we book is tagged in your CRM. You send a revenue report each month and we invoice from it.
+How it is tracked: every sales call we book is tagged in your CRM. You send a revenue report each month and we invoice from it.
 
 The full agreement is here: https://contractorsigned.com/services-agreement.html
 
@@ -200,3 +201,19 @@ If it looks right, pick a time for a 20-minute call: https://contractorsigned.co
 
 Nick
 ```
+
+---
+
+## For companies that sell to MSPs
+
+Same emails, same order. Run them as their own campaign on their own list. Swap these words:
+
+| In the contractor version | In the MSP version |
+|---|---|
+| HVAC, plumbing, electrical and roofing contractors | MSPs and IT service companies |
+| home-service contractors | MSPs |
+| contractor owners | MSP owners |
+| sales calls with contractors | sales calls with MSPs |
+| contractor customers | MSP customers |
+| a contractor we brought | an MSP we brought |
+| we qualify the contractor | we qualify the MSP |

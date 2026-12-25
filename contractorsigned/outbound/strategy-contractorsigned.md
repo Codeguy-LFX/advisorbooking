@@ -4,28 +4,34 @@ Hand this to the wizard at the strategy step instead of answering the interview 
 
 ## Who we email
 
-- **Company:** B2B software sold to U.S. home-service contractors. Field service management, dispatch,
-  scheduling, invoicing, estimating, CRM or payments software for HVAC, plumbing, electrical or roofing.
-- **Size:** about 2 to 30 million in yearly recurring revenue, 20 to 200 employees. Based in the U.S. or Canada,
+- **Company:** sells to U.S. home-service contractors (HVAC, plumbing, electrical, roofing and similar trades).
+  Three kinds: software, payments, and lead or marketing vendors. Companies that sell to MSPs are a second
+  list with their own campaign.
+- **Size:** about 3 to 30 million a year, with 50 or more paying customers. Based in the U.S. or Canada,
   selling in the U.S.
-- **Has a sales team** that runs demos. A company with no reps cannot take what we book.
+- **Paid again and again:** subscriptions, retainers, processing or usage. Not one-time sales.
+- **Has 2 or more full-time closers.** A company with no reps cannot take what we book.
 - **People, in this order:** founder or CEO; head of sales (CRO, VP Sales); head of growth or marketing
   (CMO, VP Marketing, VP Growth); head of revenue operations.
 - **One or two people per company.** Start with the founder or CEO and the head of sales.
 
 ## Who we leave out
 
-- Software that sells to homeowners, not to contractors.
-- Companies under 20 employees or with no sales team.
+- Companies that sell to homeowners, not to contractors or MSPs.
+- Companies under 3 million a year, under 50 paying customers, or with no full-time closer.
 - Very large companies (over 500 employees). They buy differently.
-- Marketing agencies, lead sellers and staffing firms.
+- Staffing firms and one-time project shops.
 - Current customers and anyone in an open deal. File them in `suppressions` with reason `customer`.
 
 ## List filters to start from
 
-- Industry: computer software, software development, SaaS.
-- Keywords, any of: field service software, field service management, HVAC software, plumbing software,
-  electrical contractor software, roofing software, contractor software, dispatch software, home services software.
+- Run one list per kind of company, so the first line of each email can match.
+- Software: field service software, field service management, HVAC software, plumbing software, roofing software,
+  contractor software, dispatch software, home services software.
+- Payments: contractor payments, home services payments, contractor financing, field service payments.
+- Lead and marketing vendors: contractor leads, home services leads, contractor marketing, HVAC marketing,
+  call answering for contractors, contractor coaching.
+- MSP list (separate campaign): MSP software, PSA, RMM, MSP marketing, MSP leads.
 - Head count: 20 to 200.
 - Location: United States, Canada.
 - Titles: founder, co-founder, CEO, CRO, VP Sales, Head of Sales, VP Marketing, CMO, VP Growth, Head of Growth.
@@ -35,17 +41,17 @@ people is normal. That makes every email count: check the first 50 leads by eye 
 
 ## The offer
 
-- We reach out to home-service contractors about your software, qualify the ones who respond, and book demos
-  on your sales team's calendar.
+- We find contractors or MSPs who match your best customers, book them on calls with your sales team,
+  and help you close them.
 - No setup fee and no retainer.
-- We earn 20% of what new contractor customers we bring pay you, for the first 24 months of each one.
+- We keep 20% of what new customers we bring pay you, for as long as they stay your customer.
 - Customers you already have, and customers you find yourself, stay yours.
 - If we bring no customers, you pay nothing.
 
 ## What we never say
 
 - No results, case studies, client names or numbers of clients.
-- No promise of demos, customers or revenue.
+- No promise of sales calls, customers or revenue.
 - No money signs, no links in the first email, no request for a call in the first email.
 - Not the word "fit". No exclamation points. No dashes.
 

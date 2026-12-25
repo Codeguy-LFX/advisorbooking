@@ -17,7 +17,7 @@ Files here:
 
 | Key | Brand | Who it emails |
 |---|---|---|
-| `cs` | ContractorSigned | Field service software companies |
+| `cs` | ContractorSigned | Software, payments and lead companies that sell to contractors or MSPs |
 | add a row per brand | | |
 
 The key goes in four places, always the same way:
@@ -61,7 +61,7 @@ that causes three problems. Until its scripts are changed, follow these rules:
    Rule: always run it for one list at a time (its `--scrape-job` option), and never run the all-in-one
    pipeline while another brand has unscored leads waiting.
 2. **Importing leads.** A lead already in the database for one brand is silently skipped when another brand
-   imports it. For ContractorSigned this hardly matters, because software companies do not overlap with the
+   imports it. For ContractorSigned this hardly matters, because these vendors do not overlap with the
    other brands' lists. For two brands that could email the same people, record the lead in `lead_brands`.
 3. **Do not contact.** The wizard's do-not-contact flag is one switch for all brands. Use the `suppressions`
    table from the add-on instead. An opt-out or a complaint blocks every brand. A reason like "already our
