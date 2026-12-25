@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>See if your company qualifies | ContractorSigned</title>
-<meta name="claude:search" content="Preview of the ContractorSigned website: a home page, a short qualifying quiz and a call booking page for a company that books demos with home-service contractors for field service software companies. White page with green accents.">
+<meta name="claude:search" content="Preview of the ContractorSigned website: a home page, a short qualifying quiz and a call booking page for a company that brings new contractor and MSP customers to the companies that sell to them. White page with green accents.">
 <meta name="description" content="A few quick questions. If your company qualifies, you pick a time for a 20-minute call.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
@@ -39,14 +39,14 @@
   {
    "id": "company_type",
    "type": "choice",
-   "q": "Does your company sell software to home-service contractors?",
+   "q": "Does your company sell to home-service contractors or MSPs?",
    "options": [
     {
-     "label": "Yes, contractors are our main customers",
+     "label": "Yes, they are our main customers",
      "value": "main"
     },
     {
-     "label": "Yes, contractors are some of our customers",
+     "label": "Yes, they are some of our customers",
      "value": "some"
     },
     {
@@ -54,7 +54,7 @@
      "value": "no"
     }
    ],
-   "sub": "HVAC, plumbing, electrical, roofing and similar trades."
+   "sub": "Contractors means HVAC, plumbing, electrical, roofing and similar trades. MSPs are IT service companies."
   },
   {
    "id": "role",
@@ -78,27 +78,23 @@
   {
    "id": "arr",
    "type": "choice",
-   "q": "What is your company\u2019s ARR?",
+   "q": "How much does your company make in a year?",
    "options": [
     {
      "label": "$0 to $1 Million",
      "value": 0
     },
     {
-     "label": "$1 Million to $2 Million",
+     "label": "$1 Million to $3 Million",
      "value": 1000000
     },
     {
-     "label": "$2 Million to $5 Million",
-     "value": 2000000
+     "label": "$3 Million to $10 Million",
+     "value": 3000000
     },
     {
-     "label": "$5 Million to $15 Million",
-     "value": 5000000
-    },
-    {
-     "label": "$15 Million to $30 Million",
-     "value": 15000000
+     "label": "$10 Million to $30 Million",
+     "value": 10000000
     },
     {
      "label": "Over $30 Million",
@@ -110,7 +106,7 @@
   {
    "id": "trade",
    "type": "choice",
-   "q": "Which trade do most of your customers work in?",
+   "q": "Who are most of your customers?",
    "options": [
     {
      "label": "HVAC",
@@ -131,24 +127,28 @@
     {
      "label": "Several trades",
      "value": "several"
+    },
+    {
+     "label": "MSPs or IT service companies",
+     "value": "msp"
     }
    ]
   },
   {
    "id": "demos",
    "type": "choice",
-   "q": "How many more demos can your sales team take each week?",
+   "q": "How many more sales calls can your team take each week?",
    "options": [
     {
-     "label": "1 to 5 demos",
+     "label": "1 to 5 calls",
      "value": 1
     },
     {
-     "label": "6 to 15 demos",
+     "label": "6 to 15 calls",
      "value": 6
     },
     {
-     "label": "16 or more demos",
+     "label": "16 or more calls",
      "value": 16
     },
     {
@@ -229,7 +229,7 @@
   "dq": {
    "inline": {
     "title": "We can\u2019t help you right now.",
-    "body": "We work with software companies that sell to home-service contractors and have $2 Million or more in ARR. If that changes, come back and we will talk."
+    "body": "We work with companies that sell to home-service contractors or MSPs and make $3 Million or more a year. If that changes, come back and we will talk."
    }
   }
  },
@@ -261,7 +261,7 @@
 </div>
 <footer class="k-legal k-legal--light ra-foot">
     <nav class="k-legal__links" aria-label="Footer"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a><a href="terms.html" target="_blank" rel="noopener">Terms</a></nav>
-  <p class="k-legal__disc">ContractorSigned is a marketing and appointment-setting company. Nothing on this page is a promise of new customers or revenue.</p>
+  <p class="k-legal__disc">ContractorSigned is a marketing and sales services company. Nothing on this page is a promise of new customers or revenue.</p>
 </footer>
 <script>
 /* If the quiz's script or the settings file does not arrive, say so where the question would be (the noscript line
