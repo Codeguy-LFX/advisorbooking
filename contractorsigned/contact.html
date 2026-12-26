@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Contact us | ContractorSigned</title>
-<meta name="description" content="Send ContractorSigned a message. We reply by email within one business day.">
+<meta name="description" content="Send ContractorSigned a message.">
 <link rel="canonical" href="https://contractorsigned.com/contact.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ContractorSigned">
 <meta property="og:title" content="Contact us | ContractorSigned">
-<meta property="og:description" content="Send ContractorSigned a message. We reply by email within one business day.">
+<meta property="og:description" content="Send ContractorSigned a message.">
 <meta property="og:url" content="https://contractorsigned.com/contact.html">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
@@ -38,7 +38,6 @@
       <div class="k-quiz k-quiz--labels ra-quiz">
         <div class="ap-screen" id="ctBody">
           <h1 class="k-q ap-q">Send us a message</h1>
-          <p class="ap-sub">We reply by email within one business day.</p>
           <form id="ctForm" novalidate style="margin-top:24px">
             <div class="lp-field" id="ctf-name"><label class="lp-lbl" for="ct-name">Name</label><input type="text" id="ct-name" autocomplete="name"><div class="lp-err" id="cte-name">Enter your name.</div></div>
             <div class="lp-field" id="ctf-company"><label class="lp-lbl" for="ct-company">Company</label><input type="text" id="ct-company" autocomplete="organization"><div class="lp-err" id="cte-company">Enter your company name.</div></div>
@@ -112,7 +111,7 @@
     sent = true; $('ctSend').disabled = true;
     try { if (!(navigator.sendBeacon && navigator.sendBeacon(hook, body))) fetch(hook, { method: 'POST', mode: 'no-cors', keepalive: true, body: body }).catch(function () {}); } catch (x) {}
     var done = $('ctBody'); done.className = 'ap-screen ct-done';
-    done.innerHTML = '<h2 tabindex="-1" id="ctDone">Thanks. We got your message.</h2><p class="ap-sub">We will reply by email within one business day.</p><p class="ap-sub"><a href="./">Back to the home page</a></p>';
+    done.innerHTML = '<h2 tabindex="-1" id="ctDone">Thanks. We got your message.</h2><p class="ap-sub"><a href="./">Back to the home page</a></p>';
     $('ctDone').focus(); $('ctLive').textContent = 'Message sent.';
   });
 })();
