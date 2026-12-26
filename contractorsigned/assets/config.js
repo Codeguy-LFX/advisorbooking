@@ -5,6 +5,8 @@ window.AB_CONFIG = {
   iclosedUrl: "",
   // GoHighLevel inbound webhook URL. Empty = nothing is saved anywhere (preview).
   ghlWebhookUrl: "",
+  // Optional: a separate webhook for the contact page. Empty = the contact page uses ghlWebhookUrl.
+  contactWebhookUrl: "",
   funnelEntry: "Quiz Funnel",
   // Tracking: all off until this site has its own accounts.
   googleTagId: "", googleAdsConversion: "", gtmId: "", metaPixelLeadId: "", metaPixelId: "",
