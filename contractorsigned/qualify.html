@@ -23,7 +23,7 @@
   Promise.all([d.fonts.load('500 16px Geist'), d.fonts.load('500 12px "Geist Mono"')]).then(go, go); })(document);
 </script>
 <script>window.AB_APPLY = {
- "FORM_VERSION": "cs-quiz-2026-12-28",
+ "FORM_VERSION": "cs-quiz-2026-12-28b",
  "SOURCE": "contractorsigned-quiz",
  "STORE_KEY": "cs_apply_v1",
  "CONSENT_TEXT_VERSION": "cs-calls-texts-2026-12-10",
@@ -55,37 +55,6 @@
     }
    ],
    "sub": "Contractors means HVAC, plumbing, electrical, roofing and similar trades."
-  },
-  {
-   "id": "acquisition",
-   "type": "choice",
-   "q": "How do you get most of your customers today?",
-   "options": [
-    {
-     "label": "Cold calling",
-     "value": "cold_calling"
-    },
-    {
-     "label": "Mass email",
-     "value": "mass_email"
-    },
-    {
-     "label": "Mass text",
-     "value": "mass_sms"
-    },
-    {
-     "label": "Paid ads",
-     "value": "paid_ads"
-    },
-    {
-     "label": "Referrals",
-     "value": "referrals"
-    },
-    {
-     "label": "Other",
-     "value": "other"
-    }
-   ]
   },
   {
    "id": "arr",
@@ -120,52 +89,49 @@
    "sub": "Your best estimate is fine."
   },
   {
-   "id": "trade",
+   "id": "pay_model",
    "type": "choice",
-   "q": "Who are most of your customers?",
+   "q": "How do your customers pay you?",
    "options": [
     {
-     "label": "HVAC",
-     "value": "hvac"
+     "label": "A monthly or yearly subscription",
+     "value": "subscription"
     },
     {
-     "label": "Plumbing",
-     "value": "plumbing"
+     "label": "A retainer",
+     "value": "retainer"
     },
     {
-     "label": "Electrical",
-     "value": "electrical"
+     "label": "Per use or per transaction",
+     "value": "usage",
+     "note": "For example: per job, per call, per processed dollar"
     },
     {
-     "label": "Roofing",
-     "value": "roofing"
-    },
-    {
-     "label": "Several trades",
-     "value": "several"
+     "label": "A one-time purchase",
+     "value": "one_time"
     }
    ]
   },
   {
-   "id": "demos",
+   "id": "closers",
    "type": "choice",
-   "q": "How many more sales calls can your team take each week?",
+   "q": "How many full-time salespeople close deals for you?",
    "options": [
     {
-     "label": "1 to 5 calls",
+     "label": "None",
+     "value": 0
+    },
+    {
+     "label": "1",
      "value": 1
     },
     {
-     "label": "6 to 15 calls",
+     "label": "2 to 5",
+     "value": 2
+    },
+    {
+     "label": "6 or more",
      "value": 6
-    },
-    {
-     "label": "16 or more calls",
-     "value": 16
-    },
-    {
-     "label": "None right now",
-     "value": 0
     }
    ]
   },
@@ -240,6 +206,16 @@
      ]
     ]
    ]
+  },
+  {
+   "route": "dq",
+   "reason": "one_time_payment",
+   "any": [
+    [
+     "pay_model",
+     "one_time"
+    ]
+   ]
   }
  ],
  "DEFAULT_ROUTE": "qualified",
@@ -249,13 +225,14 @@
   "dq": {
    "inline": {
     "title": "We can’t help you right now.",
-    "body": "We work with companies that sell to home-service contractors and make $3 Million or more a year. If that changes, come back and we will talk."
+    "body": "We work with companies that sell to home-service contractors, make $3 Million or more a year, and are paid by their customers on an ongoing basis. If that changes, come back and we will talk."
    }
   }
  },
  "LAYOUT": "qf"
 };</script>
 <style>.lp-exit__links{margin-top:20px}.lp-linkbtn{background:none;border:0;padding:0;color:#646c68;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit;font-size:14.5px}</style>
+<style>.k-quiz .ap-opt .ap-note{display:block;text-align:left;margin-top:2px;font-size:13.5px;line-height:1.35;font-weight:400;color:var(--k-muted)}</style>
 </head>
 <body>
 <div class="ra-stage k-glow">
@@ -267,7 +244,7 @@
   </header>
   <main class="ra-main" id="main">
     <div class="k-col">
-      <div class="k-progress k-progress--seg ra-progress" style="--k-steps:6">
+      <div class="k-progress k-progress--seg ra-progress" style="--k-steps:5">
         <div class="k-progress__track" role="progressbar" aria-label="Progress"><div class="k-progress__fill" id="apBar"></div></div>
       </div>
       <h1 class="k-eyebrow ra-eyebrow" id="raH">See if your company qualifies</h1>

@@ -324,7 +324,7 @@
       var on = picked.indexOf(val) > -1;
       var b = el('button', { type: 'button', class: 'ap-opt' + (q.multi ? ' ap-opt--multi' : ''), 'aria-pressed': on ? 'true' : 'false' }, [
         el('span', { class: 'ap-key', 'aria-hidden': 'true', text: String.fromCharCode(65 + n) }),
-        el('span', { text: optLabel(opt) })
+        opt && opt.note ? el('span', {}, [el('span', { text: optLabel(opt) }), el('small', { class: 'ap-note', text: String(opt.note) })]) : el('span', { text: optLabel(opt) })
       ]);
       b.addEventListener('click', function () {
         if (tap) { answer(q, val, i); return; }
