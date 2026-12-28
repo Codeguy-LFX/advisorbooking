@@ -85,7 +85,7 @@
     var a = e.target.closest ? e.target.closest('a[href]') : null, u;
     if (!a) return;
     try { u = new URL(a.getAttribute('href'), location.href); } catch (x) { return; }
-    if (u.origin !== location.origin || !/\/qualify\.html$/.test(u.pathname)) return;
+    if (u.origin !== location.origin || !/\/qualify(\.html)?$/.test(u.pathname)) return;
     try { var pre = JSON.parse(sessionStorage.getItem('ab_prefill') || '{}') || {}; pre.from = location.pathname; sessionStorage.setItem('ab_prefill', JSON.stringify(pre)); } catch (x) {}
   });
 

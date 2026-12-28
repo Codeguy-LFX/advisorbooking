@@ -1,9 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>/* Clean address: drop ".html" and the old src tag from the address bar. Old links keep working. */
+(function(){try{var l=location,p=l.pathname.replace(/\/index\.html$/,'/').replace(/\.html$/,''),q=new URLSearchParams(l.search);q.delete('src');var s=q.toString(),u=p+(s?'?'+s:'')+l.hash;if(u!==l.pathname+l.search+l.hash)history.replaceState(history.state,'',u);}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>See if your company qualifies | ContractorSigned</title>
+<link rel="canonical" href="https://contractorsigned.com/qualify">
 <meta name="claude:search" content="Preview of the ContractorSigned website: a home page, a short qualifying quiz and a call booking page for a company that brings new contractor customers to the companies that sell to them. White page with green accents.">
 <meta name="description" content="A few quick questions. If your company qualifies, you pick a time for a 20-minute call.">
 <meta name="robots" content="noindex">
@@ -23,7 +26,7 @@
   Promise.all([d.fonts.load('500 16px Geist'), d.fonts.load('500 12px "Geist Mono"')]).then(go, go); })(document);
 </script>
 <script>window.AB_APPLY = {
- "FORM_VERSION": "cs-quiz-2026-12-28e",
+ "FORM_VERSION": "cs-quiz-2026-12-28f",
  "SOURCE": "contractorsigned-quiz",
  "STORE_KEY": "cs_apply_v1",
  "CONSENT_TEXT_VERSION": "cs-calls-texts-2026-12-10",
@@ -195,13 +198,13 @@
     {
      "id": "sms_optin",
      "type": "checkbox",
-     "label": "<strong>Yes, you can call and text me.</strong> I agree that De Jesus Ventures LLC may call me, text me, and leave me voicemails at the number above about my call and its services, including with automated dialing technology and prerecorded or artificial voice messages, even if my number is on a federal, state, or company Do Not Call list. Consent is not a condition of purchase. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. See our <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a> and <a href=\"terms.html\" target=\"_blank\" rel=\"noopener\">Terms</a>.",
+     "label": "<strong>Yes, you can call and text me.</strong> I agree that De Jesus Ventures LLC may call me, text me, and leave me voicemails at the number above about my call and its services, including with automated dialing technology and prerecorded or artificial voice messages, even if my number is on a federal, state, or company Do Not Call list. Consent is not a condition of purchase. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. See our <a href=\"/privacy\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a> and <a href=\"/terms\" target=\"_blank\" rel=\"noopener\">Terms</a>.",
      "required": true,
      "error": "Please check the box to continue."
     }
    ],
    "cta": "Continue",
-   "fine": "By continuing you agree to our <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a> and <a href=\"terms.html\" target=\"_blank\" rel=\"noopener\">Terms</a>."
+   "fine": "By continuing you agree to our <a href=\"/privacy\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a> and <a href=\"/terms\" target=\"_blank\" rel=\"noopener\">Terms</a>."
   }
  ],
  "RULES": [
@@ -244,11 +247,12 @@
  "DEFAULT_ROUTE": "qualified",
  "REDIRECT_QUIET": true,
  "ROUTES": {
-  "qualified": "book.html",
+  "qualified": "/book",
   "dq": {
    "inline": {
-    "title": "We can’t help you right now.",
-    "body": "We work with companies that sell to home-service contractors, make $3 Million or more a year, and are paid by their customers on an ongoing basis. If that changes, come back and we will talk."
+    "title": "Thanks. We got your answers.",
+    "body": "We will reach out today by email and phone.",
+    "noChange": true
    }
   }
  },
@@ -282,7 +286,7 @@ if(!navigator.globalPrivacyControl){(function(){var s=document.createElement('sc
   </main>
 </div>
 <footer class="k-legal k-legal--light ra-foot">
-    <nav class="k-legal__links" aria-label="Footer"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a><a href="terms.html" target="_blank" rel="noopener">Terms</a><a href="contact.html" target="_blank" rel="noopener">Contact</a></nav>
+    <nav class="k-legal__links" aria-label="Footer"><a href="/privacy" target="_blank" rel="noopener">Privacy</a><a href="/terms" target="_blank" rel="noopener">Terms</a><a href="/contact" target="_blank" rel="noopener">Contact</a></nav>
   <p class="k-legal__disc">ContractorSigned is a marketing and sales services company. Nothing on this page is a promise of new customers or revenue.</p>
 </footer>
 <script>

@@ -615,7 +615,7 @@
       if (meta) meta.hidden = false;
       render(at > -1 ? at : S.step);
     });
-    links.appendChild(ch);
+    if (!x.noChange) links.appendChild(ch);   // noChange: a thank-you screen has nothing to change
     box.appendChild(links);
     body.innerHTML = ''; body.appendChild(box);
     focusEl($('apQ')); keepInView();

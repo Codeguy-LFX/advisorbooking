@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en" class="no-js">
 <head>
+<script>/* Clean address: drop ".html" and the old src tag from the address bar. Old links keep working. */
+(function(){try{var l=location,p=l.pathname.replace(/\/index\.html$/,'/').replace(/\.html$/,''),q=new URLSearchParams(l.search);q.delete('src');var s=q.toString(),u=p+(s?'?'+s:'')+l.hash;if(u!==l.pathname+l.search+l.hash)history.replaceState(history.state,'',u);}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* Reload and Back: the browser puts the page back where it was. Let it do that in one step. With the smooth-scroll rule it showed the top of the page first and then raced down. */(function(){try{var n=performance.getEntriesByType("navigation")[0],t=n&&n.type;if(t==="reload"||t==="back_forward"){var h=document.documentElement;h.style.scrollBehavior="auto";addEventListener("load",function(){setTimeout(function(){h.style.scrollBehavior=""},400)})}}catch(e){}})();</script>
@@ -273,7 +275,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 24px)}
 <script>/* Website visitor identification (Leadsy). Not loaded for a browser that sends Global Privacy Control. */
 if(!navigator.globalPrivacyControl){(function(){var s=document.createElement('script');s.id='vtag-ai-js';s.async=true;s.src='https://r2.leadsy.ai/tag.js';s.setAttribute('data-pid','1E75YJA4TyZgtWcVd');s.setAttribute('data-version','062024');document.head.appendChild(s);})();}</script>
 </head>
-<body data-root="" data-lander="home" data-next="qualify.html">
+<body data-root="" data-lander="home" data-next="/qualify">
 <header class="nav" id="nav">
   <div class="nav__pill">
     <a class="brand" href="#top" aria-label="ContractorSigned, back to top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect class="mb" x="4" y="4.5" width="24" height="25.5" rx="6" fill="#0d0f0e"/><rect class="mb" x="11" y="1.5" width="10" height="6.5" rx="2.6" fill="#0d0f0e"/><rect class="mp" x="7" y="10" width="18" height="17" rx="3" fill="#fff"/><rect x="10" y="13" width="12" height="1.8" rx=".9" fill="#b9c1bd"/><rect x="10" y="17.2" width="3.4" height="1.8" rx=".9" fill="#b9c1bd"/><rect x="15" y="16.5" width="8" height="8" rx="2" fill="#0F7A62"/><path d="M16.9 20.6l1.5 1.5 2.8-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ContractorSigned</span></a>
@@ -281,9 +283,9 @@ if(!navigator.globalPrivacyControl){(function(){var s=document.createElement('sc
       <a href="#how">How it works</a>
       <a href="#guarantee">How we get paid</a>
       <a href="#faq">FAQ</a>
-      <a href="contact.html">Contact</a>
+      <a href="/contact">Contact</a>
     </nav>
-    <a class="btn btn--sm" href="qualify.html" data-src="nav">Get More Signed Contractors<span class="btn__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a class="btn btn--sm" href="/qualify" data-src="nav">Get More Signed Contractors<span class="btn__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   </div>
 </header>
 
@@ -296,7 +298,7 @@ if(!navigator.globalPrivacyControl){(function(){var s=document.createElement('sc
     </h1>
     <p class="v2-sub">We find contractors who match your best customers. We book them on calls with your sales team and help you close them. <b>If they never become paying customers, you never pay us. If they do, we keep 20% of what they pay you.</b></p>
     <div class="ec-wrap">
-        <form class="ec" data-ec="hero" action="qualify.html" method="get" novalidate>
+        <form class="ec" data-ec="hero" action="/qualify" method="get" novalidate>
           <label class="sr-only" for="ec-hero">Work email</label>
           <input type="email" id="ec-hero" name="email" placeholder="Your work email" autocomplete="email" inputmode="email" required>
           <button type="submit" class="btn btn--accent"><span>Get More Signed Contractors</span><span class="btn__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
@@ -403,7 +405,7 @@ if(!navigator.globalPrivacyControl){(function(){var s=document.createElement('sc
       <h2 class="h2 h2--md" id="guar-h" data-rv>You pay only when a new customer pays you.</h2>
     </div>
     <div class="lp-guar">
-      <div class="lp-guar__quote" data-rv><p>We charge no setup fee and no retainer. We keep 20% of the money you collect from new customers we bring you, for as long as they stay your customer. Customers you already have, and customers you find yourself, stay 100% yours. If we bring you no customers, you pay nothing.</p><footer>Written into your <a href="services-agreement.html" style="color:inherit;text-decoration:underline;">services agreement</a></footer></div>
+      <div class="lp-guar__quote" data-rv><p>We charge no setup fee and no retainer. We keep 20% of the money you collect from new customers we bring you, for as long as they stay your customer. Customers you already have, and customers you find yourself, stay 100% yours. If we bring you no customers, you pay nothing.</p><footer>Written into your <a href="/services-agreement" style="color:inherit;text-decoration:underline;">services agreement</a></footer></div>
       <div class="lp-guar__terms" data-rv style="--d:.08s">
         <h3>Conditions, so it stays fair on both sides</h3>
         <ul class="lp-plist"><li><span class="lp-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2L4.6 9 10 3" stroke="#0F7A62" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Agree on your ideal customer in writing at kickoff.</span></li><li><span class="lp-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2L4.6 9 10 3" stroke="#0F7A62" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>One owner or sales lead on the weekly check-in. We can review sales calls with the customers we send.</span></li><li><span class="lp-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2L4.6 9 10 3" stroke="#0F7A62" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Keep our tag on every sales call we book in your CRM and share a revenue report each month.</span></li></ul>
@@ -424,7 +426,7 @@ if(!navigator.globalPrivacyControl){(function(){var s=document.createElement('sc
         <div class="stat" data-rv style="--d:.08s"><span class="stat__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M19 21V10M9.5 21V10M14.5 21V10M2 10l10-6 10 6z"/></svg></span><p class="stat__num"><span data-count="20">20</span>%</p><p class="stat__label">Of what customers we bring pay you, for as long as they stay</p></div>
         <div class="stat" data-rv style="--d:.16s"><span class="stat__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span><p class="stat__num"><span data-count="30">30</span><span class="u"> days</span></p><p class="stat__label">Within 30 days of kickoff we plan to launch your outbound system</p></div>
       </div>
-      <div class="stats__cta" data-rv><a class="btn btn--accent btn--xl" href="qualify.html" data-src="stats">Get More Signed Contractors<span class="btn__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+      <div class="stats__cta" data-rv><a class="btn btn--accent btn--xl" href="/qualify" data-src="stats">Get More Signed Contractors<span class="btn__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
     </div>
   </section>
 
@@ -493,7 +495,7 @@ if(!navigator.globalPrivacyControl){(function(){var s=document.createElement('sc
           </div>
         </div>
       </div>
-      <div class="how__cta"><p class="how__next">Your first step is a 20-minute call to see if your company qualifies.</p><a class="btn btn--accent btn--xl" href="qualify.html" data-src="how">Get More Signed Contractors<span class="btn__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+      <div class="how__cta"><p class="how__next">Your first step is a 20-minute call to see if your company qualifies.</p><a class="btn btn--accent btn--xl" href="/qualify" data-src="how">Get More Signed Contractors<span class="btn__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
     </div>
   </section>
 
@@ -535,7 +537,7 @@ if(!navigator.globalPrivacyControl){(function(){var s=document.createElement('sc
       <h2 class="h2" id="start-h">Your first step is a 20-minute call.</h2>
       <p class="lead">Start with your work email. A few quick questions, then pick a time to see if your company qualifies.</p>
       <div class="ec-wrap">
-        <form class="ec" data-ec="footer" action="qualify.html" method="get" novalidate>
+        <form class="ec" data-ec="footer" action="/qualify" method="get" novalidate>
           <label class="sr-only" for="ec-foot">Work email</label>
           <input type="email" id="ec-foot" name="email" placeholder="Your work email" autocomplete="email" inputmode="email" required>
           <button type="submit" class="btn btn--accent"><span>Book intro call</span><span class="btn__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
@@ -553,7 +555,7 @@ if(!navigator.globalPrivacyControl){(function(){var s=document.createElement('sc
     <div class="faq__grid">
       <div class="faq__side">
         <h2 class="h2" id="faq-h">FAQ</h2>
-        <a class="btn btn--light" href="qualify.html" data-src="faq">Get More Signed Contractors<span class="btn__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="btn btn--light" href="/qualify" data-src="faq">Get More Signed Contractors<span class="btn__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       </div>
       <div class="qa">
 <details open><summary>What does it cost?<span class="qa__x" aria-hidden="true"></span></summary><div class="qa__a"><div><p>No setup fee and no retainer. We keep 20% of the money you collect from new customers we bring you, for as long as they stay your customer. Customers you already have, and customers you find yourself, stay 100% yours. If we bring you no customers, you pay nothing.</p></div></div></details>
@@ -571,7 +573,7 @@ if(!navigator.globalPrivacyControl){(function(){var s=document.createElement('sc
 </section>
 </main>
 <footer class="legal-line">
-  <nav class="v2-foot" aria-label="Footer"><a href="./">Home</a><a href="qualify.html">Book a call</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="services-agreement.html">Agreement</a><a href="contact.html">Contact</a><a href="mailto:info@contractorsigned.com">info@contractorsigned.com</a></nav>
+  <nav class="v2-foot" aria-label="Footer"><a href="./">Home</a><a href="/qualify">Book a call</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/services-agreement">Agreement</a><a href="/contact">Contact</a><a href="mailto:info@contractorsigned.com">info@contractorsigned.com</a></nav>
   <p class="legal-line__disc">ContractorSigned is a marketing and sales services company. Nothing on this page is a promise of new customers or revenue. &copy; 2026 De Jesus Ventures LLC. Boca Raton, FL.</p>
 </footer>
 
@@ -596,11 +598,9 @@ if(!navigator.globalPrivacyControl){(function(){var s=document.createElement('sc
       var href = a.getAttribute('href'), url;
       if (!href || /^(mailto:|tel:|#|javascript:)/i.test(href)) return;
       try { url = new URL(href, location.href); } catch (e) { return; }
-      if (!/(^|\/)(book\.html|L1\/|qualify.html(\.html)?)$/.test(url.pathname)) return;
+      if (!/(^|\/)(book|qualify)(\.html)?$/.test(url.pathname)) return;
       var changed = false;
       keys.forEach(function (k) { if (!url.searchParams.has(k)) { url.searchParams.set(k, stored[k]); changed = true; } });
-      var src = (a.getAttribute('data-src') || '').trim();
-      if (src && !url.searchParams.has('src')) { url.searchParams.set('src', src); changed = true; }
       if (!changed) return;
       var hashAt = href.indexOf('#'), hash = hashAt > -1 ? href.slice(hashAt) : '';
       a.setAttribute('href', (hashAt > -1 ? href.slice(0, hashAt) : href).split('?')[0] + '?' + url.searchParams.toString() + hash);

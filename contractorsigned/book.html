@@ -1,9 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>/* Clean address: drop ".html" and the old src tag from the address bar. Old links keep working. */
+(function(){try{var l=location,p=l.pathname.replace(/\/index\.html$/,'/').replace(/\.html$/,''),q=new URLSearchParams(l.search);q.delete('src');var s=q.toString(),u=p+(s?'?'+s:'')+l.hash;if(u!==l.pathname+l.search+l.hash)history.replaceState(history.state,'',u);}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Book your 20-minute call | ContractorSigned</title>
+<link rel="canonical" href="https://contractorsigned.com/book">
 <meta name="claude:search" content="Preview of the ContractorSigned website: a home page, a short qualifying quiz and a call booking page for a company that brings new contractor customers to the companies that sell to them. White page with green accents.">
 <meta name="description" content="Book your 20-minute call: fill in the short form, then pick a day and a time.">
 <meta name="robots" content="noindex">
@@ -62,7 +65,7 @@ if(!navigator.globalPrivacyControl){(function(){var s=document.createElement('sc
   </main>
 </div>
 <footer class="k-legal af-foot">
-    <nav class="k-legal__links" aria-label="Footer"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a><a href="terms.html" target="_blank" rel="noopener">Terms</a><a href="contact.html" target="_blank" rel="noopener">Contact</a></nav>
+    <nav class="k-legal__links" aria-label="Footer"><a href="/privacy" target="_blank" rel="noopener">Privacy</a><a href="/terms" target="_blank" rel="noopener">Terms</a><a href="/contact" target="_blank" rel="noopener">Contact</a></nav>
   <p class="k-legal__disc">ContractorSigned is a marketing and sales services company. Nothing on this page is a promise of new customers or revenue.</p>
 </footer>
 <script src="assets/config.js"></script>
@@ -73,7 +76,7 @@ if(!navigator.globalPrivacyControl){(function(){var s=document.createElement('sc
   var CFG = window.AB_CONFIG || {}, LABEL = 'q';
   var st = null; try { st = JSON.parse(localStorage.getItem('cs_apply_v1') || 'null'); } catch (e) {}
   /* A visitor the quiz turned away goes back to the quiz. A visitor with no saved quiz (an email link) stays here. */
-  if (st && st.route === 'dq') { location.replace('qualify.html'); return; }
+  if (st && st.route === 'dq') { location.replace('/qualify'); return; }
   var a = (st && st.answers) || {};
   /* Meta pixel: loaded here only, never on the quiz. A visitor the quiz turned away never reaches this line, so no pixel
      event fires for them. "Lead" fires once, and only for a visitor who finished the quiz and qualified. */
