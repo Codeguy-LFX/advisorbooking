@@ -23,7 +23,7 @@
   Promise.all([d.fonts.load('500 16px Geist'), d.fonts.load('500 12px "Geist Mono"')]).then(go, go); })(document);
 </script>
 <script>window.AB_APPLY = {
- "FORM_VERSION": "cs-quiz-2026-12-28d",
+ "FORM_VERSION": "cs-quiz-2026-12-28e",
  "SOURCE": "contractorsigned-quiz",
  "STORE_KEY": "cs_apply_v1",
  "CONSENT_TEXT_VERSION": "cs-calls-texts-2026-12-10",
@@ -109,6 +109,29 @@
     {
      "label": "A one-time purchase",
      "value": "one_time"
+    }
+   ]
+  },
+  {
+   "id": "customers",
+   "type": "choice",
+   "q": "Roughly how many active contractor customers do you have today?",
+   "options": [
+    {
+     "label": "0 to 10",
+     "value": 0
+    },
+    {
+     "label": "11 to 50",
+     "value": 11
+    },
+    {
+     "label": "51 to 200",
+     "value": 51
+    },
+    {
+     "label": "200+",
+     "value": 200
     }
    ]
   },
@@ -244,7 +267,7 @@
   </header>
   <main class="ra-main" id="main">
     <div class="k-col">
-      <div class="k-progress k-progress--seg ra-progress" style="--k-steps:5">
+      <div class="k-progress k-progress--seg ra-progress" style="--k-steps:6">
         <div class="k-progress__track" role="progressbar" aria-label="Progress"><div class="k-progress__fill" id="apBar"></div></div>
       </div>
       <h1 class="k-eyebrow ra-eyebrow" id="raH">See if your company qualifies</h1>
