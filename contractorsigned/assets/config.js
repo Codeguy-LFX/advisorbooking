@@ -4,8 +4,8 @@ window.AB_CONFIG = {
   // iClosed: the event link (the data-url value of the event's inline embed code). Empty = the booking page shows a placeholder.
   iclosedUrl: "https://app.iclosed.io/e/contractorsigned/cs-discovery-call",
   // GoHighLevel inbound webhook URL. Empty = nothing is saved anywhere (preview).
-  ghlWebhookUrl: "",
-  // Optional: a separate webhook for the contact page. Empty = the contact page uses ghlWebhookUrl.
+  ghlWebhookUrl: "https://services.leadconnectorhq.com/hooks/OlHSy0ie2GEU9CN03QfE/webhook-trigger/I05KdkVaH5ozF8MQnqc8",
+  // Optional: a separate webhook for the contact page. Empty = the contact page does not send and shows the email address instead. Never the quiz webhook: that would start lead follow-up.
   contactWebhookUrl: "",
   funnelEntry: "Quiz Funnel",
   // Tracking: the Meta pixel is on (PageView on the home page, Lead and Schedule on the booking page for qualified leads only).

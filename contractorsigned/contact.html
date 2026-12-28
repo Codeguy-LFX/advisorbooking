@@ -64,7 +64,7 @@ if(!navigator.globalPrivacyControl){(function(){var s=document.createElement('sc
 </footer>
 <script src="assets/config.js"></script>
 <script>
-/* The contact form. It posts one flat record to contactWebhookUrl in config.js, or to ghlWebhookUrl when that is empty.
+/* The contact form. It posts one flat record to contactWebhookUrl in config.js, and never to the quiz webhook.
    The call and text box is optional: left unticked, the record says sms_consent "no". */
 (function () {
   'use strict';
@@ -93,7 +93,7 @@ if(!navigator.globalPrivacyControl){(function(){var s=document.createElement('sc
     if (sent) return;
     var bad = Object.keys(rules).filter(function (id) { return !check(id); });
     if (bad.length) { $('ct-' + bad[0]).focus(); return; }
-    var hook = String(CFG.contactWebhookUrl || CFG.ghlWebhookUrl || '').trim();
+    var hook = String(CFG.contactWebhookUrl || '').trim();
     if (!hook) { $('ctFail').classList.add('on'); return; }
     var name = $('ct-name').value.trim().replace(/\s+/g, ' '), parts = name.split(' '), d = digits(phone.value), opt = $('ct-optin').checked;
     var lbl = $('ctl-optin'), bot = $('ctHp').value ? 'honeypot' : (Date.now() - started < 2500 ? 'too_fast' : '');
