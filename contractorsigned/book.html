@@ -140,7 +140,7 @@ if(!navigator.globalPrivacyControl){(function(){var s=document.createElement('sc
     var hook = String(CFG.ghlWebhookUrl || '').trim(); if (!hook) return;
     var body = new URLSearchParams(), p = d.payload;
     Object.keys(p).forEach(function (k) { if (k !== 'forwarded') body.append(k, p[k] === undefined || p[k] === null ? '' : String(p[k])); });
-    try { if (!(navigator.sendBeacon && navigator.sendBeacon(hook, body))) fetch(hook, { method: 'POST', mode: 'no-cors', keepalive: true, body: body }).catch(function () {}); } catch (x) {}
+    [hook, String(CFG.backupWebhookUrl || '').trim()].forEach(function (h) { if (!h) return; try { if (!(navigator.sendBeacon && navigator.sendBeacon(h, body))) fetch(h, { method: 'POST', mode: 'no-cors', keepalive: true, body: body }).catch(function () {}); } catch (x) {} });
   });
 })();
 </script>

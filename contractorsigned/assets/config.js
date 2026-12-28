@@ -7,6 +7,8 @@ window.AB_CONFIG = {
   ghlWebhookUrl: "https://services.leadconnectorhq.com/hooks/OlHSy0ie2GEU9CN03QfE/webhook-trigger/I05KdkVaH5ozF8MQnqc8",
   // Optional: a separate webhook for the contact page. Empty = the contact page does not send and shows the email address instead. Never the quiz webhook: that would start lead follow-up.
   contactWebhookUrl: "",
+  // Safety net: every quiz, booking and contact record is also sent here (a Make webhook that adds a row to the Google Sheet "ContractorSigned - Site Form Backup").
+  backupWebhookUrl: "https://hook.eu2.make.com/pd0d7a5uxtq1a3rkn1acy392sb6fgpbo",
   funnelEntry: "Quiz Funnel",
   // Tracking: the Meta pixel is on (PageView on the home page, Lead and Schedule on the booking page for qualified leads only).
   googleTagId: "", googleAdsConversion: "", gtmId: "", metaPixelLeadId: "", metaPixelId: "1446221323631843",

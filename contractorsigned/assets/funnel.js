@@ -202,6 +202,7 @@
     if (F.VARIANT) p.v = String(F.VARIANT);   // the paid lander's headline variant
     if (extra) Object.keys(extra).forEach(function (k) { var v = extra[k]; p[k] = v && typeof v === 'object' ? JSON.stringify(v) : v; });
     postForm(url, p);
+    if (AB.backupWebhookUrl) postForm(String(AB.backupWebhookUrl), p);   // safety net copy
   }
   /* Form-encoded POST: a "simple" cross-site request (no preflight), so it is delivered even though the CRM sends no
      CORS headers, and sendBeacon lets it finish while the page changes. */

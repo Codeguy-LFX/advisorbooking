@@ -94,7 +94,7 @@ if(!navigator.globalPrivacyControl){(function(){var s=document.createElement('sc
     var bad = Object.keys(rules).filter(function (id) { return !check(id); });
     if (bad.length) { $('ct-' + bad[0]).focus(); return; }
     var hook = String(CFG.contactWebhookUrl || '').trim();
-    if (!hook) { $('ctFail').classList.add('on'); return; }
+    if (!hook && !String(CFG.backupWebhookUrl || '').trim()) { $('ctFail').classList.add('on'); return; }
     var name = $('ct-name').value.trim().replace(/\s+/g, ' '), parts = name.split(' '), d = digits(phone.value), opt = $('ct-optin').checked;
     var lbl = $('ctl-optin'), bot = $('ctHp').value ? 'honeypot' : (Date.now() - started < 2500 ? 'too_fast' : '');
     var p = {
@@ -111,7 +111,7 @@ if(!navigator.globalPrivacyControl){(function(){var s=document.createElement('sc
     };
     var body = new URLSearchParams(); Object.keys(p).forEach(function (k) { body.append(k, p[k]); });
     sent = true; $('ctSend').disabled = true;
-    try { if (!(navigator.sendBeacon && navigator.sendBeacon(hook, body))) fetch(hook, { method: 'POST', mode: 'no-cors', keepalive: true, body: body }).catch(function () {}); } catch (x) {}
+    [hook, String(CFG.backupWebhookUrl || '').trim()].forEach(function (h) { if (!h) return; try { if (!(navigator.sendBeacon && navigator.sendBeacon(h, body))) fetch(h, { method: 'POST', mode: 'no-cors', keepalive: true, body: body }).catch(function () {}); } catch (x) {} });
     var done = $('ctBody'); done.className = 'ap-screen ct-done';
     done.innerHTML = '<h2 tabindex="-1" id="ctDone">Thanks. We got your message.</h2><p class="ap-sub"><a href="./">Back to the home page</a></p>';
     $('ctDone').focus(); $('ctLive').textContent = 'Message sent.';
