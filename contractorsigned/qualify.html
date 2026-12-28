@@ -59,7 +59,7 @@
   {
    "id": "role",
    "type": "choice",
-   "q": "What\u2019s your role at your company?",
+   "q": "What’s your role at your company?",
    "options": [
     {
      "label": "I own or lead the company",
@@ -78,11 +78,19 @@
   {
    "id": "arr",
    "type": "choice",
-   "q": "How much does your company make in a year?",
+   "q": "How much revenue does your company produce annually?",
    "options": [
     {
-     "label": "$0 to $1 Million",
+     "label": "$0 to $250K",
      "value": 0
+    },
+    {
+     "label": "$250K to $500K",
+     "value": 250000
+    },
+    {
+     "label": "$500K to $1 Million",
+     "value": 500000
     },
     {
      "label": "$1 Million to $3 Million",
@@ -93,12 +101,8 @@
      "value": 3000000
     },
     {
-     "label": "$10 Million to $30 Million",
+     "label": "$10 Million to $30 Million+",
      "value": 10000000
-    },
-    {
-     "label": "Over $30 Million",
-     "value": 30000000
     }
    ],
    "sub": "Your best estimate is fine."
@@ -156,8 +160,8 @@
   {
    "id": "contact",
    "type": "fields",
-   "q": "What\u2019s the best contact information to reach you?",
-   "sub": "No spam, ever. We don\u2019t sell your information.",
+   "q": "What’s the best contact information to reach you?",
+   "sub": "No spam, ever. We don’t sell your information.",
    "fields": [
     {
      "id": "first",
@@ -214,7 +218,15 @@
    "route": "dq",
    "reason": "arr_under_2m",
    "any": [
-    ["arr", [0, 1000000]]
+    [
+     "arr",
+     [
+      0,
+      250000,
+      500000,
+      1000000
+     ]
+    ]
    ]
   }
  ],
@@ -224,7 +236,7 @@
   "qualified": "book.html",
   "dq": {
    "inline": {
-    "title": "We can\u2019t help you right now.",
+    "title": "We can’t help you right now.",
     "body": "We work with companies that sell to home-service contractors and make $3 Million or more a year. If that changes, come back and we will talk."
    }
   }
