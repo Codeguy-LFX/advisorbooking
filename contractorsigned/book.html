@@ -73,6 +73,21 @@
   /* A visitor the quiz turned away goes back to the quiz. A visitor with no saved quiz (an email link) stays here. */
   if (st && st.route === 'dq') { location.replace('qualify.html'); return; }
   var a = (st && st.answers) || {};
+  /* Meta pixel: loaded here only, never on the quiz. A visitor the quiz turned away never reaches this line, so no pixel
+     event fires for them. "Lead" fires once, and only for a visitor who finished the quiz and qualified. */
+  var pixelOn = !!CFG.metaPixelId && !navigator.globalPrivacyControl;
+  if (pixelOn) {
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
+      t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+    }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', String(CFG.metaPixelId)); window.fbq('track', 'PageView');
+    if (st && st.route === 'qualified' && !st.pixel_lead) {
+      window.fbq('track', 'Lead');
+      try { st.pixel_lead = true; localStorage.setItem('cs_apply_v1', JSON.stringify(st)); } catch (e) {}
+    }
+  }
   var utm = {}; try { utm = JSON.parse(sessionStorage.getItem('ab_utm') || '{}') || {}; } catch (e) {}
   var base = String(CFG.iclosedUrl || '').trim(), url = '';
   try {
@@ -118,6 +133,7 @@
     var d = e.data || {};
     if (e.origin !== location.origin || d.event !== 'iclosed.booked' || !d.payload || bookedOnce) return;
     bookedOnce = true;
+    if (pixelOn && window.fbq) window.fbq('track', 'Schedule');
     try { if (st && !st.booked) { st.booked = true; localStorage.setItem('cs_apply_v1', JSON.stringify(st)); } } catch (x) {}
     var hook = String(CFG.ghlWebhookUrl || '').trim(); if (!hook) return;
     var body = new URLSearchParams(), p = d.payload;

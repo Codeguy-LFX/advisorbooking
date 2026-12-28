@@ -23,7 +23,7 @@
   Promise.all([d.fonts.load('500 16px Geist'), d.fonts.load('500 12px "Geist Mono"')]).then(go, go); })(document);
 </script>
 <script>window.AB_APPLY = {
- "FORM_VERSION": "cs-quiz-2026-12-10",
+ "FORM_VERSION": "cs-quiz-2026-12-28",
  "SOURCE": "contractorsigned-quiz",
  "STORE_KEY": "cs_apply_v1",
  "CONSENT_TEXT_VERSION": "cs-calls-texts-2026-12-10",
@@ -57,20 +57,32 @@
    "sub": "Contractors means HVAC, plumbing, electrical, roofing and similar trades."
   },
   {
-   "id": "role",
+   "id": "acquisition",
    "type": "choice",
-   "q": "What’s your role at your company?",
+   "q": "How do you get most of your customers today?",
    "options": [
     {
-     "label": "I own or lead the company",
-     "value": "owner"
+     "label": "Cold calling",
+     "value": "cold_calling"
     },
     {
-     "label": "I lead sales, marketing or growth",
-     "value": "growth_lead"
+     "label": "Mass email",
+     "value": "mass_email"
     },
     {
-     "label": "Something else",
+     "label": "Mass text",
+     "value": "mass_sms"
+    },
+    {
+     "label": "Paid ads",
+     "value": "paid_ads"
+    },
+    {
+     "label": "Referrals",
+     "value": "referrals"
+    },
+    {
+     "label": "Other",
      "value": "other"
     }
    ]
