@@ -23,7 +23,7 @@
   Promise.all([d.fonts.load('500 16px Geist'), d.fonts.load('500 12px "Geist Mono"')]).then(go, go); })(document);
 </script>
 <script>window.AB_APPLY = {
- "FORM_VERSION": "cs-quiz-2026-12-28b",
+ "FORM_VERSION": "cs-quiz-2026-12-28c",
  "SOURCE": "contractorsigned-quiz",
  "STORE_KEY": "cs_apply_v1",
  "CONSENT_TEXT_VERSION": "cs-calls-texts-2026-12-10",
@@ -136,6 +136,33 @@
    ]
   },
   {
+   "id": "role",
+   "type": "choice",
+   "q": "What’s your role?",
+   "options": [
+    {
+     "label": "Founder or owner",
+     "value": "founder"
+    },
+    {
+     "label": "CEO",
+     "value": "ceo"
+    },
+    {
+     "label": "CRO or head of sales",
+     "value": "cro"
+    },
+    {
+     "label": "Head of growth or marketing",
+     "value": "growth"
+    },
+    {
+     "label": "Something else",
+     "value": "other"
+    }
+   ]
+  },
+  {
    "id": "contact",
    "type": "fields",
    "q": "What’s the best contact information to reach you?",
@@ -244,7 +271,7 @@
   </header>
   <main class="ra-main" id="main">
     <div class="k-col">
-      <div class="k-progress k-progress--seg ra-progress" style="--k-steps:5">
+      <div class="k-progress k-progress--seg ra-progress" style="--k-steps:6">
         <div class="k-progress__track" role="progressbar" aria-label="Progress"><div class="k-progress__fill" id="apBar"></div></div>
       </div>
       <h1 class="k-eyebrow ra-eyebrow" id="raH">See if your company qualifies</h1>
